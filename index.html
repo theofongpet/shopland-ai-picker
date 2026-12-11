@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- build:v4-repo-100 -->
+  <title>ShopLand AI 助理選角工作台 — Lala AI × Olala AI (#01–#50)</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShopLand AI 助理選角工作台 — Lala AI × Olala AI（共 100 款）" />
+  <meta property="og:description" content="長髮 Lala AI（#01–#50）× 短髮 Olala AI（#01–#50）互動角色挑選頁，支援畫風分類、點圖放大、雙人同框與網站動態模擬。" />
+  <meta property="og:image" content="https://theofongpet.github.io/shopland-ai-picker/images/lala_ai_46.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #f1f5f9;
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes patrolRun {
+      0% { transform: translateX(0px) translateY(0px); }
+      12% { transform: translateX(-45px) translateY(-10px); }
+      25% { transform: translateX(-105px) translateY(0px); }
+      37% { transform: translateX(-165px) translateY(-10px); }
+      50% { transform: translateX(-210px) translateY(0px); }
+      60% { transform: translateX(-210px) translateY(-4px); }
+      72% { transform: translateX(-140px) translateY(-10px); }
+      85% { transform: translateX(-65px) translateY(-8px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+    .animate-float {
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+    .animate-patrol {
+      animation: patrolRun 5.2s ease-in-out infinite;
+    }
+    .char-stage {
+      background: #ffffff;
+      aspect-ratio: 2 / 3;
+    }
+    .char-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">SHOPLAND AI</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">動態 AI 助理角色挑選工作台（共 100 款）</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Lala AI（長髮 #01–#50）× Olala AI（短髮 #01–#50）｜最新新增 #41–#50 手持平板＋筆系列
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnOpenSummary" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            <span>♥ 已選</span>
+            <span id="favCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-black/20 text-xs tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Role Tabs + Batch Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist">
+          <button data-tab="all" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            全部角色 <span id="tabAllCount" class="opacity-75 ml-0.5">40</span>
+          </button>
+          <button data-tab="lala" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Lala AI（長髮）<span id="tabLalaCount" class="opacity-75 ml-0.5">20</span>
+          </button>
+          <button data-tab="olala" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Olala AI（短髮）<span id="tabOlalaCount" class="opacity-75 ml-0.5">20</span>
+          </button>
+          <button data-tab="duo" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            ⚖️ 雙人同框 & 跑動模擬
+          </button>
+          <button data-tab="favs" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            ♥ 我的收藏 <span id="favTabCount" class="opacity-75 ml-0.5">0</span>
+          </button>
+        </nav>
+
+        <!-- Batch Switcher (#21-40 vs #01-20 vs All) -->
+        <div id="batchSwitcher" class="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs shrink-0 overflow-x-auto no-scrollbar max-w-full">
+          <button data-batch="v3" class="batch-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">🖊️ 板＋筆 #41–#50</button>
+          <button data-batch="v2" class="batch-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">✨ 簡化版 #21–#40</button>
+          <button data-batch="v1" class="batch-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">初版 #01–#20</button>
+          <button data-batch="all" class="batch-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">全部 100</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-28">
+    <!-- Gallery Controls (hidden in Duo tab) -->
+    <section id="galleryControls" class="mb-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Style Filter Chips -->
+        <div id="styleChipsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5"></div>
+
+        <!-- Search + Density -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input id="searchInput" type="search" placeholder="搜尋編號、道具、風格（如 #46、拿筆、平板、簡化）"
+            class="flex-1 sm:w-72 px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <div class="hidden sm:flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
+            <button data-density="compact" class="density-btn px-2 py-1 rounded-md cursor-pointer" title="小圖速覽">密</button>
+            <button data-density="normal" class="density-btn px-2 py-1 rounded-md cursor-pointer" title="標準卡片">中</button>
+            <button data-density="large" class="density-btn px-2 py-1 rounded-md cursor-pointer" title="大圖細看">大</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span id="resultStats">顯示 40 款角色</span>
+        <span class="hidden sm:inline">提示：同編號（例如 Lala #46 與 Olala #46）為同畫風成對設計，按「⚖️ 配對」可比較雙人與網站懸浮效果</span>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden py-16 text-center bg-[var(--card)] border border-[var(--border)] rounded-2xl">
+      <p class="text-sm font-semibold">目前篩選條件沒有符合的角色</p>
+      <p class="text-xs text-[var(--muted-foreground)] mt-1">試試切換上方版本分頁（板＋筆 / 簡化版 / 初版 / 全部 100）或清除搜尋關鍵字。</p>
+      <button id="btnResetFilters" type="button"
+        class="mt-3 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+        重設篩選
+      </button>
+    </section>
+
+    <!-- Duo Comparison & Live Website Running/Floating Simulator -->
+    <section id="duoSection" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">⚖️ Lala AI × Olala AI 雙人同框配對（#01–#50）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">#41–#50 為「一手拿平板／板子＋一手拿筆」系列，#21–#40 為極簡動態版，同編號可直接檢視雙人統一感</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <input id="lockMatchedPair" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>鎖定同畫風編號成對切換</span>
+            </label>
+            <button id="btnPrevPair" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer">← 上一組</button>
+            <button id="btnNextPair" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer">下一組 →</button>
+          </div>
+        </div>
+
+        <!-- Quick Matched Pair Selector Strip (#21-40 first, then #01-20) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="pairQuickStripV3"></div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="pairQuickStripV2"></div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="pairQuickStripV1"></div>
+        </div>
+
+        <!-- Side-by-side Stage -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Left: Lala -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <div class="px-3 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-xs font-bold text-indigo-500">LALA AI · 買家購物＆鑑定顧問</span>
+                <p id="duoLalaTitle" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+              </div>
+              <select id="duoLalaSelect" class="text-xs px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </div>
+            <div class="char-stage p-4 flex items-center justify-center max-h-[440px] mx-auto w-full">
+              <img id="duoLalaImg" alt="Lala AI" />
+            </div>
+            <div class="px-3 py-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+              <span id="duoLalaMeta" class="text-[var(--muted-foreground)] truncate"></span>
+              <button id="duoLalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer"></button>
+            </div>
+          </div>
+
+          <!-- Right: Olala -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <div class="px-3 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-xs font-bold text-emerald-500">OLALA AI · 60 秒開店＆定價顧問</span>
+                <p id="duoOlalaTitle" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+              </div>
+              <select id="duoOlalaSelect" class="text-xs px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+            </div>
+            <div class="char-stage p-4 flex items-center justify-center max-h-[440px] mx-auto w-full">
+              <img id="duoOlalaImg" alt="Olala AI" />
+            </div>
+            <div class="px-3 py-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+              <span id="duoOlalaMeta" class="text-[var(--muted-foreground)] truncate"></span>
+              <button id="duoOlalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Website Dynamic Floating & Patrol Running Assistant Live Mockup -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">🌐 網站頁面動態跑動 & 懸浮比例模擬</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">實際測試簡化版角色縮小到 90–130px 在頁面上跑來跑去、指向商品時的清晰度</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="mockSwitchLala" type="button" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">Lala AI（買家站）</button>
+            <button id="mockSwitchOlala" type="button" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">Olala AI（賣家中心）</button>
+            <button id="mockTogglePatrol" type="button" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">🏃 跑動巡場模式</button>
+          </div>
+        </div>
+
+        <div class="relative rounded-xl border border-[var(--border)] overflow-hidden bg-slate-50 text-slate-800 min-h-[290px] p-4 flex flex-col justify-between">
+          <!-- Fake ShopLand Header -->
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 font-bold text-xs">SHOPLAND</span>
+              <span id="mockSiteLabel" class="text-xs text-slate-500 font-medium">AI Shopping & Wholesale</span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="w-12 h-2.5 rounded-full bg-slate-200"></span>
+              <span class="w-12 h-2.5 rounded-full bg-slate-200"></span>
+            </div>
+          </div>
+
+          <!-- Fake Product Cards -->
+          <div class="grid grid-cols-3 gap-2.5 my-4 max-w-lg opacity-85">
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200 space-y-1.5">
+              <div class="h-14 rounded bg-indigo-50 flex items-center justify-center text-xs text-indigo-400 font-bold">熱銷推薦</div>
+              <div class="h-2.5 w-3/4 rounded bg-slate-200"></div>
+              <div class="h-2 w-1/2 rounded bg-amber-300"></div>
+            </div>
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200 space-y-1.5">
+              <div class="h-14 rounded bg-emerald-50 flex items-center justify-center text-xs text-emerald-500 font-bold">批發優惠</div>
+              <div class="h-2.5 w-4/5 rounded bg-slate-200"></div>
+              <div class="h-2 w-1/2 rounded bg-amber-300"></div>
+            </div>
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200 space-y-1.5">
+              <div class="h-14 rounded bg-rose-50 flex items-center justify-center text-xs text-rose-400 font-bold">正品鑑定</div>
+              <div class="h-2.5 w-2/3 rounded bg-slate-200"></div>
+              <div class="h-2 w-1/2 rounded bg-amber-300"></div>
+            </div>
+          </div>
+
+          <div id="mockStatusNote" class="text-xs text-slate-400">目前模式：跑動巡場模擬（角色在卡片間跑動並指向目標）</div>
+
+          <!-- Floating / Running Dynamic AI Assistant Widget -->
+          <div id="mockRunnerWrap" class="absolute right-4 bottom-3 flex items-end gap-2">
+            <div class="mb-7 max-w-[190px] sm:max-w-[220px] bg-white border-2 border-slate-900 rounded-2xl rounded-br-sm px-2.5 py-1.5 shadow-md">
+              <p id="mockBubbleName" class="text-xs font-bold text-slate-900"></p>
+              <p id="mockBubbleText" class="text-xs text-slate-600 mt-0.5 leading-snug"></p>
+            </div>
+            <div class="w-20 h-28 sm:w-24 sm:h-32 rounded-2xl bg-white border-2 border-slate-900 shadow-lg p-1 flex items-center justify-center overflow-hidden">
+              <img id="mockWidgetImg" alt="Widget Preview" class="max-h-full max-w-full object-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Selection Bar -->
+  <div id="selectionBar" class="fixed bottom-0 inset-x-0 z-30 bg-[var(--card)]/95 backdrop-blur border-t border-[var(--border)] px-3 sm:px-6 py-2.5 shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <span class="text-xs font-bold shrink-0">挑選清單：</span>
+        <div id="selectionSummaryInline" class="text-xs text-[var(--muted-foreground)] truncate">
+          還沒收藏任何角色 — 點卡片上的「♡」把喜歡的款式存起來
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnClearFavs" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">清空</button>
+        <button id="btnCopyPicks" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          📋 複製挑選結果給我
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col sm:flex-row shadow-2xl">
+      <!-- Image Stage -->
+      <div class="relative flex-1 bg-white flex items-center justify-center p-4 min-h-[320px] max-h-[58vh] sm:max-h-[85vh]">
+        <img id="lbImg" alt="Zoomed character" class="max-h-full max-w-full object-contain" />
+        <button id="lbPrev" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/75 text-white font-bold flex items-center justify-center hover:bg-slate-900 cursor-pointer">‹</button>
+        <button id="lbNext" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/75 text-white font-bold flex items-center justify-center hover:bg-slate-900 cursor-pointer">›</button>
+      </div>
+      <!-- Details Side Panel -->
+      <div class="w-full sm:w-80 p-4 flex flex-col justify-between gap-3 border-t sm:border-t-0 sm:border-l border-[var(--border)] overflow-y-auto">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="lbRoleBadge" class="inline-block px-2 py-0.5 rounded-full text-xs font-bold"></span>
+              <h3 id="lbTitle" class="text-base font-bold mt-1"></h3>
+            </div>
+            <button id="lbClose" type="button" class="w-8 h-8 rounded-lg border border-[var(--border)] text-sm font-bold hover:bg-[var(--accent)] cursor-pointer">✕</button>
+          </div>
+
+          <dl class="space-y-1.5 text-xs">
+            <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)]">
+              <dt class="text-[var(--muted-foreground)]">版本分組</dt>
+              <dd id="lbBatch" class="font-semibold text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)]">
+              <dt class="text-[var(--muted-foreground)]">頭身比例</dt>
+              <dd id="lbRatio" class="font-semibold text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)]">
+              <dt class="text-[var(--muted-foreground)]">線條風格</dt>
+              <dd id="lbOutline" class="font-semibold text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)]">
+              <dt class="text-[var(--muted-foreground)]">髮型設定</dt>
+              <dd id="lbHair" class="font-medium text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)]">
+              <dt class="text-[var(--muted-foreground)]">服裝搭配</dt>
+              <dd id="lbOutfit" class="font-medium text-right"></dd>
+            </div>
+            <div class="flex justify-between gap-2 py-1">
+              <dt class="text-[var(--muted-foreground)]">動態 / 道具</dt>
+              <dd id="lbProp" class="font-medium text-right"></dd>
+            </div>
+          </dl>
+
+          <div id="lbTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+          <button id="lbFavBtn" type="button" class="w-full py-2 rounded-xl text-xs font-bold border transition cursor-pointer"></button>
+          <button id="lbPairBtn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+            ⚖️ 帶入雙人同框 & 跑動模擬
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Copy Summary Modal -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">📋 你的角色挑選清單</h3>
+        <button id="exportClose" type="button" class="w-7 h-7 rounded-lg border border-[var(--border)] text-xs font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">加上你對簡化程度、黑邊粗細或服裝混搭的備註，再一鍵複製貼回對話框給我即可！</p>
+      <input id="userNoteInput" type="text" placeholder="備註（選填，例如：想要 #21 的簡化程度 + #37 的眼睛風格）"
+        class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+      <textarea id="exportTextarea" rows="8" readonly
+        class="w-full p-3 rounded-lg text-xs font-mono bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <span id="copyStatusMsg" class="text-xs text-emerald-500 font-semibold"></span>
+        <button id="btnDoCopy" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          一鍵複製文字
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const IMAGE_MAP = {};
+
+    const STYLE_LABELS = {
+      board_simple: '板＋筆・簡化動態 (#41–#45)',
+      board_sleek: '板＋筆・Lala01粗邊系 (#46–#50)',
+      simple_vec: '極簡扁平向量',
+      simple_kawaii: '超簡日系貼圖 / 2頭身',
+      simple_action: '極簡動感卡通 / Spine',
+      anime: '初版・精緻粗邊動漫',
+      pop: '初版・美日流行粗線',
+      sticker: '初版・超粗外框向量',
+      chibi: '初版・可愛 Q 版'
+    };
+
+    const CHARACTERS = [
+      // ==================== Lala AI #01-#20 (v1) ====================
+      { id: 'lala_ai_01', role: 'lala', num: 1, batch: 'v1', style: 'anime', title: '精緻粗邊日系動漫', ratio: '5.5 頭身', outline: '中粗俐落黑邊', hair: '深棕黑長直髮＋髮夾', outfit: '深藍西裝套裝＋白襯衫＋高跟鞋', prop: '銀色平板', tags: ['日系動漫', '深髮', '深藍套裝', '平板'] },
+      { id: 'lala_ai_02', role: 'lala', num: 2, batch: 'v1', style: 'pop', title: '美日卡通條紋套裝', ratio: '5.5 頭身', outline: '粗黑俐落線條', hair: '蜂蜜金大波浪長髮', outfit: '深棕條紋西裝外套＋長褲＋細金鍊', prop: '手拿包＋手機', tags: ['美日卡通', '金髮', '條紋西裝', '褲裝'] },
+      { id: 'lala_ai_03', role: 'lala', num: 3, batch: 'v1', style: 'anime', title: '親切暖棕精品買手', ratio: '5 頭身', outline: '粗黑外框＋光澤賽璐珞', hair: '栗子棕波浪長髮＋髮夾', outfit: '米白西裝外套＋深藍連身裙＋樂福鞋', prop: '精品提袋＋揮手', tags: ['日系動漫', '棕髮', '米白外套', '購物袋'] },
+      { id: 'lala_ai_04', role: 'lala', num: 4, batch: 'v1', style: 'pop', title: '酒紅俐落時尚顧問', ratio: '5 頭身', outline: '粗黑銳利動漫卡通線', hair: '藍黑長捲髮＋金色髮夾', outfit: '酒紅西裝外套＋蝴蝶結白襯衫＋鉛筆裙', prop: '夾板＋金色標籤吊飾', tags: ['美日卡通', '黑髮', '酒紅外套', '夾板'] },
+      { id: 'lala_ai_05', role: 'lala', num: 5, batch: 'v1', style: 'chibi', title: '半 Q 版全息耳麥助理', ratio: '3.5 頭身', outline: '圓潤粗黑邊', hair: '草莓金長捲髮', outfit: '深藍西裝套裝＋AI 徽章', prop: '耳麥＋全息購物圖示平板', tags: ['Q版', '金髮', '耳麥', '全息科技'] },
+      { id: 'lala_ai_06', role: 'lala', num: 6, batch: 'v1', style: 'pop', title: '潮流霓虹粗邊御姐', ratio: '5.5 頭身', outline: '超粗俐落美日流行黑邊', hair: '藍黑飄逸長髮', outfit: '深棕雙排扣條紋西裝洋裝＋黑絲', prop: '科技耳麥＋精品袋＋手機', tags: ['美日卡通', '黑髮', '耳麥', '超粗黑邊'] },
+      { id: 'lala_ai_07', role: 'lala', num: 7, batch: 'v1', style: 'chibi', title: '4 頭身防詐守護甜心', ratio: '3.8 頭身', outline: '超粗圓潤貼紙黑邊', hair: '焦糖棕大波浪長髮＋金蝴蝶結', outfit: '粉藍西裝外套＋深藍百褶裙', prop: '發光平板＋金色防詐盾牌', tags: ['Q版', '棕髮', '防詐盾牌', '超粗黑邊'] },
+      { id: 'lala_ai_08', role: 'lala', num: 8, batch: 'v1', style: 'pop', title: '韓系潮牌粗線造型師', ratio: '5.5 頭身', outline: '銳利粗黑漫畫線', hair: '香檳金直長髮', outfit: '卡其西裝外套＋白高領＋黑短褲＋長靴', prop: '精品禮盒＋手機', tags: ['美日卡通', '金髮', '卡其外套', '長靴'] },
+      { id: 'lala_ai_09', role: 'lala', num: 9, batch: 'v1', style: 'sticker', title: '復古鑑定師粗筆墨風', ratio: '5 頭身', outline: '粗黑毛筆漫畫線條', hair: '黑長捲髮半公主頭＋深藍緞帶', outfit: '白底深藍滾邊西裝＋藍絲巾＋鉛筆裙', prop: '復古金放大鏡＋夾板', tags: ['粗框向量', '黑髮', '放大鏡', '古董鑑定'] },
+      { id: 'lala_ai_10', role: 'lala', num: 10, batch: 'v1', style: 'anime', title: 'Live2D 友善粗邊動漫', ratio: '5.5 頭身', outline: '俐落純黑粗外框', hair: '暖紅棕飄逸長髮', outfit: '炭灰西裝外套＋象牙白襯衫＋酒紅裙', prop: '銀色耳麥＋平板', tags: ['日系動漫', '紅棕髮', '耳麥', '平板'] },
+      { id: 'lala_ai_11', role: 'lala', num: 11, batch: 'v1', style: 'pop', title: '音遊感挑染全息買手', ratio: '4.8 頭身', outline: '極粗純黑遊戲立繪線', hair: '黑長髮＋青藍內層挑染', outfit: '深藍金邊雙排扣西裝＋領帶＋百褶裙', prop: '懸浮購物車全息螢幕', tags: ['美日卡通', '黑髮', '全息科技', '超粗黑邊'] },
+      { id: 'lala_ai_12', role: 'lala', num: 12, batch: 'v1', style: 'chibi', title: 'LINE 貼圖風圓潤吉祥物', ratio: '3.5 頭身', outline: '超粗溫潤深褐黑邊', hair: '蜂蜜棕波浪長髮', outfit: '暖珊瑚粉西裝外套＋深藍裙', prop: '提袋＋比讚', tags: ['Q版', '棕髮', 'LINE貼圖風', '超粗黑邊'] },
+      { id: 'lala_ai_13', role: 'lala', num: 13, batch: 'v1', style: 'sticker', title: '扁平向量都會編輯風', ratio: '5.5 頭身', outline: '均勻粗黑向量邊線', hair: '深咖啡長直髮', outfit: '條紋修身背心＋捲袖白襯衫＋西裝褲', prop: '黑色皮革手拿包', tags: ['粗框向量', '深髮', '褲裝', '扁平插畫'] },
+      { id: 'lala_ai_14', role: 'lala', num: 14, batch: 'v1', style: 'sticker', title: '超粗刀模貼紙外框', ratio: '4.8 頭身', outline: '極粗貼紙剪影黑框', hair: '耀眼金波浪長髮', outfit: '祖母綠西裝外套＋米白上衣＋黑窄裙', prop: '平板＋導覽手勢', tags: ['粗框向量', '金髮', '超粗黑邊', '貼紙風'] },
+      { id: 'lala_ai_15', role: 'lala', num: 15, batch: 'v1', style: 'chibi', title: '3.5 頭身超萌角標助理', ratio: '3.2 頭身', outline: '粗黑順滑可愛線', hair: '烏黑柔亮及膝長髮＋緞帶', outfit: '深藍西裝＋白大蝴蝶結＋百褶裙', prop: '夾板＋熱情揮手', tags: ['Q版', '黑髮', '深藍套裝', '超萌Q版'] },
+      { id: 'lala_ai_16', role: 'lala', num: 16, batch: 'v1', style: 'pop', title: '復古賽璐珞高馬尾秘書', ratio: '5 頭身', outline: '俐落粗黑懷舊動畫線', hair: '深栗棕高馬尾長髮', outfit: '深棕條紋套裝＋細框眼鏡', prop: '手機＋精品袋', tags: ['美日卡通', '高馬尾', '眼鏡', '條紋西裝'] },
+      { id: 'lala_ai_17', role: 'lala', num: 17, batch: 'v1', style: 'anime', title: '潮流千金粗線血拼買手', ratio: '5.5 頭身', outline: '超粗純黑動漫漫畫線', hair: '深紫黑飄逸長髮＋頸鍊', outfit: '深藍格紋短版外套＋黑洋裝＋厚底鞋', prop: '雙手精品購物袋', tags: ['日系動漫', '黑髮', '購物袋', '超粗黑邊'] },
+      { id: 'lala_ai_18', role: 'lala', num: 18, batch: 'v1', style: 'sticker', title: '科技感藍白 AI 顧問', ratio: '4.5 頭身', outline: '滑順粗黑卡通邊線', hair: '深藍黑波浪長髮', outfit: '白底青藍邊西裝＋深藍窄裙', prop: '發光耳麥＋全息數據平板', tags: ['粗框向量', '黑髮', '耳麥', '全息科技'] },
+      { id: 'lala_ai_19', role: 'lala', num: 19, batch: 'v1', style: 'chibi', title: '日系繪本手感鑑賞顧問', ratio: '4.2 頭身', outline: '手繪麥克筆粗黑線', hair: '焦糖暖棕捲長髮', outfit: '藕棕西裝外套＋米白襯衫＋駝色長裙', prop: '復古金懷錶＋皮包', tags: ['Q版', '棕髮', '懷錶', '古董鑑定'] },
+      { id: 'lala_ai_20', role: 'lala', num: 20, batch: 'v1', style: 'sticker', title: '極簡超粗向量品牌圖標', ratio: '4 頭身', outline: '最粗一致純黑向量線', hair: '深咖啡長髮＋金色一字夾', outfit: '深藍西裝套裝＋AI 胸針＋領針', prop: '購物手機＋揮手', tags: ['粗框向量', '深髮', '超粗黑邊', '品牌圖標'] },
+
+      // ==================== Lala AI #21-#40 (v2 Simplified Dynamic) ====================
+      { id: 'lala_ai_21', role: 'lala', num: 21, batch: 'v2', style: 'simple_vec', title: '極簡扁平奔跑指向', ratio: '2.8 頭身', outline: '均勻純黑粗線・無陰影', hair: '深棕簡化長髮剪影', outfit: '純色深藍西裝＋白上衣＋短裙', prop: '向右奔跑＋手指指向', tags: ['簡化版', '極簡向量', '跑動', '指向', 'Duolingo風'] },
+      { id: 'lala_ai_22', role: 'lala', num: 22, batch: 'v2', style: 'simple_vec', title: '清爽貼紙指向右側', ratio: '3 頭身', outline: '粗黑均勻卡通外框', hair: '蜂蜜金區塊化長髮', outfit: '極簡炭灰西裝＋黑上衣＋長褲', prop: '迷你手機＋向右指向', tags: ['簡化版', '極簡向量', '金髮', '褲裝', '指向'] },
+      { id: 'lala_ai_23', role: 'lala', num: 23, batch: 'v2', style: 'simple_vec', title: '2.5 頭身跳躍提袋', ratio: '2.5 頭身', outline: '超粗純黑幾何邊線', hair: '純黑簡約長髮＋小藍耳飾', outfit: '極簡白西裝＋深藍洋裝', prop: '紅藍小提袋＋跳躍揮手', tags: ['簡化版', '極簡向量', '黑髮', '跳躍', '購物袋'] },
+      { id: 'lala_ai_24', role: 'lala', num: 24, batch: 'v2', style: 'simple_vec', title: 'App UI 極簡向上指', ratio: '3.2 頭身', outline: '俐落滑順黑邊・扁平填色', hair: '俐落深藍黑長髮', outfit: '極簡深藍西裝＋白內搭＋窄裙', prop: '指向上方導覽姿勢', tags: ['簡化版', '極簡向量', '黑髮', '指向', 'App介面風'] },
+      { id: 'lala_ai_25', role: 'lala', num: 25, batch: 'v2', style: 'simple_vec', title: '超粗品牌圖標快走揮手', ratio: '2.6 頭身', outline: '極粗純黑外輪廓', hair: '栗子棕簡化曲線長髮', outfit: '純色酒紅西裝＋白上衣＋深色裙', prop: '輕快行走＋揮手打招呼', tags: ['簡化版', '極簡向量', '棕髮', '酒紅外套', '走路'] },
+      { id: 'lala_ai_26', role: 'lala', num: 26, batch: 'v2', style: 'simple_kawaii', title: '2.2 頭身日系豆豆眼小跑', ratio: '2.2 頭身', outline: '溫潤粗黑深褐手繪線', hair: '暖深棕簡約長髮', outfit: '超簡深藍西裝＋白上衣＋短裙', prop: '小提袋＋小跑步速度線', tags: ['簡化版', '日系貼圖', '2頭身', '跑動', '豆豆眼'] },
+      { id: 'lala_ai_27', role: 'lala', num: 27, batch: 'v2', style: 'simple_kawaii', title: '極簡角落生物風左指', ratio: '2.5 頭身', outline: '圓滑粗黑邊・純色粉藍', hair: '溫柔蜂蜜棕簡化長髮', outfit: '極簡粉藍西裝＋深藍裙', prop: '金色小盾牌＋向左指向', tags: ['簡化版', '日系貼圖', '防詐盾牌', '指向', '粉藍'] },
+      { id: 'lala_ai_28', role: 'lala', num: 28, batch: 'v2', style: 'simple_kawaii', title: '麥克筆手感斜上方指向', ratio: '2.8 頭身', outline: '粗黑簽字筆卡通線', hair: '俐落純黑長髮', outfit: '極簡炭灰西裝＋白襯衫＋黑裙', prop: '前傾熱情指向右上方', tags: ['簡化版', '日系貼圖', '黑髮', '指向', '活潑'] },
+      { id: 'lala_ai_29', role: 'lala', num: 29, batch: 'v2', style: 'simple_kawaii', title: '2 頭身超萌跳躍耳麥', ratio: '2 頭身', outline: '極粗圓滑黑線・零雜訊', hair: '大片純黑長髮剪影＋耳麥', outfit: '超簡深藍西裝＋短裙', prop: '雙腳離地跳躍＋向上指', tags: ['簡化版', '日系貼圖', '2頭身', '跳躍', '耳麥'] },
+      { id: 'lala_ai_30', role: 'lala', num: 30, batch: 'v2', style: 'simple_kawaii', title: '閃亮大眼貼紙衝刺跑', ratio: '2.8 頭身', outline: '粗黑順滑可愛外框', hair: '焦糖棕簡化長捲髮', outfit: '極簡米白西裝＋深藍裙', prop: '向左奔跑＋速度線＋揮手', tags: ['簡化版', '日系貼圖', '棕髮', '跑動', '閃亮眼'] },
+      { id: 'lala_ai_31', role: 'lala', num: 31, batch: 'v2', style: 'simple_action', title: '飛天小女警系幾何飛跳', ratio: '2.6 頭身', outline: '銳利超粗幾何純黑線', hair: '大區塊純黑長髮＋青藍耳麥', outfit: '簡化金鈕深藍西裝＋短裙', prop: '空中飛跳＋向右指向', tags: ['簡化版', '動感卡通', '幾何風', '跳躍', '指向'] },
+      { id: 'lala_ai_32', role: 'lala', num: 32, batch: 'v2', style: 'simple_action', title: '美式獨立遊戲大步指向', ratio: '3 頭身', outline: '純黑粗實復古卡通線', hair: '深棕飄逸簡化長髮', outfit: '極簡藍灰西裝＋白上衣＋長褲', prop: '跨步快走＋向前指向', tags: ['簡化版', '動感卡通', '褲裝', '走路', '指向'] },
+      { id: 'lala_ai_33', role: 'lala', num: 33, batch: 'v2', style: 'simple_action', title: '極簡四格漫畫前傾指左', ratio: '3.2 頭身', outline: '醒目粗黑美漫輪廓線', hair: '亮金大波浪簡化長髮', outfit: '極簡祖母綠西裝＋黑裙', prop: '前傾熱情指向左側優惠', tags: ['簡化版', '動感卡通', '金髮', '祖母綠', '指向'] },
+      { id: 'lala_ai_34', role: 'lala', num: 34, batch: 'v2', style: 'simple_action', title: 'Spine 骨骼動畫輕量日系', ratio: '3.2 頭身', outline: '俐落粗黑線・清晰分件', hair: '深藍黑簡化長髮＋發光耳機', outfit: '簡約深藍西裝＋白上衣＋百褶裙', prop: '墊腳輕跳＋指向上方', tags: ['簡化版', '動感卡通', 'Spine分件', '日系可愛', '指向'] },
+      { id: 'lala_ai_35', role: 'lala', num: 35, batch: 'v2', style: 'simple_action', title: '極粗刀模外框衝刺提袋', ratio: '2.8 頭身', outline: '超粗剪影外黑框・內線極簡', hair: '純黑飄動長髮剪影', outfit: '極簡白底藍領西裝＋藍裙', prop: '衝刺奔跑＋大紅購物袋', tags: ['簡化版', '動感卡通', '超粗黑邊', '跑動', '購物袋'] },
+      { id: 'lala_ai_36', role: 'lala', num: 36, batch: 'v2', style: 'simple_vec', title: '韓系 Kakao 風溫柔散步', ratio: '3 頭身', outline: '圓滑一致粗黑線・純平塗', hair: '深棕簡約長髮', outfit: '極簡駝色西裝＋白衣＋深藍裙', prop: '散步姿勢＋熱情揮手', tags: ['簡化版', '極簡向量', '韓系極簡', '卡其外套', '走路'] },
+      { id: 'lala_ai_37', role: 'lala', num: 37, batch: 'v2', style: 'simple_action', title: '30% 細節日系動漫極簡版', ratio: '3.2 頭身', outline: '粗黑純色賽璐珞・低細節', hair: '純黑簡化長髮＋髮夾', outfit: '簡約深藍西裝＋白襯衫＋百褶裙', prop: '俐落向右上方指向', tags: ['簡化版', '動感卡通', '日系極簡', '黑髮', '指向'] },
+      { id: 'lala_ai_38', role: 'lala', num: 38, batch: 'v2', style: 'simple_vec', title: '64px 超清晰微縮鑑定圖標', ratio: '2.5 頭身', outline: '極致清晰等寬粗黑向量線', hair: '深咖啡簡化長髮', outfit: '極簡深藍西裝＋白襯衫＋短裙', prop: '簡化金放大鏡＋指向右上', tags: ['簡化版', '極簡向量', '64px清晰', '放大鏡', '指向'] },
+      { id: 'lala_ai_39', role: 'lala', num: 39, batch: 'v2', style: 'simple_kawaii', title: '活力圓潤跳躍指天', ratio: '2.8 頭身', outline: '親切圓滑粗黑邊', hair: '暖紅棕彈性簡化長髮', outfit: '極簡深藍西裝＋白衣＋短裙', prop: '開心跳躍＋單手舉高指向', tags: ['簡化版', '日系貼圖', '紅棕髮', '跳躍', '指向'] },
+      { id: 'lala_ai_40', role: 'lala', num: 40, batch: 'v2', style: 'simple_vec', title: '終極 5 色純粹奔跑剪影', ratio: '2.8 頭身', outline: '等寬超粗純黑線・僅 5 色塊', hair: '最簡純黑飄動長髮', outfit: '純色深藍西裝＋白衣＋藍裙', prop: '紅提袋＋奔跑向前指向', tags: ['簡化版', '極簡向量', '最簡5色', '跑動', '指向'] },
+
+      // ==================== Olala AI #01-#20 (v1) ====================
+      { id: 'olala_ai_01', role: 'olala', num: 1, batch: 'v1', style: 'anime', title: '精緻粗邊日系學院風', ratio: '5.5 頭身', outline: '中粗俐落黑邊', hair: '暖棕微捲鮑伯短髮＋交叉髮夾', outfit: '荷葉白襯衫＋深藍金鈕背心＋百褶裙', prop: '深灰平板＋引導手勢', tags: ['日系動漫', '棕短髮', '深藍背心', '忠實圖5'] },
+      { id: 'olala_ai_02', role: 'olala', num: 2, batch: 'v1', style: 'pop', title: '俐落粗線短褲開店顧問', ratio: '4.5 頭身', outline: '粗黑均勻卡通線', hair: '焦糖棕微捲短髮＋髮夾', outfit: '荷葉白襯衫＋深藍背心＋高腰短褲', prop: '店面版型夾板＋比讚', tags: ['美日卡通', '棕短髮', '短褲', '店面夾板'] },
+      { id: 'olala_ai_03', role: 'olala', num: 3, batch: 'v1', style: 'anime', title: '亮澤貼紙粗邊格紋裙', ratio: '4.8 頭身', outline: '粗黑清晰動漫卡通邊', hair: '栗子棕微捲短髮＋交叉夾', outfit: '荷葉白襯衫＋深藍背心＋格紋百褶裙', prop: '平板＋靈感一指手勢', tags: ['日系動漫', '棕短髮', '格紋裙', '忠實圖5'] },
+      { id: 'olala_ai_04', role: 'olala', num: 4, batch: 'v1', style: 'pop', title: '動感球鞋極速開店教練', ratio: '5 頭身', outline: '粗黑銳利動感漫畫線', hair: '蜂蜜棕層次短髮＋交叉夾', outfit: '短袖白襯衫＋藍蝴蝶結＋深藍背心＋球鞋', prop: '開店火箭清單夾板＋筆', tags: ['美日卡通', '球鞋', '清單夾板', '60秒開店'] },
+      { id: 'olala_ai_05', role: 'olala', num: 5, batch: 'v1', style: 'chibi', title: '半 Q 版全息小店耳麥', ratio: '3.8 頭身', outline: '圓潤粗黑邊', hair: '蓬鬆微捲棕短髮＋交叉夾', outfit: '荷葉白襯衫＋深藍背心＋花邊裙', prop: '耳麥＋懸浮全息小店', tags: ['Q版', '棕短髮', '耳麥', '全息小店'] },
+      { id: 'olala_ai_06', role: 'olala', num: 6, batch: 'v1', style: 'pop', title: '潮流銳角粗線策略軍師', ratio: '5 頭身', outline: '超粗俐落美日流行黑邊', hair: '深咖啡鮑伯短髮＋金髮夾', outfit: '白襯衫＋藍大蝴蝶結＋深藍背心＋卡其裙', prop: '數據儀表板平板＋觸控筆', tags: ['美日卡通', '深短髮', '超粗黑邊', '數據平板'] },
+      { id: 'olala_ai_07', role: 'olala', num: 7, batch: 'v1', style: 'chibi', title: '4 頭身 60 秒碼錶甜心', ratio: '3.8 頭身', outline: '超粗圓潤貼紙黑邊', hair: '奶茶棕蓬鬆短髮＋金交叉夾', outfit: '荷葉白襯衫＋深藍背心＋百褶裙', prop: '金色碼錶＋開店清單', tags: ['Q版', '60秒碼錶', '清單', '超粗黑邊'] },
+      { id: 'olala_ai_08', role: 'olala', num: 8, batch: 'v1', style: 'pop', title: '韓系格紋馬甲設計顧問', ratio: '5.5 頭身', outline: '銳利粗黑時尚漫畫線', hair: '栗棕微亂鮑伯短髮＋髮夾', outfit: '米白泡泡袖＋灰格紋背心＋短褲＋短靴', prop: '多主題店面配色平板', tags: ['美日卡通', '格紋背心', '短靴', '店面設計'] },
+      { id: 'olala_ai_09', role: 'olala', num: 9, batch: 'v1', style: 'sticker', title: '酒紅背心數據圖表顧問', ratio: '5 頭身', outline: '粗黑手繪漫畫筆觸', hair: '焦糖金蓬鬆短髮＋深色夾', outfit: '荷葉白襯衫＋酒紅雙排扣背心＋百褶裙', prop: '成長折線圖夾板＋比讚', tags: ['粗框向量', '酒紅背心', '數據圖表', '定價分析'] },
+      { id: 'olala_ai_10', role: 'olala', num: 10, batch: 'v1', style: 'anime', title: 'Live2D 圓框眼鏡設計師', ratio: '5 頭身', outline: '俐落純黑粗外框', hair: '可可棕蓬鬆短髮＋圓眼鏡', outfit: '荷葉白襯衫＋孔雀藍背心＋條紋百褶裙', prop: '銀色簡約平板', tags: ['日系動漫', '圓眼鏡', '孔雀藍背心', '平板'] },
+      { id: 'olala_ai_11', role: 'olala', num: 11, batch: 'v1', style: 'pop', title: '音遊感響指一秒開店', ratio: '4.5 頭身', outline: '極粗純黑遊戲立繪線', hair: '深棕活力短髮＋青藍髮夾', outfit: '金邊深藍背心＋藍蝴蝶結＋球鞋', prop: '響指火花＋OPEN 全息小店', tags: ['美日卡通', '球鞋', '全息小店', '超粗黑邊'] },
+      { id: 'olala_ai_12', role: 'olala', num: 12, batch: 'v1', style: 'chibi', title: 'LINE 貼圖風溫柔小助手', ratio: '4 頭身', outline: '超粗溫潤深褐黑邊', hair: '肉桂棕微捲短髮＋交叉夾', outfit: '荷葉白襯衫＋深藍背心＋百褶裙', prop: '微笑平板＋商品型錄', tags: ['Q版', 'LINE貼圖風', '商品型錄', '超粗黑邊'] },
+      { id: 'olala_ai_13', role: 'olala', num: 13, batch: 'v1', style: 'sticker', title: '扁平向量都會西裝褲顧問', ratio: '5.5 頭身', outline: '均勻粗黑向量邊線', hair: '亞麻灰棕齊耳短髮＋金夾', outfit: '白泡泡袖＋雙色背心＋九分西裝褲', prop: '設計作品集＋筆', tags: ['粗框向量', '西裝褲', '扁平插畫', '專業設計'] },
+      { id: 'olala_ai_14', role: 'olala', num: 14, batch: 'v1', style: 'sticker', title: '超粗刀模貼紙貝雷帽', ratio: '4.5 頭身', outline: '極粗貼紙剪影黑框', hair: '蜂蜜栗短髮＋深藍貝雷帽', outfit: '荷葉白襯衫＋深藍背心＋格紋滾邊裙', prop: '發光數據儀表板平板', tags: ['粗框向量', '貝雷帽', '超粗黑邊', '貼紙風'] },
+      { id: 'olala_ai_15', role: 'olala', num: 15, batch: 'v1', style: 'chibi', title: '3.5 頭身超萌小店招牌', ratio: '3.2 頭身', outline: '粗黑順滑可愛線', hair: '暖棕微捲短髮＋雙交叉夾', outfit: '荷葉白襯衫＋深藍金鈕背心＋百褶裙', prop: '可愛迷你店面立牌＋揮手', tags: ['Q版', '超萌Q版', '小店立牌'] },
+      { id: 'olala_ai_16', role: 'olala', num: 16, batch: 'v1', style: 'pop', title: '復古賽璐珞型錄顧問', ratio: '5 頭身', outline: '俐落粗黑懷舊動畫線', hair: '深巧克力齊下巴短髮＋耳麥', outfit: '捲袖白襯衫＋深藍背心＋窄裙', prop: '商品目錄手冊＋筆', tags: ['美日卡通', '耳麥', '商品型錄', '幹練'] },
+      { id: 'olala_ai_17', role: 'olala', num: 17, batch: 'v1', style: 'anime', title: '創意配色師雙色背心', ratio: '5 頭身', outline: '超粗純黑動漫漫畫線', hair: '淺棕微捲短髮＋星星髮夾', outfit: '荷葉白襯衫＋米藍撞色背心＋綁帶靴', prop: '主題色票平板＋觸控筆', tags: ['日系動漫', '撞色背心', '短靴', '超粗黑邊'] },
+      { id: 'olala_ai_18', role: 'olala', num: 18, batch: 'v1', style: 'sticker', title: '科技感藍白極速開店', ratio: '4.2 頭身', outline: '滑順粗黑卡通邊線', hair: '深棕俐落短髮＋青藍髮夾', outfit: '青藍滾邊深藍背心＋百褶裙＋球鞋', prop: '發光耳麥＋全息小店平板', tags: ['粗框向量', '球鞋', '耳麥', '全息小店'] },
+      { id: 'olala_ai_19', role: 'olala', num: 19, batch: 'v1', style: 'chibi', title: '日系繪本手感小店夥伴', ratio: '4.2 頭身', outline: '手繪麥克筆粗黑線', hair: '栗子棕微捲短髮＋交叉夾', outfit: '米白荷葉襯衫＋深藍背心＋焦糖長裙', prop: '包裹禮盒＋開店清單', tags: ['Q版', '大地色', '禮盒', '手繪溫暖'] },
+      { id: 'olala_ai_20', role: 'olala', num: 20, batch: 'v1', style: 'sticker', title: '極簡超粗向量品牌圖標', ratio: '4 頭身', outline: '最粗一致純黑向量線', hair: '暖棕微捲短髮＋金交叉夾', outfit: '藍蝴蝶結白襯衫＋深藍背心＋百褶裙', prop: '商店圖示平板＋揮手', tags: ['粗框向量', '超粗黑邊', '品牌圖標'] },
+
+      // ==================== Olala AI #21-#40 (v2 Simplified Dynamic) ====================
+      { id: 'olala_ai_21', role: 'olala', num: 21, batch: 'v2', style: 'simple_vec', title: '極簡扁平奔跑指向', ratio: '2.8 頭身', outline: '均勻純黑粗線・無陰影', hair: '暖棕簡化短髮＋黃色 X 髮夾', outfit: '純色白襯衫＋藍蝴蝶結＋深藍背心裙', prop: '向右奔跑＋手指指向', tags: ['簡化版', '極簡向量', '跑動', '指向', 'Duolingo風'] },
+      { id: 'olala_ai_22', role: 'olala', num: 22, batch: 'v2', style: 'simple_vec', title: '清爽貼紙指向右側', ratio: '3 頭身', outline: '粗黑均勻卡通外框', hair: '焦糖棕短髮＋雙色小髮夾', outfit: '極簡白襯衫＋紅蝴蝶結＋深藍背心短褲', prop: '迷你平板＋向右指向', tags: ['簡化版', '極簡向量', '短褲', '平板', '指向'] },
+      { id: 'olala_ai_23', role: 'olala', num: 23, batch: 'v2', style: 'simple_vec', title: '2.5 頭身跳躍小店雨棚', ratio: '2.5 頭身', outline: '超粗純黑幾何邊線', hair: '暖棕短髮＋黃紅小髮夾', outfit: '極簡白襯衫＋藍蝴蝶結＋深藍背心裙', prop: '手托迷你紅白商店＋跳躍', tags: ['簡化版', '極簡向量', '小店圖示', '跳躍', '64px清晰'] },
+      { id: 'olala_ai_24', role: 'olala', num: 24, batch: 'v2', style: 'simple_vec', title: 'App UI 極簡碼錶指上', ratio: '3.2 頭身', outline: '俐落滑順黑邊・扁平填色', hair: '整齊棕短髮＋雙色小夾', outfit: '極簡白襯衫＋深藍背心＋窄裙', prop: '60 秒金碼錶＋指向上方', tags: ['簡化版', '極簡向量', '60秒碼錶', '指向', 'App介面風'] },
+      { id: 'olala_ai_25', role: 'olala', num: 25, batch: 'v2', style: 'simple_vec', title: '超粗品牌圖標快走揮手', ratio: '2.6 頭身', outline: '極粗純黑外輪廓', hair: '栗子棕曲線短髮＋金髮夾', outfit: '極簡白襯衫＋深藍背心＋星星名牌', prop: '輕快行走＋揮手打招呼', tags: ['簡化版', '極簡向量', '走路', '揮手', '超粗黑邊'] },
+      { id: 'olala_ai_26', role: 'olala', num: 26, batch: 'v2', style: 'simple_kawaii', title: '2.2 頭身日系豆豆眼小跑', ratio: '2.2 頭身', outline: '溫潤粗黑深褐手繪線', hair: '蓬鬆棕短髮＋粉黃髮夾', outfit: '超簡白衣＋深藍背心＋短裙', prop: '迷你勾選清單＋小跑速度線', tags: ['簡化版', '日系貼圖', '2頭身', '跑動', '豆豆眼'] },
+      { id: 'olala_ai_27', role: 'olala', num: 27, batch: 'v2', style: 'simple_kawaii', title: '極簡角落生物風左指', ratio: '2.5 頭身', outline: '圓滑粗黑邊・溫暖色塊', hair: '奶茶棕短髮＋雙交叉夾', outfit: '極簡白衣＋藍蝴蝶結＋深藍背心裙', prop: '金色小商店＋向左指向', tags: ['簡化版', '日系貼圖', '小店圖示', '指向'] },
+      { id: 'olala_ai_28', role: 'olala', num: 28, batch: 'v2', style: 'simple_kawaii', title: '麥克筆手感鉛筆指向', ratio: '2.8 頭身', outline: '粗黑簽字筆卡通線', hair: '深棕微捲短髮＋雙色髮夾', outfit: '極簡白襯衫＋紅蝴蝶結＋深藍背心', prop: '小黃鉛筆＋熱情斜上指', tags: ['簡化版', '日系貼圖', '鉛筆', '指向', '活潑'] },
+      { id: 'olala_ai_29', role: 'olala', num: 29, batch: 'v2', style: 'simple_kawaii', title: '2 頭身超萌跳躍耳麥', ratio: '2 頭身', outline: '極粗圓滑黑線・零雜訊', hair: '蓬鬆棕短髮＋雙色夾＋耳麥', outfit: '超簡深藍背心＋藍蝴蝶結＋短裙', prop: '雙腳離地跳躍＋向上指', tags: ['簡化版', '日系貼圖', '2頭身', '跳躍', '耳麥'] },
+      { id: 'olala_ai_30', role: 'olala', num: 30, batch: 'v2', style: 'simple_kawaii', title: '閃亮大眼貼紙衝刺跑', ratio: '2.8 頭身', outline: '粗黑順滑可愛外框', hair: '栗子棕短髮＋雙色髮夾', outfit: '極簡白衣＋紅蝴蝶結＋深藍背心裙', prop: '迷你商店卡＋奔跑速度線', tags: ['簡化版', '日系貼圖', '跑動', '商店卡', '閃亮眼'] },
+      { id: 'olala_ai_31', role: 'olala', num: 31, batch: 'v2', style: 'simple_action', title: '飛天小女警系幾何飛跳', ratio: '2.6 頭身', outline: '銳利超粗幾何純黑線', hair: '深棕俐落短髮＋青藍耳麥', outfit: '簡化白襯衫＋深藍背心＋百褶裙', prop: '空中飛跳＋向右指向', tags: ['簡化版', '動感卡通', '幾何風', '跳躍', '指向'] },
+      { id: 'olala_ai_32', role: 'olala', num: 32, batch: 'v2', style: 'simple_action', title: '美式獨立遊戲大步指向', ratio: '3 頭身', outline: '純黑粗實復古卡通線', hair: '棕短髮＋粉綠髮夾', outfit: '極簡白衣＋深藍背心＋俐落短褲', prop: '跨步快走＋向前指向', tags: ['簡化版', '動感卡通', '短褲', '走路', '指向'] },
+      { id: 'olala_ai_33', role: 'olala', num: 33, batch: 'v2', style: 'simple_action', title: '極簡四格漫畫前傾指左', ratio: '3.2 頭身', outline: '醒目粗黑美漫輪廓線', hair: '暖棕鮑伯短髮＋雙色夾', outfit: '極簡白衣＋酒紅背心＋黑蝴蝶結', prop: '前傾熱情指向左側功能', tags: ['簡化版', '動感卡通', '酒紅背心', '指向'] },
+      { id: 'olala_ai_34', role: 'olala', num: 34, batch: 'v2', style: 'simple_action', title: 'Spine 骨骼動畫輕量日系', ratio: '3.2 頭身', outline: '俐落粗黑線・清晰分件', hair: '暖棕短髮＋紅黃夾＋發光耳機', outfit: '簡約白襯衫＋深藍針織背心＋百褶裙', prop: '墊腳輕跳＋指向上方', tags: ['簡化版', '動感卡通', 'Spine分件', '日系可愛', '指向'] },
+      { id: 'olala_ai_35', role: 'olala', num: 35, batch: 'v2', style: 'simple_action', title: '極粗刀模外框衝刺商店', ratio: '2.8 頭身', outline: '超粗剪影外黑框・內線極簡', hair: '暖棕飄動短髮＋雙色夾', outfit: '極簡白襯衫＋紅蝴蝶結＋深藍背心', prop: '衝刺奔跑＋小店方卡', tags: ['簡化版', '動感卡通', '超粗黑邊', '跑動', '商店卡'] },
+      { id: 'olala_ai_36', role: 'olala', num: 36, batch: 'v2', style: 'simple_vec', title: '韓系 Kakao 風溫柔散步', ratio: '3 頭身', outline: '圓滑一致粗黑線・純平塗', hair: '整齊暖棕短髮＋雙髮夾', outfit: '極簡白衣＋深藍背心＋百褶裙', prop: '散步姿勢＋熱情揮手', tags: ['簡化版', '極簡向量', '韓系極簡', '走路'] },
+      { id: 'olala_ai_37', role: 'olala', num: 37, batch: 'v2', style: 'simple_action', title: '30% 細節日系動漫極簡版', ratio: '3.2 頭身', outline: '粗黑純色賽璐珞・低細節', hair: '暖棕短髮＋交叉髮夾', outfit: '簡約白襯衫＋藍蝴蝶結＋深藍背心裙', prop: '俐落向右上方指向', tags: ['簡化版', '動感卡通', '日系極簡', '忠實圖5', '指向'] },
+      { id: 'olala_ai_38', role: 'olala', num: 38, batch: 'v2', style: 'simple_vec', title: '64px 超清晰微縮碼錶圖標', ratio: '2.5 頭身', outline: '極致清晰等寬粗黑向量線', hair: '深棕短髮＋金色雙髮夾', outfit: '極簡白衣＋藍蝴蝶結＋深藍背心裙', prop: '簡化金碼錶＋指向右上', tags: ['簡化版', '極簡向量', '64px清晰', '60秒碼錶', '指向'] },
+      { id: 'olala_ai_39', role: 'olala', num: 39, batch: 'v2', style: 'simple_kawaii', title: '活力圓潤跳躍指天', ratio: '2.8 頭身', outline: '親切圓滑粗黑邊', hair: '蜂蜜棕彈性短髮＋雙髮夾', outfit: '極簡白衣＋孔雀藍背心＋球鞋', prop: '開心跳躍＋單手舉高指向', tags: ['簡化版', '日系貼圖', '孔雀藍背心', '跳躍', '指向'] },
+      { id: 'olala_ai_40', role: 'olala', num: 40, batch: 'v2', style: 'simple_vec', title: '終極 5 色純粹奔跑剪影', ratio: '2.8 頭身', outline: '等寬超粗純黑線・僅 5 色塊', hair: '最簡棕短髮＋金色小髮夾', outfit: '純色白衣＋深藍背心＋藍裙', prop: '黃色小店提袋＋奔跑向前指', tags: ['簡化版', '極簡向量', '最簡5色', '跑動', '指向'] },
+
+      // ==================== Lala AI #41-#50 (v3 Board + Pen) ====================
+      { id: 'lala_ai_41', role: 'lala', num: 41, batch: 'v3', style: 'board_simple', title: '極簡向量拿平板＋筆', ratio: '2.8 頭身', outline: '均勻純黑粗線・純平塗', hair: '深棕簡化長髮＋髮夾', outfit: '極簡深藍西裝＋白 V 領＋短裙', prop: '一手銀平板＋一手觸控筆', tags: ['板+筆', '簡化版', '極簡向量', '平板', '拿筆'] },
+      { id: 'lala_ai_42', role: 'lala', num: 42, batch: 'v3', style: 'board_simple', title: '清爽貼紙 Q 版記筆記', ratio: '3.2 頭身', outline: '粗黑均勻卡通外框', hair: '亮黑簡化長髮＋雙色髮夾', outfit: '簡約炭灰西裝＋白內搭＋深藍裙', prop: '懷抱銀平板＋右手舉筆', tags: ['板+筆', '簡化版', '黑髮', '平板', '拿筆'] },
+      { id: 'lala_ai_43', role: 'lala', num: 43, batch: 'v3', style: 'board_simple', title: '2.5 頭身日系筆點臉頰', ratio: '2.5 頭身', outline: '超粗圓潤手繪黑線', hair: '暖栗棕簡化捲長髮', outfit: '簡約米白西裝＋深藍洋裝', prop: '懷抱銀平板＋筆點臉頰', tags: ['板+筆', '簡化版', '日系貼圖', '平板', '拿筆'] },
+      { id: 'lala_ai_44', role: 'lala', num: 44, batch: 'v3', style: 'board_simple', title: 'Lala01 輕量 Q 版分件', ratio: '3.2 頭身', outline: '俐落粗黑線・Spine 友善', hair: '深棕黑長髮＋雙銀髮夾', outfit: 'Lala #01 同款簡化深藍套裝', prop: '左手銀平板＋右手白觸控筆', tags: ['板+筆', '簡化版', 'Lala01風格', '平板', '拿筆'] },
+      { id: 'lala_ai_45', role: 'lala', num: 45, batch: 'v3', style: 'board_simple', title: '極粗刀模外框酒紅拿筆', ratio: '3.2 頭身', outline: '超粗剪影外黑框', hair: '蜂蜜金簡化大波浪長髮', outfit: '簡約酒紅西裝＋白上衣＋深裙', prop: '腋下深色平板＋舉起黑筆', tags: ['板+筆', '簡化版', '超粗黑邊', '金髮', '拿筆'] },
+      { id: 'lala_ai_46', role: 'lala', num: 46, batch: 'v3', style: 'board_sleek', title: 'Lala01 直系進化粗黑邊', ratio: '5.2 頭身', outline: '比 #01 更粗俐落黑外框', hair: '深棕黑長直髮＋雙髮夾', outfit: 'Lala #01 經典深藍西裝鉛筆裙', prop: '銀色平板＋觸控筆書寫中', tags: ['板+筆', 'Lala01直系', '深藍套裝', '平板', '拿筆'] },
+      { id: 'lala_ai_47', role: 'lala', num: 47, batch: 'v3', style: 'board_sleek', title: '暖棕米白外套輕舉筆', ratio: '5 頭身', outline: '粗黑俐落清爽賽璐珞', hair: '焦糖暖棕波浪長髮＋金夾', outfit: '米白西裝外套＋深藍內搭窄裙', prop: '左手銀平板＋右手舉起金屬筆', tags: ['板+筆', '米白外套', '棕髮', '平板', '拿筆'] },
+      { id: 'lala_ai_48', role: 'lala', num: 48, batch: 'v3', style: 'board_sleek', title: '遊戲立繪發光平板＋筆', ratio: '4.2 頭身', outline: '極粗黑外框＋星光眼', hair: '藍黑飄逸長髮＋青金雙夾', outfit: '深灰條紋西裝＋白上衣＋窄裙', prop: '青藍發光邊平板＋手寫筆', tags: ['板+筆', '超粗黑邊', '發光平板', '條紋西裝', '拿筆'] },
+      { id: 'lala_ai_49', role: 'lala', num: 49, batch: 'v3', style: 'board_sleek', title: '極簡扁平都會夾板書寫', ratio: '5 頭身', outline: '等寬粗黑向量線・極少摺痕', hair: '深咖啡俐落直長髮', outfit: '極簡卡其西裝＋白 V 領＋深藍裙', prop: '簡約紀錄夾板＋金屬筆書寫', tags: ['板+筆', '扁平向量', '卡其外套', '夾板', '拿筆'] },
+      { id: 'lala_ai_50', role: 'lala', num: 50, batch: 'v3', style: 'board_sleek', title: '4.2 頭身黃金比例 Lala01', ratio: '4.2 頭身', outline: '平衡粗黑線・網頁動態首選', hair: '深棕黑長髮＋雙髮夾', outfit: 'Lala #01 精簡版深藍西裝套裝', prop: '銀色平板＋觸控筆點擊中', tags: ['板+筆', 'Lala01直系', '黃金比例', '平板', '拿筆'] },
+
+      // ==================== Olala AI #41-#50 (v3 Board + Pen) ====================
+      { id: 'olala_ai_41', role: 'olala', num: 41, batch: 'v3', style: 'board_simple', title: '極簡向量拿平板＋筆', ratio: '2.8 頭身', outline: '均勻純黑粗線・純平塗', hair: '暖棕簡化短髮＋交叉髮夾', outfit: '極簡白襯衫＋藍蝴蝶結＋深藍背心裙', prop: '一手銀平板＋一手觸控筆', tags: ['板+筆', '簡化版', '極簡向量', '平板', '拿筆'] },
+      { id: 'olala_ai_42', role: 'olala', num: 42, batch: 'v3', style: 'board_simple', title: '清爽貼紙 Q 版記筆記', ratio: '3.2 頭身', outline: '粗黑均勻卡通外框', hair: '焦糖棕短髮＋交叉髮夾', outfit: '簡約白襯衫＋深藍背心＋百褶裙', prop: '懷抱銀平板＋右手舉筆', tags: ['板+筆', '簡化版', '棕短髮', '平板', '拿筆'] },
+      { id: 'olala_ai_43', role: 'olala', num: 43, batch: 'v3', style: 'board_simple', title: '2.5 頭身日系筆點臉頰', ratio: '2.5 頭身', outline: '超粗圓潤手繪黑線', hair: '奶茶棕短髮＋粉黃髮夾', outfit: '極簡白襯衫＋藍蝴蝶結＋深藍背心裙', prop: '懷抱銀平板＋筆點臉頰', tags: ['板+筆', '簡化版', '日系貼圖', '平板', '拿筆'] },
+      { id: 'olala_ai_44', role: 'olala', num: 44, batch: 'v3', style: 'board_simple', title: 'Olala01 輕量 Q 版分件', ratio: '3.2 頭身', outline: '俐落粗黑線・Spine 友善', hair: '暖棕微捲短髮＋金交叉夾', outfit: 'Olala #01 同款簡化背心百褶裙', prop: '左手銀平板＋右手白觸控筆', tags: ['板+筆', '簡化版', 'Olala01風格', '平板', '拿筆'] },
+      { id: 'olala_ai_45', role: 'olala', num: 45, batch: 'v3', style: 'board_simple', title: '極粗刀模外框孔雀藍拿筆', ratio: '3.2 頭身', outline: '超粗剪影外黑框', hair: '栗子棕短髮＋雙色髮夾', outfit: '簡約白襯衫＋孔雀藍背心＋百褶裙', prop: '懷抱深色平板＋舉起黑筆', tags: ['板+筆', '簡化版', '超粗黑邊', '孔雀藍背心', '拿筆'] },
+      { id: 'olala_ai_46', role: 'olala', num: 46, batch: 'v3', style: 'board_sleek', title: 'Olala01 直系進化粗黑邊', ratio: '5.2 頭身', outline: '比 #01 更粗俐落黑外框', hair: '暖棕微捲鮑伯短髮＋交叉夾', outfit: 'Olala #01 經典荷葉白襯衫＋深藍背心', prop: '銀色平板＋觸控筆書寫中', tags: ['板+筆', 'Olala01直系', '深藍背心', '平板', '拿筆'] },
+      { id: 'olala_ai_47', role: 'olala', num: 47, batch: 'v3', style: 'board_sleek', title: '格紋滾邊裙輕舉金屬筆', ratio: '5 頭身', outline: '粗黑俐落清爽賽璐珞', hair: '暖棕微捲短髮＋雙交叉夾', outfit: '荷葉白襯衫＋深藍背心＋格紋邊百褶裙', prop: '右手銀平板＋左手輕舉金屬筆', tags: ['板+筆', '格紋邊裙', '棕短髮', '平板', '拿筆'] },
+      { id: 'olala_ai_48', role: 'olala', num: 48, batch: 'v3', style: 'board_sleek', title: '遊戲立繪發光平板＋筆', ratio: '4.2 頭身', outline: '極粗黑外框＋星光眼', hair: '深棕活力短髮＋青金雙夾', outfit: '白襯衫＋金邊深藍背心＋AI名牌', prop: '青藍發光邊平板＋手寫筆', tags: ['板+筆', '超粗黑邊', '發光平板', '深藍背心', '拿筆'] },
+      { id: 'olala_ai_49', role: 'olala', num: 49, batch: 'v3', style: 'board_sleek', title: '極簡扁平都會褲裝夾板', ratio: '5 頭身', outline: '等寬粗黑向量線・極少摺痕', hair: '亞麻灰棕齊耳短髮＋金夾', outfit: '白泡泡袖＋深藍背心＋九分西裝褲', prop: '簡約平板板子＋金屬筆書寫', tags: ['板+筆', '扁平向量', '西裝褲', '平板', '拿筆'] },
+      { id: 'olala_ai_50', role: 'olala', num: 50, batch: 'v3', style: 'board_sleek', title: '4.2 頭身黃金比例 Olala01', ratio: '4.2 頭身', outline: '平衡粗黑線・網頁動態首選', hair: '暖棕微捲短髮＋金交叉夾', outfit: 'Olala #01 精簡版荷葉領深藍背心', prop: '銀色平板＋觸控筆點擊中', tags: ['板+筆', 'Olala01直系', '黃金比例', '平板', '拿筆'] }
+    ];
+
+    function safeLoadFavs() {
+      try {
+        return JSON.parse(window.localStorage.getItem('shopland_ai_favs_v1') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function safeSaveFavs(favSet) {
+      try {
+        window.localStorage.setItem('shopland_ai_favs_v1', JSON.stringify([...favSet]));
+      } catch (e) {}
+    }
+
+    const state = {
+      tab: 'all',
+      batch: 'v3', // Default directly to the newest #41-#50 board+pen batch
+      style: 'all',
+      density: 'normal',
+      query: '',
+      favs: new Set(safeLoadFavs()),
+      duoLalaNum: 46,
+      duoOlalaNum: 46,
+      mockRole: 'lala',
+      mockPatrol: true,
+      lbList: [],
+      lbIndex: 0
+    };
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const charCode = (c) => `${c.role === 'lala' ? 'Lala' : 'Olala'} #${pad2(c.num)}`;
+    const getImgSrc = (id) => IMAGE_MAP[id] || `./images/${id}.jpg`;
+
+    function toggleFav(id) {
+      if (state.favs.has(id)) state.favs.delete(id);
+      else state.favs.add(id);
+      safeSaveFavs(state.favs);
+      renderAll();
+    }
+
+    function getAvailableStyles() {
+      if (state.tab === 'favs' || state.batch === 'all') {
+        return ['all', 'board_simple', 'board_sleek', 'simple_vec', 'simple_kawaii', 'simple_action', 'anime', 'pop', 'sticker', 'chibi'];
+      }
+      if (state.batch === 'v3') {
+        return ['all', 'board_simple', 'board_sleek'];
+      }
+      if (state.batch === 'v2') {
+        return ['all', 'simple_vec', 'simple_kawaii', 'simple_action'];
+      }
+      return ['all', 'anime', 'pop', 'sticker', 'chibi'];
+    }
+
+    function getFilteredList() {
+      const q = state.query.trim().toLowerCase();
+      return CHARACTERS.filter((c) => {
+        if (state.tab === 'favs') {
+          if (!state.favs.has(c.id)) return false;
+        } else {
+          if (state.batch !== 'all' && c.batch !== state.batch) return false;
+          if (state.tab === 'lala' && c.role !== 'lala') return false;
+          if (state.tab === 'olala' && c.role !== 'olala') return false;
+        }
+        if (state.style !== 'all' && c.style !== state.style) return false;
+        if (q) {
+          const hay = [
+            charCode(c), `#${pad2(c.num)}`, `#${c.num}`,
+            c.batch === 'v3' ? '板+筆 拿板拿筆' : c.batch === 'v2' ? '簡化動態版' : '初版',
+            STYLE_LABELS[c.style] || '',
+            c.title, c.ratio, c.outline, c.hair, c.outfit, c.prop, ...c.tags
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTabsAndControls() {
+      const batchCount = state.batch === 'all' ? 100 : state.batch === 'v3' ? 20 : 40;
+      const roleCount = state.batch === 'all' ? 50 : state.batch === 'v3' ? 10 : 20;
+      document.getElementById('tabAllCount').textContent = batchCount;
+      document.getElementById('tabLalaCount').textContent = roleCount;
+      document.getElementById('tabOlalaCount').textContent = roleCount;
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = `tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]'
+        }`;
+      });
+
+      const showBatch = state.tab !== 'duo' && state.tab !== 'favs';
+      document.getElementById('batchSwitcher').classList.toggle('hidden', !showBatch);
+      document.querySelectorAll('.batch-btn').forEach((btn) => {
+        const active = btn.dataset.batch === state.batch;
+        btn.className = `batch-btn px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+      });
+
+      const styles = getAvailableStyles();
+      if (!styles.includes(state.style)) state.style = 'all';
+      const chipContainer = document.getElementById('styleChipsContainer');
+      chipContainer.innerHTML = styles.map((st) => {
+        const active = st === state.style;
+        const label = st === 'all' ? '全部畫風' : STYLE_LABELS[st];
+        return `<button data-style="${st}" class="style-chip shrink-0 px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+            : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${label}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.density-btn').forEach((btn) => {
+        const active = btn.dataset.density === state.density;
+        btn.className = `density-btn px-2 py-1 rounded-md cursor-pointer font-semibold ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'
+        }`;
+      });
+    }
+
+    function renderGallery() {
+      const isDuo = state.tab === 'duo';
+      document.getElementById('galleryControls').classList.toggle('hidden', isDuo);
+      document.getElementById('galleryGrid').classList.toggle('hidden', isDuo);
+      document.getElementById('duoSection').classList.toggle('hidden', !isDuo);
+
+      if (isDuo) {
+        document.getElementById('emptyState').classList.add('hidden');
+        renderDuo();
+        return;
+      }
+
+      const list = getFilteredList();
+      const grid = document.getElementById('galleryGrid');
+      const empty = document.getElementById('emptyState');
+
+      const densityClasses = {
+        compact: 'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5',
+        normal: 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4',
+        large: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5'
+      };
+      grid.className = densityClasses[state.density];
+
+      const batchLabel = state.tab === 'favs'
+        ? '全部收藏'
+        : state.batch === 'v3' ? '拿板＋筆 #41–#50' : state.batch === 'v2' ? '簡化動態版 #21–#40' : state.batch === 'v1' ? '初版 #01–#20' : '全部 100 款';
+      document.getElementById('resultStats').textContent = `顯示 ${list.length} 款角色（範圍：${batchLabel}）`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((c) => {
+        const isFav = state.favs.has(c.id);
+        const roleBadge = c.role === 'lala' ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white';
+        const roleText = c.role === 'lala' ? `Lala #${pad2(c.num)}` : `Olala #${pad2(c.num)}`;
+        const badgeTag = c.batch === 'v3' ? '<span class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-sky-400 text-slate-900 shadow-sm">板+筆</span>' : c.batch === 'v2' ? '<span class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900 shadow-sm">簡化</span>' : '';
+        return `
+          <article class="group rounded-2xl border ${isFav ? 'border-rose-500 ring-2 ring-rose-500/30' : 'border-[var(--border)]'} bg-[var(--card)] overflow-hidden flex flex-col transition hover:shadow-md">
+            <div class="relative char-stage p-2 flex items-center justify-center overflow-hidden cursor-pointer" data-zoom="${c.id}">
+              <img src="${getImgSrc(c.id)}" alt="${roleText} ${c.title}" loading="lazy"
+                class="transition duration-200 group-hover:scale-[1.04]" />
+              <div class="absolute top-2 left-2 flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold shadow-sm ${roleBadge}">${roleText}</span>
+                ${badgeTag}
+              </div>
+              <button type="button" data-fav="${c.id}" aria-label="收藏"
+                class="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-sm border transition cursor-pointer ${
+                  isFav
+                    ? 'bg-rose-500 text-white border-rose-500'
+                    : 'bg-white/95 text-slate-600 border-slate-200 hover:text-rose-500'
+                }">
+                ${isFav ? '♥' : '♡'}
+              </button>
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-xs opacity-0 group-hover:opacity-100 transition">
+                放大
+              </span>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between gap-2 border-t border-[var(--border)]">
+              <div>
+                <h3 class="text-xs font-bold truncate" title="${c.title}">${c.title}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate" title="${c.ratio} · ${c.outline}">
+                  ${c.ratio} · ${c.outline}
+                </p>
+                ${state.density !== 'compact' ? `
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2 leading-snug">
+                    ${c.prop}｜${c.hair}
+                  </p>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 pt-1">
+                <button type="button" data-zoom="${c.id}"
+                  class="flex-1 py-1 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)] cursor-pointer">
+                  細看
+                </button>
+                <button type="button" data-pair="${c.id}"
+                  class="flex-1 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+                  ⚖️ 配對
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDuo() {
+      const lala = CHARACTERS.find((c) => c.role === 'lala' && c.num === state.duoLalaNum);
+      const olala = CHARACTERS.find((c) => c.role === 'olala' && c.num === state.duoOlalaNum);
+
+      const renderStrip = (containerId, label, start, end) => {
+        const el = document.getElementById(containerId);
+        let html = `<span class="shrink-0 text-xs font-semibold text-[var(--muted-foreground)] pr-1">${label}</span>`;
+        for (let n = start; n <= end; n++) {
+          const active = state.duoLalaNum === n && state.duoOlalaNum === n;
+          html += `<button type="button" data-quickpair="${n}" class="shrink-0 px-2 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+              : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+          }">#${pad2(n)}</button>`;
+        }
+        el.innerHTML = html;
+      };
+      renderStrip('pairQuickStripV3', '🖊️板+筆:', 41, 50);
+      renderStrip('pairQuickStripV2', '✨簡化版:', 21, 40);
+      renderStrip('pairQuickStripV1', '初版:', 1, 20);
+
+      document.getElementById('duoLalaSelect').value = String(state.duoLalaNum);
+      document.getElementById('duoOlalaSelect').value = String(state.duoOlalaNum);
+
+      document.getElementById('duoLalaImg').src = getImgSrc(lala.id);
+      document.getElementById('duoLalaTitle').textContent = `Lala #${pad2(lala.num)} · ${lala.title}`;
+      document.getElementById('duoLalaMeta').textContent = `${lala.ratio} · ${lala.prop}`;
+      const lFav = state.favs.has(lala.id);
+      const lBtn = document.getElementById('duoLalaFavBtn');
+      lBtn.textContent = lFav ? '♥ 已收藏' : '♡ 收藏';
+      lBtn.className = `shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+        lFav ? 'bg-rose-500 text-white border-rose-500' : 'border-[var(--border)] hover:bg-[var(--accent)]'
+      }`;
+      lBtn.onclick = () => toggleFav(lala.id);
+
+      document.getElementById('duoOlalaImg').src = getImgSrc(olala.id);
+      document.getElementById('duoOlalaTitle').textContent = `Olala #${pad2(olala.num)} · ${olala.title}`;
+      document.getElementById('duoOlalaMeta').textContent = `${olala.ratio} · ${olala.prop}`;
+      const oFav = state.favs.has(olala.id);
+      const oBtn = document.getElementById('duoOlalaFavBtn');
+      oBtn.textContent = oFav ? '♥ 已收藏' : '♡ 收藏';
+      oBtn.className = `shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+        oFav ? 'bg-rose-500 text-white border-rose-500' : 'border-[var(--border)] hover:bg-[var(--accent)]'
+      }`;
+      oBtn.onclick = () => toggleFav(olala.id);
+
+      // Website running / floating simulator
+      const isLalaMock = state.mockRole === 'lala';
+      const activeMock = isLalaMock ? lala : olala;
+      document.getElementById('mockSwitchLala').className = `px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+        isLalaMock ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] border-[var(--border)]'
+      }`;
+      document.getElementById('mockSwitchOlala').className = `px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+        !isLalaMock ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] border-[var(--border)]'
+      }`;
+      const patrolBtn = document.getElementById('mockTogglePatrol');
+      patrolBtn.textContent = state.mockPatrol ? '🏃 跑動巡場：開啟' : '🫧 定點呼吸懸浮';
+      patrolBtn.className = `px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+        state.mockPatrol ? 'bg-amber-400 text-slate-900 border-amber-500' : 'bg-[var(--background)] border-[var(--border)]'
+      }`;
+
+      const runnerWrap = document.getElementById('mockRunnerWrap');
+      runnerWrap.className = `absolute right-4 bottom-3 flex items-end gap-2 ${state.mockPatrol ? 'animate-patrol' : 'animate-float'}`;
+
+      document.getElementById('mockStatusNote').textContent = state.mockPatrol
+        ? '目前模式：跑動巡場模擬（角色在畫面上跑來跑去並指向商品卡片）'
+        : '目前模式：角落定點懸浮模擬（輕微上下呼吸浮動）';
+      document.getElementById('mockSiteLabel').textContent = isLalaMock
+        ? 'ShopLand Mall — 買家購物＆古董鑑定'
+        : 'ShopLand Seller Center — 60 秒極速開店';
+      document.getElementById('mockBubbleName').textContent = isLalaMock
+        ? `Lala AI (#${pad2(lala.num)})`
+        : `Olala AI (#${pad2(olala.num)})`;
+      document.getElementById('mockBubbleText').textContent = isLalaMock
+        ? '看這邊！我幫你比價兼防詐，找到最划算的正品了！'
+        : '點這裡上傳型錄，60 秒幫你把商店跟批發價都開好！';
+      document.getElementById('mockWidgetImg').src = getImgSrc(activeMock.id);
+    }
+
+    function renderSelectionBar() {
+      const favChars = CHARACTERS.filter((c) => state.favs.has(c.id));
+      const lalas = favChars.filter((c) => c.role === 'lala');
+      const olalas = favChars.filter((c) => c.role === 'olala');
+
+      document.getElementById('favCountBadge').textContent = favChars.length;
+      document.getElementById('favTabCount').textContent = favChars.length;
+      document.getElementById('btnClearFavs').classList.toggle('hidden', favChars.length === 0);
+
+      const inline = document.getElementById('selectionSummaryInline');
+      if (favChars.length === 0) {
+        inline.textContent = '還沒收藏任何角色 — 點卡片上的「♡」把喜歡的款式存起來';
+      } else {
+        const parts = [];
+        if (lalas.length) parts.push(`Lala: ${lalas.map((c) => '#' + pad2(c.num)).join(', ')}`);
+        if (olalas.length) parts.push(`Olala: ${olalas.map((c) => '#' + pad2(c.num)).join(', ')}`);
+        inline.textContent = parts.join(' ｜ ');
+      }
+    }
+
+    function openLightbox(id) {
+      const list = getFilteredList();
+      const idx = list.findIndex((c) => c.id === id);
+      state.lbList = idx >= 0 ? list : CHARACTERS;
+      state.lbIndex = idx >= 0 ? idx : CHARACTERS.findIndex((c) => c.id === id);
+      updateLightbox();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function updateLightbox() {
+      const c = state.lbList[state.lbIndex];
+      if (!c) return;
+      document.getElementById('lbImg').src = getImgSrc(c.id);
+      const badge = document.getElementById('lbRoleBadge');
+      badge.textContent = `${charCode(c)} · ${STYLE_LABELS[c.style] || c.style}`;
+      badge.className = `inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
+        c.role === 'lala' ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'
+      }`;
+      document.getElementById('lbTitle').textContent = c.title;
+      document.getElementById('lbBatch').textContent = c.batch === 'v3' ? '🖊️ 拿板＋筆系列（#41–#50）' : c.batch === 'v2' ? '✨ 簡化動態版（#21–#40）' : '初版探索（#01–#20）';
+      document.getElementById('lbRatio').textContent = c.ratio;
+      document.getElementById('lbOutline').textContent = c.outline;
+      document.getElementById('lbHair').textContent = c.hair;
+      document.getElementById('lbOutfit').textContent = c.outfit;
+      document.getElementById('lbProp').textContent = c.prop;
+      document.getElementById('lbTags').innerHTML = c.tags
+        .map((t) => `<span class="px-2 py-0.5 rounded-md text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">#${t}</span>`)
+        .join('');
+
+      const isFav = state.favs.has(c.id);
+      const favBtn = document.getElementById('lbFavBtn');
+      favBtn.textContent = isFav ? '♥ 已加入候選收藏（點擊取消）' : '♡ 加入候選收藏';
+      favBtn.className = `w-full py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+        isFav
+          ? 'bg-rose-500 text-white border-rose-500'
+          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]'
+      }`;
+      favBtn.onclick = () => {
+        toggleFav(c.id);
+        updateLightbox();
+      };
+      document.getElementById('lbPairBtn').onclick = () => {
+        sendToDuo(c.id);
+        document.getElementById('lightboxModal').classList.add('hidden');
+      };
+    }
+
+    function sendToDuo(id) {
+      const c = CHARACTERS.find((x) => x.id === id);
+      if (!c) return;
+      const locked = document.getElementById('lockMatchedPair').checked;
+      if (c.role === 'lala') {
+        state.duoLalaNum = c.num;
+        if (locked) state.duoOlalaNum = c.num;
+        state.mockRole = 'lala';
+      } else {
+        state.duoOlalaNum = c.num;
+        if (locked) state.duoLalaNum = c.num;
+        state.mockRole = 'olala';
+      }
+      state.tab = 'duo';
+      renderAll();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    }
+
+    function buildExportText() {
+      const favChars = CHARACTERS.filter((c) => state.favs.has(c.id));
+      const lalas = favChars.filter((c) => c.role === 'lala');
+      const olalas = favChars.filter((c) => c.role === 'olala');
+      const note = document.getElementById('userNoteInput').value.trim();
+
+      const lines = ['我從 ShopLand AI 選角網站（#01–#50）挑出的候選名單：'];
+      lines.push(lalas.length
+        ? `- Lala AI（長髮）：${lalas.map((c) => `#${pad2(c.num)}（${c.title}）`).join('、')}`
+        : '- Lala AI（長髮）：（尚未收藏）');
+      lines.push(olalas.length
+        ? `- Olala AI（短髮）：${olalas.map((c) => `#${pad2(c.num)}（${c.title}）`).join('、')}`
+        : '- Olala AI（短髮）：（尚未收藏）');
+      if (note) lines.push(`- 我的風格／修改備註：${note}`);
+      return lines.join('\n');
+    }
+
+    function openExportModal() {
+      document.getElementById('exportTextarea').value = buildExportText();
+      document.getElementById('copyStatusMsg').textContent = '';
+      document.getElementById('exportModal').classList.remove('hidden');
+    }
+
+    function renderAll() {
+      renderTabsAndControls();
+      renderGallery();
+      renderSelectionBar();
+    }
+
+    function initDuoSelects() {
+      const lalaSel = document.getElementById('duoLalaSelect');
+      const olalaSel = document.getElementById('duoOlalaSelect');
+      CHARACTERS.filter((c) => c.role === 'lala').forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.num;
+        opt.textContent = `Lala #${pad2(c.num)} ${c.batch === 'v3' ? '[板+筆] ' : c.batch === 'v2' ? '[簡化] ' : ''}· ${c.title}`;
+        lalaSel.appendChild(opt);
+      });
+      CHARACTERS.filter((c) => c.role === 'olala').forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.num;
+        opt.textContent = `Olala #${pad2(c.num)} ${c.batch === 'v3' ? '[板+筆] ' : c.batch === 'v2' ? '[簡化] ' : ''}· ${c.title}`;
+        olalaSel.appendChild(opt);
+      });
+
+      lalaSel.addEventListener('change', (e) => {
+        state.duoLalaNum = Number(e.target.value);
+        if (document.getElementById('lockMatchedPair').checked) state.duoOlalaNum = state.duoLalaNum;
+        renderDuo();
+      });
+      olalaSel.addEventListener('change', (e) => {
+        state.duoOlalaNum = Number(e.target.value);
+        if (document.getElementById('lockMatchedPair').checked) state.duoLalaNum = state.duoOlalaNum;
+        renderDuo();
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.batch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.batch = btn.dataset.batch;
+        state.style = 'all';
+        renderAll();
+      });
+    });
+
+    document.getElementById('styleChipsContainer').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-style]');
+      if (!chip) return;
+      state.style = chip.dataset.style;
+      renderAll();
+    });
+
+    document.querySelectorAll('.density-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.density = btn.dataset.density;
+        renderAll();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.tab = 'all';
+      state.batch = 'v3';
+      state.style = 'all';
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    });
+
+    document.getElementById('galleryGrid').addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(favBtn.dataset.fav);
+        return;
+      }
+      const pairBtn = e.target.closest('[data-pair]');
+      if (pairBtn) {
+        e.stopPropagation();
+        sendToDuo(pairBtn.dataset.pair);
+        return;
+      }
+      const zoomEl = e.target.closest('[data-zoom]');
+      if (zoomEl) {
+        openLightbox(zoomEl.dataset.zoom);
+      }
+    });
+
+    document.getElementById('duoSection').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quickpair]');
+      if (!btn) return;
+      const n = Number(btn.dataset.quickpair);
+      state.duoLalaNum = n;
+      state.duoOlalaNum = n;
+      renderDuo();
+    });
+
+    document.getElementById('btnPrevPair').addEventListener('click', () => {
+      state.duoLalaNum = state.duoLalaNum <= 1 ? 50 : state.duoLalaNum - 1;
+      state.duoOlalaNum = state.duoOlalaNum <= 1 ? 50 : state.duoOlalaNum - 1;
+      renderDuo();
+    });
+
+    document.getElementById('btnNextPair').addEventListener('click', () => {
+      state.duoLalaNum = state.duoLalaNum >= 50 ? 1 : state.duoLalaNum + 1;
+      state.duoOlalaNum = state.duoOlalaNum >= 50 ? 1 : state.duoOlalaNum + 1;
+      renderDuo();
+    });
+
+    document.getElementById('mockSwitchLala').addEventListener('click', () => {
+      state.mockRole = 'lala';
+      renderDuo();
+    });
+    document.getElementById('mockSwitchOlala').addEventListener('click', () => {
+      state.mockRole = 'olala';
+      renderDuo();
+    });
+    document.getElementById('mockTogglePatrol').addEventListener('click', () => {
+      state.mockPatrol = !state.mockPatrol;
+      renderDuo();
+    });
+
+    // Lightbox events
+    document.getElementById('lbClose').addEventListener('click', () => {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    });
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') document.getElementById('lightboxModal').classList.add('hidden');
+    });
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      state.lbIndex = (state.lbIndex - 1 + state.lbList.length) % state.lbList.length;
+      updateLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      state.lbIndex = (state.lbIndex + 1) % state.lbList.length;
+      updateLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+      if (!lbOpen) return;
+      if (e.key === 'Escape') document.getElementById('lightboxModal').classList.add('hidden');
+      if (e.key === 'ArrowLeft') {
+        state.lbIndex = (state.lbIndex - 1 + state.lbList.length) % state.lbList.length;
+        updateLightbox();
+      }
+      if (e.key === 'ArrowRight') {
+        state.lbIndex = (state.lbIndex + 1) % state.lbList.length;
+        updateLightbox();
+      }
+    });
+
+    // Export modal & copy
+    document.getElementById('btnOpenSummary').addEventListener('click', openExportModal);
+    document.getElementById('btnCopyPicks').addEventListener('click', openExportModal);
+    document.getElementById('btnClearFavs').addEventListener('click', () => {
+      state.favs.clear();
+      safeSaveFavs(state.favs);
+      renderAll();
+    });
+    document.getElementById('exportClose').addEventListener('click', () => {
+      document.getElementById('exportModal').classList.add('hidden');
+    });
+    document.getElementById('exportModal').addEventListener('click', (e) => {
+      if (e.target.id === 'exportModal') document.getElementById('exportModal').classList.add('hidden');
+    });
+    document.getElementById('userNoteInput').addEventListener('input', () => {
+      document.getElementById('exportTextarea').value = buildExportText();
+    });
+    document.getElementById('btnDoCopy').addEventListener('click', async () => {
+      const txt = document.getElementById('exportTextarea').value;
+      const msg = document.getElementById('copyStatusMsg');
+      try {
+        await navigator.clipboard.writeText(txt);
+        msg.textContent = '✓ 已複製！直接貼到對話框告訴我就好';
+      } catch (err) {
+        const ta = document.getElementById('exportTextarea');
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        msg.textContent = '✓ 已選取並複製（若未成功可按 Ctrl+C）';
+      }
+    });
+
+    initDuoSelects();
+    renderAll();
+  </script>
+</body>
+</html>
