@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- build:v5-dark-bilingual -->
+  <!-- build:v6-dark-bilingual-originals -->
   <title>ShopLand AI Character Studio — Lala AI × Olala AI (#01–#50)</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ShopLand AI Character Studio — Lala AI × Olala AI (100 Concepts)" />
@@ -181,7 +181,7 @@
             </div>
             <div class="px-3 py-2.5 border-t border-zinc-800 flex items-center justify-between gap-2 text-xs">
               <span id="duoLalaMeta" class="text-zinc-400 truncate"></span>
-              <button id="duoLalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer"></button>
+              <div class="flex items-center gap-1.5 shrink-0"><a id="duoLalaDlBtn" href="#" download class="px-2.5 py-1 rounded-lg border border-zinc-700 text-zinc-200 hover:bg-indigo-600 hover:border-indigo-500 hover:text-white font-semibold"></a><button id="duoLalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer"></button></div>
             </div>
           </div>
 
@@ -199,7 +199,7 @@
             </div>
             <div class="px-3 py-2.5 border-t border-zinc-800 flex items-center justify-between gap-2 text-xs">
               <span id="duoOlalaMeta" class="text-zinc-400 truncate"></span>
-              <button id="duoOlalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer"></button>
+              <div class="flex items-center gap-1.5 shrink-0"><a id="duoOlalaDlBtn" href="#" download class="px-2.5 py-1 rounded-lg border border-zinc-700 text-zinc-200 hover:bg-indigo-600 hover:border-indigo-500 hover:text-white font-semibold"></a><button id="duoOlalaFavBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg border font-semibold cursor-pointer"></button></div>
             </div>
           </div>
         </div>
@@ -328,6 +328,7 @@
         </div>
 
         <div class="space-y-2 pt-2 border-t border-zinc-800">
+          <a id="lbDlBtn" href="#" download class="block w-full py-2 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500 transition"></a>
           <button id="lbFavBtn" type="button" class="w-full py-2 rounded-xl text-xs font-bold border transition cursor-pointer"></button>
           <button id="lbPairBtn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-100 hover:bg-zinc-700 cursor-pointer"></button>
         </div>
@@ -396,6 +397,8 @@
         zoomHover: '放大',
         btnInspect: '細看',
         btnPair: '⚖️ 配對',
+        btnDlShort: '⬇️ 原圖',
+        btnDlFull: '⬇️ 下載高解析原圖 (832×1248)',
         statsFmt: (n, scope) => `顯示 ${n} 款角色（範圍：${scope}）`,
         scopeFavs: '全部收藏',
         scopeV3: '拿板＋筆 #41–#50',
@@ -496,6 +499,8 @@
         zoomHover: 'Zoom',
         btnInspect: 'Inspect',
         btnPair: '⚖️ Pair',
+        btnDlShort: '⬇️ Raw',
+        btnDlFull: '⬇️ Download Original (832×1248)',
         statsFmt: (n, scope) => `Showing ${n} concepts (${scope})`,
         scopeFavs: 'All Favorites',
         scopeV3: 'Board + Pen #41–#50',
@@ -601,6 +606,8 @@
     const loc = (c) => c[state.lang];
     const charCode = (c) => `${c.role === 'lala' ? 'Lala' : 'Olala'} #${pad2(c.num)}`;
     const getImgSrc = (id) => IMAGE_MAP[id] || `./images/${id}.jpg`;
+    const getOrigSrc = (id) => IMAGE_MAP[id] || (USE_LAZY_IMG ? `./originals/${id}.jpg` : `./images/${id}.jpg`);
+    const dlFilename = (c) => `${c.role === 'lala' ? 'Lala_AI' : 'Olala_AI'}_${pad2(c.num)}_original.jpg`;
 
     function setLang(lang) {
       state.lang = lang;
@@ -838,7 +845,7 @@
                   </p>
                 ` : ''}
               </div>
-              <div class="flex items-center gap-1.5 pt-1">
+              <div class="flex items-center gap-1 pt-1">
                 <button type="button" data-zoom="${c.id}"
                   class="flex-1 py-1 rounded-lg text-xs font-medium border border-zinc-700 text-zinc-200 hover:bg-zinc-800 cursor-pointer">
                   ${L.btnInspect}
@@ -847,6 +854,10 @@
                   class="flex-1 py-1 rounded-lg text-xs font-medium bg-zinc-800 text-zinc-100 hover:bg-zinc-700 cursor-pointer">
                   ${L.btnPair}
                 </button>
+                <a href="${getOrigSrc(c.id)}" download="${dlFilename(c)}" title="${L.btnDlFull}"
+                  class="px-2 py-1 rounded-lg text-xs font-medium border border-zinc-700 text-zinc-200 hover:bg-indigo-600 hover:border-indigo-500 hover:text-white transition text-center">
+                  ⬇️
+                </a>
               </div>
             </div>
           </article>
@@ -882,6 +893,7 @@
       document.getElementById('duoOlalaSelect').value = String(state.duoOlalaNum);
 
       document.getElementById('duoLalaImg').src = getImgSrc(lala.id);
+      const lDl = document.getElementById('duoLalaDlBtn'); lDl.href = getOrigSrc(lala.id); lDl.download = dlFilename(lala); lDl.textContent = L.btnDlShort;
       document.getElementById('duoLalaTitle').textContent = `Lala #${pad2(lala.num)} · ${li.title}`;
       document.getElementById('duoLalaMeta').textContent = `${li.ratio} · ${li.prop}`;
       const lFav = state.favs.has(lala.id);
@@ -893,6 +905,7 @@
       lBtn.onclick = () => toggleFav(lala.id);
 
       document.getElementById('duoOlalaImg').src = getImgSrc(olala.id);
+      const oDl = document.getElementById('duoOlalaDlBtn'); oDl.href = getOrigSrc(olala.id); oDl.download = dlFilename(olala); oDl.textContent = L.btnDlShort;
       document.getElementById('duoOlalaTitle').textContent = `Olala #${pad2(olala.num)} · ${oi.title}`;
       document.getElementById('duoOlalaMeta').textContent = `${oi.ratio} · ${oi.prop}`;
       const oFav = state.favs.has(olala.id);
@@ -960,7 +973,11 @@
       const c = state.lbList[state.lbIndex];
       if (!c) return;
       const info = loc(c);
-      document.getElementById('lbImg').src = getImgSrc(c.id);
+      document.getElementById('lbImg').src = getOrigSrc(c.id);
+      const dlBtn = document.getElementById('lbDlBtn');
+      dlBtn.href = getOrigSrc(c.id);
+      dlBtn.download = dlFilename(c);
+      dlBtn.textContent = L.btnDlFull;
       const badge = document.getElementById('lbRoleBadge');
       badge.textContent = `${charCode(c)} · ${L.styles[c.style] || c.style}`;
       badge.className = `inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
