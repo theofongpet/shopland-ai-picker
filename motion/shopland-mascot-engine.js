@@ -251,13 +251,13 @@
 
       const cw = this.canvas.width;
       const ch = this.canvas.height;
-      const scale = Math.min((cw * 0.94) / this.frameW, (ch * 0.94) / this.frameH);
+      const scale = Math.min((cw * 0.90) / this.frameW, (ch * 0.89) / this.frameH);
       const dw = this.frameW * scale;
       const dh = this.frameH * scale;
 
       ctx.save();
       ctx.globalAlpha *= alpha;
-      ctx.translate(cw / 2, ch * 0.96);
+      ctx.translate(cw / 2, ch * 0.975);
       ctx.scale(this.facingCur, 1);
       ctx.drawImage(sheet, sx, sy, this.frameW, this.frameH, -dw / 2, -dh, dw, dh);
       ctx.restore();
@@ -272,30 +272,18 @@
       ctx.save();
       ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
       ctx.beginPath();
-      ctx.ellipse(this.canvas.width / 2, this.canvas.height * 0.935, this.canvas.width * 0.17, this.canvas.height * 0.018, 0, 0, Math.PI * 2);
+      ctx.ellipse(this.canvas.width / 2, this.canvas.height * 0.945, this.canvas.width * 0.16, this.canvas.height * 0.017, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
       if (this.fadeT < 1 && this.fadeFromAction) {
+        // Cross-dissolve strictly at Canonical Neutral Hub switches (zero ghosting during motion!)
         const t = smoothstep(this.fadeT);
         this._drawSpriteFrame(ctx, this.fadeFromAction, this.fadeFromFrame, 1 - t);
         this._drawSpriteFrame(ctx, this.action, this.frameIdx, t);
       } else {
-        // Optional subtle inter-frame micro-blend in last 25% of frame duration for silky 2D motion
-        const meta = this.getMeta(this.action);
-        const stepMs = (this.exiting ? 65 : meta.frameMs) / Math.max(0.25, this.speed);
-        const frac = clamp(this.frameAccMs / stepMs, 0, 1);
-        if (this.smoothTransition && this.blendDuration > 0.01 && frac > 0.72) {
-          const nextIdx = this.exiting
-            ? (this.frameIdx < 7 ? this.frameIdx + 1 : 0)
-            : (this.frameIdx + 1) % 8;
-          const nextAct = (this.exiting && this.frameIdx === 7 && this.pendingAction) ? this.pendingAction : this.action;
-          const microT = smoothstep((frac - 0.72) / 0.28) * 0.45;
-          this._drawSpriteFrame(ctx, this.action, this.frameIdx, 1 - microT);
-          this._drawSpriteFrame(ctx, nextAct, nextIdx, microT);
-        } else {
-          this._drawSpriteFrame(ctx, this.action, this.frameIdx, 1);
-        }
+        // Crisp 100% solid hand-drawn 2D cel frame — zero double-exposure ghosting!
+        this._drawSpriteFrame(ctx, this.action, this.frameIdx, 1);
       }
     }
   }
