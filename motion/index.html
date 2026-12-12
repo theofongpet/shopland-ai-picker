@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- build:motion-v2-handdrawn -->
-  <title>ShopLand AI Motion Studio v2 — Lala #63 × Olala #60 (160 Hand-Drawn Frames)</title>
+  <!-- build:motion-v3-flow-24fps-video -->
+  <title>ShopLand AI Motion Studio v3 — Lala #63 × Olala #60 (20 True 24fps Transparent Videos)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ShopLand AI Motion Studio v2 — Lala #63 × Olala #60 (160 Hand-Drawn Frames)" />
-  <meta property="og:description" content="20 true hand-drawn seamless looping 2D sprite animations for Lala AI (#63) & Olala AI (#60) with Canonical Hub zero-pop switching." />
+  <meta property="og:title" content="ShopLand AI Motion Studio v3 — Lala #63 × Olala #60 (20 True 24fps Transparent Videos)" />
+  <meta property="og:description" content="20 true Google Flow 24fps seamless looping transparent VP9 WebM & animated WebP videos for Lala AI (#63) & Olala AI (#60) with Start=End zero-pop switching." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html, body { background-color: #09090b; color: #f4f4f5; margin: 0; padding: 0; }
@@ -31,14 +32,14 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION v2</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION v3</span>
             <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate"></h1>
           </div>
           <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <a href="../ai_assistants_gallery/index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800">← 143 選角庫</a>
+          <a href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800">← 143 選角庫</a>
           <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
             <button id="langBtnZh" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">中文</button>
             <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">EN</button>
@@ -47,14 +48,16 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button data-view="lab" id="uiTabLab" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
-          <button data-view="sandbox" id="uiTabSandbox" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
-          <button data-view="loops" id="uiTabLoops" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+        <nav aria-label="Studio Views" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-view="lab" id="uiTabLab" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="sandbox" id="uiTabSandbox" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="loops" id="uiTabLoops" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
         </nav>
 
         <div id="labControls" class="flex flex-wrap items-center gap-2 text-xs">
           <button id="btnStressTest" type="button" class="px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer"></button>
+          <button id="btnSwitchMode" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
+          <button id="btnPlayPause" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
           <button id="btnFlipFacing" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
           <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">
             <span id="uiSpeedLabel"></span>
@@ -62,9 +65,9 @@
             <span id="speedVal" class="font-mono text-indigo-300 w-8 text-right">1.0x</span>
           </label>
           <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
-            <button data-bg="black" id="uiBgBlack" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
-            <button data-bg="checker" id="uiBgChecker" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
-            <button data-bg="white" id="uiBgWhite" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="black" id="uiBgBlack" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="checker" id="uiBgChecker" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="white" id="uiBgWhite" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
           </div>
         </div>
       </div>
@@ -77,7 +80,7 @@
       <span id="uiBannerBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-semibold"></span>
     </div>
 
-    <!-- VIEW 1: LIVE HAND-DRAWN ZERO-POP LAB -->
+    <!-- VIEW 1: LIVE 24FPS TRANSPARENT VIDEO ZERO-POP LAB -->
     <section id="viewLab" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- LALA #63 -->
       <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
@@ -89,17 +92,16 @@
             </div>
             <p id="uiLalaRole" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
           </div>
-          <span id="lalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">LOOP F1/8</span>
+          <span id="lalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[380px] p-3 overflow-hidden">
-          <canvas id="lalaCanvas" width="440" height="480" class="max-h-full max-w-full"></canvas>
+        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[420px] p-3 overflow-hidden">
+          <canvas id="lalaCanvas" width="480" height="640" class="max-h-full max-w-full"></canvas>
         </div>
 
-        <!-- Dedicated clean caption strip BELOW canvas (never covers shoes!) -->
         <div class="px-4 py-2 border-t border-zinc-800/80 bg-zinc-950/90 flex items-center justify-between text-xs">
           <span id="lalaUseCaption" class="text-zinc-300 font-medium"></span>
-          <span class="text-[11px] text-zinc-500 font-mono">8-Frame Hand-Drawn</span>
+          <span id="lalaFormatTag" class="text-[11px] text-zinc-500 font-mono">24fps VP9 Alpha · 480×640</span>
         </div>
 
         <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
@@ -117,16 +119,16 @@
             </div>
             <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
           </div>
-          <span id="olalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">LOOP F1/8</span>
+          <span id="olalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[380px] p-3 overflow-hidden">
-          <canvas id="olalaCanvas" width="440" height="480" class="max-h-full max-w-full"></canvas>
+        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[420px] p-3 overflow-hidden">
+          <canvas id="olalaCanvas" width="480" height="640" class="max-h-full max-w-full"></canvas>
         </div>
 
         <div class="px-4 py-2 border-t border-zinc-800/80 bg-zinc-950/90 flex items-center justify-between text-xs">
           <span id="olalaUseCaption" class="text-zinc-300 font-medium"></span>
-          <span class="text-[11px] text-zinc-500 font-mono">8-Frame Hand-Drawn</span>
+          <span id="olalaFormatTag" class="text-[11px] text-zinc-500 font-mono">24fps VP9 Alpha · 480×640</span>
         </div>
 
         <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
@@ -149,7 +151,7 @@
           </div>
         </div>
 
-        <div class="relative rounded-2xl border border-zinc-800 bg-[#09090b] min-h-[440px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
+        <div class="relative rounded-2xl border border-zinc-800 bg-[#09090b] min-h-[460px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
           <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs">SHOPLAND</span>
@@ -160,20 +162,20 @@
 
           <div id="sbCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 relative z-10"></div>
 
-          <div class="relative h-48 sm:h-52 w-full">
-            <div id="sbActorWrap" class="absolute bottom-0 flex items-end gap-2" style="left: 68%;">
-              <div id="sbBubble" class="mb-14 max-w-[200px] sm:max-w-[240px] rounded-2xl rounded-br-sm bg-zinc-900/95 border-2 border-indigo-400 px-3 py-2 shadow-2xl">
+          <div class="relative h-52 sm:h-56 w-full">
+            <div id="sbActorWrap" class="absolute bottom-0 flex items-end gap-2" style="left: 66%;">
+              <div id="sbBubble" class="mb-16 max-w-[200px] sm:max-w-[240px] rounded-2xl rounded-br-sm bg-zinc-900/95 border-2 border-indigo-400 px-3 py-2 shadow-2xl">
                 <p id="sbBubbleName" class="text-xs font-bold text-white"></p>
                 <p id="sbBubbleMsg" class="text-xs text-zinc-300 mt-0.5 leading-snug"></p>
               </div>
-              <canvas id="sbCanvas" width="320" height="360" class="w-36 h-40 sm:w-40 sm:h-44 shrink-0 pointer-events-none"></canvas>
+              <canvas id="sbCanvas" width="360" height="480" class="w-36 h-48 sm:w-40 sm:h-52 shrink-0 pointer-events-none"></canvas>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: ALL 20 SEAMLESS TRANSPARENT LOOP DOWNLOADS -->
+    <!-- VIEW 3: ALL 20 SEAMLESS 24FPS TRANSPARENT VIDEO DOWNLOADS -->
     <section id="viewLoops" class="hidden space-y-6">
       <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -195,411 +197,106 @@
     </section>
   </main>
 
+  <script src="./shopland-mascot-engine.js?v=3"></script>
   <script>
-/**
- * ShopLand AI Dynamic Mascot Engine (v2.0 — Hand-Drawn Sprite Sheet + Canonical Hub Zero-Pop Runtime)
- * ---------------------------------------------------------------------------------------------------
- * Drives true hand-drawn 8-frame 2D animation sprite sheets for Lala AI (#63) & Olala AI (#60).
- *
- * Zero-Pop Architecture:
- *  1. Every action sheet is scale-normalized & ground-baseline registered to identical pixel dimensions (360x400).
- *  2. All expressive hub actions start (Frame 0) and finish (Frame 7 -> Frame 0) on the exact same
- *     Canonical Neutral Standing Pose with hand-drawn intermediate enter (F1) & exit (F6, F7) frames.
- *  3. Switching from Action A -> Action B gracefully plays Action A's natural hand-drawn exit back to
- *     Canonical Neutral (~0.14s) and cross-blends seamlessly into Action B's enter frames — ZERO pop,
- *     ZERO stiff paper-doll arms, 100% genuine anime/chibi art!
- */
-(function (global) {
-  'use strict';
-
-  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function smoothstep(t) { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x); }
-
-  const ACTION_CATALOG = {
-    lala_63: [
-      { id: 'idle',      mode: 'cycle', frameMs: 150, zh: '1. 待機呼吸＆眨眼',   en: '1. Idle Breathe & Blink',   useZh: '頁面角落待機懸浮',           useEn: 'Corner floating standby' },
-      { id: 'wave',      mode: 'hub',   frameMs: 115, zh: '2. 熱情招手歡迎',     en: '2. Greeting Wave',          useZh: '首次進站／LINE 開場打招呼',   useEn: 'First-visit & LINE greeting' },
-      { id: 'walk',      mode: 'cycle', frameMs: 105, zh: '3. 巡場散步移動',     en: '3. Patrol Walk Cycle',      useZh: '在商品架間自然走動巡場',      useEn: 'Strolling across shelves' },
-      { id: 'run',       mode: 'cycle', frameMs:  80, zh: '4. 急忙跑去報好康',   en: '4. Flash-Deal Sprint',      useZh: '奔向即期特賣／限時折扣區',    useEn: 'Dashing to Outlet flash deals' },
-      { id: 'point',     mode: 'hub',   frameMs: 125, zh: '5. 指向商品＆結帳',   en: '5. Point & Highlight CTA',  useZh: '引導推薦卡片或一鍵 PromptPay', useEn: 'Highlighting cards & checkout' },
-      { id: 'talk',      mode: 'hub',   frameMs: 120, zh: '6. AI 多語語音對話',  en: '6. Multilingual AI Chat',   useZh: 'Web/LINE 即時穿搭與商品解說', useEn: 'Active AI chat & styling' },
-      { id: 'think',     mode: 'hub',   frameMs: 145, zh: '7. AI 搜尋比價思考',  en: '7. AI Search & Thinking',   useZh: '托腮思考・即時比價與翻譯中',  useEn: 'Chin-rest AI search & compare' },
-      { id: 'shield',    mode: 'hub',   frameMs: 130, zh: '8. 防詐金盾正品守護', en: '8. Scam-Blocker Shield',    useZh: 'Entrupy 防詐驗證／阻擋假貨',  useEn: 'Fake & scam buyer protection' },
-      { id: 'appraise',  mode: 'hub',   frameMs: 135, zh: '9. 古董＆二手鑑定',   en: '9. Antique Loupe Scan',     useZh: '舉放大鏡靠眼鑑定古董與二手品', useEn: 'Heirloom & pre-loved appraisal' },
-      { id: 'celebrate', mode: 'hub',   frameMs: 115, zh: '10. 滿箱批發省錢慶祝',en: '10. Shopping Bag Celebrate',useZh: '提精品袋跳躍・B2B 省錢慶祝',  useEn: 'Luxury bag jump & B2B win' }
-    ],
-    olala_60: [
-      { id: 'idle',      mode: 'cycle', frameMs: 150, zh: '1. 待機呼吸＆耳麥',   en: '1. Idle & Headset Ready',   useZh: '賣家中心待命懸浮',           useEn: 'Seller Center standby' },
-      { id: 'ok_wink',   mode: 'hub',   frameMs: 125, zh: '2. 招牌眨眼比 OK',    en: '2. Signature Wink & OK',    useZh: '60 秒完成設定／Shadow KYC 通過', useEn: 'Setup confirmed & Shadow KYC' },
-      { id: 'walk',      mode: 'cycle', frameMs: 105, zh: '3. 輕快巡店移動',     en: '3. Brisk Store Walk',       useZh: '引導賣家切換開店流程步驟',    useEn: 'Moving across setup steps' },
-      { id: 'run',       mode: 'cycle', frameMs:  80, zh: '4. 60秒極速開店衝刺', en: '4. 60-Sec Fast Sprint',     useZh: '強調 60 秒內極速上線商店',    useEn: 'Under-60s store launch rush' },
-      { id: 'point',     mode: 'hub',   frameMs: 125, zh: '5. 指向功能教學引導', en: '5. Step-by-Step Pointer',   useZh: '指向「拖曳型錄」或發布按鈕',  useEn: 'Pointing to upload / publish' },
-      { id: 'talk',      mode: 'hub',   frameMs: 120, zh: '6. 耳麥語音開店指導', en: '6. Headset GTM Coaching',   useZh: '輕扶耳麥語音建議與 GTM 指導', useEn: 'Voice guidance & GTM coaching' },
-      { id: 'upload',    mode: 'hub',   frameMs: 130, zh: '7. PDF 型錄自動建檔', en: '7. Auto-Build Listings',    useZh: '手握夾板與筆自動生成中英商品', useEn: 'Writing checklist & SKU build' },
-      { id: 'pricing',   mode: 'hub',   frameMs: 130, zh: '8. 三階批發智能定價', en: '8. 3-Tier B2B Pricing',     useZh: '雙手展示成長圖表與三階批發價', useEn: 'Growth chart & B2B tier pricing' },
-      { id: 'design',    mode: 'hub',   frameMs: 130, zh: '9. 一鍵換膚店面設計', en: '9. 1-Click Theme Design',   useZh: '掌心托起小店＋畫筆一鍵換風格', useEn: 'Mini shop & theme brush design' },
-      { id: 'launch',    mode: 'hub',   frameMs: 115, zh: '10. 開店成功火箭慶祝',en: '10. Store Live Rocket!',    useZh: '雙手歡呼跳躍＋火箭升空慶祝',  useEn: 'Store live rocket jump!' }
-    ]
-  };
-
-  function loadImage(src) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('Failed to load ' + src));
-      img.src = src;
-    });
-  }
-
-  class ShopLandMascot {
-    constructor(canvas, opts) {
-      this.canvas = canvas;
-      this.ctx = canvas.getContext('2d');
-      this.charId = opts.character || 'lala_63';
-      this.sheetsBaseUrl = opts.sheetsBaseUrl || '';
-      this.sheetMap = opts.sheetMap || null; // optional { idle: 'data:image/png;base64,...', ... }
-      this.frameW = opts.frameW || 360;
-      this.frameH = opts.frameH || 400;
-      this.cols = 4;
-      this.speed = opts.speed != null ? opts.speed : 1.0;
-      this.smoothTransition = opts.smoothTransition !== false;
-      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.18;
-
-      this.catalog = ACTION_CATALOG[this.charId] || [];
-      this.sheets = {};
-
-      // Active playback state
-      this.action = 'idle';
-      this.frameIdx = 0;
-      this.frameAccMs = 0;
-
-      // Zero-Pop Exit -> Hub -> Enter state machine
-      this.pendingAction = null;
-      this.exiting = false;
-
-      // Cross-dissolve overlay when bridging non-hub cycles (walk/run) or hub entry
-      this.fadeFromAction = null;
-      this.fadeFromFrame = 0;
-      this.fadeT = 1; // 1 = done
-
-      this.facingTarget = 1;
-      this.facingCur = 1;
-      this.rafId = null;
-      this.lastTs = null;
-      this.paused = false;
-
-      this.ready = this._loadAllSheets();
-    }
-
-    getMeta(actionId) {
-      return this.catalog.find((a) => a.id === actionId) || this.catalog[0];
-    }
-
-    async _loadAllSheets() {
-      const tasks = this.catalog.map((item) => {
-        const src = (this.sheetMap && this.sheetMap[item.id])
-          ? this.sheetMap[item.id]
-          : `${this.sheetsBaseUrl}${this.charId}_${item.id}_sheet.png`;
-        return loadImage(src).then((img) => { this.sheets[item.id] = img; });
-      });
-      await Promise.all(tasks);
-      this.render();
-      return this;
-    }
-
-    /**
-     * Switch seamlessly to `nextAction` with ZERO POP:
-     *  - If current action is a hub-anchored action currently mid-pose (frames 1..5) and smoothTransition is ON,
-     *    gracefully plays its natural hand-drawn return frames (6 -> 7 -> 0) before entering `nextAction` at Frame 0!
-     *  - If current action is walk/run (no standing hub frame), smoothly cross-dissolves over `blendDuration`.
-     */
-    setAction(nextAction, opts) {
-      if (!this.sheets[nextAction]) return;
-      const immediate = (opts && opts.immediate) || !this.smoothTransition || this.blendDuration <= 0.01;
-      if (nextAction === this.action && !this.pendingAction) return;
-
-      if (immediate) {
-        this.action = nextAction;
-        this.frameIdx = 0;
-        this.frameAccMs = 0;
-        this.pendingAction = null;
-        this.exiting = false;
-        this.fadeT = 1;
-        return;
-      }
-
-      const curMeta = this.getMeta(this.action);
-      // Already at Canonical Neutral (F0 or F7 of hub/idle) -> enter immediately with silky micro-crossfade!
-      if (this.frameIdx === 0 || (curMeta.mode === 'hub' && this.frameIdx === 7)) {
-        this._commitSwitch(nextAction);
-        return;
-      }
-
-      // If in a hub-anchored action during peak pose (F1..F5), play its real hand-drawn exit (F6 -> F7 -> Hub)!
-      if (curMeta.mode === 'hub' && this.frameIdx >= 1 && this.frameIdx <= 5) {
-        this.pendingAction = nextAction;
-        this.exiting = true;
-        // Jump smoothly to exit beat F6 only if already past F2; if still entering at F1, reverse right back to F0!
-        if (this.frameIdx === 1) {
-          this._commitSwitch(nextAction);
-        } else {
-          this.frameIdx = 6;
-          this.frameAccMs = 0;
-        }
-        return;
-      }
-
-      // If already on F6/F7 exiting, just update pending target
-      if (this.exiting) {
-        this.pendingAction = nextAction;
-        return;
-      }
-
-      // For continuous cycles (idle, walk, run), cross-dissolve smoothly into the new action's F0!
-      this._commitSwitch(nextAction);
-    }
-
-    _commitSwitch(nextAction) {
-      this.fadeFromAction = this.action;
-      this.fadeFromFrame = this.frameIdx;
-      this.fadeT = 0;
-      this.action = nextAction;
-      this.frameIdx = 0;
-      this.frameAccMs = 0;
-      this.pendingAction = null;
-      this.exiting = false;
-    }
-
-    setFacing(dir) {
-      this.facingTarget = dir < 0 ? -1 : 1;
-    }
-
-    getStatusText() {
-      if (this.exiting && this.pendingAction) {
-        return `EXIT → HUB → ${this.pendingAction.toUpperCase()}`;
-      }
-      if (this.fadeT < 1) {
-        return `BLEND ${Math.round(this.fadeT * 100)}%`;
-      }
-      return `LOOP F${this.frameIdx + 1}/8`;
-    }
-
-    start() {
-      if (this.rafId) return;
-      this.paused = false;
-      this.lastTs = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(0.05, (now - this.lastTs) / 1000);
-        this.lastTs = now;
-        this.update(dt);
-        this.render();
-        if (!this.paused) this.rafId = requestAnimationFrame(tick);
-      };
-      this.rafId = requestAnimationFrame(tick);
-    }
-
-    stop() {
-      this.paused = true;
-      if (this.rafId) {
-        cancelAnimationFrame(this.rafId);
-        this.rafId = null;
-      }
-    }
-
-    update(dt) {
-      const meta = this.getMeta(this.action);
-      const stepMs = (this.exiting ? 65 : meta.frameMs) / Math.max(0.25, this.speed);
-      this.frameAccMs += dt * 1000;
-
-      while (this.frameAccMs >= stepMs) {
-        this.frameAccMs -= stepMs;
-        if (this.exiting) {
-          if (this.frameIdx < 7) {
-            this.frameIdx += 1;
-          } else {
-            const target = this.pendingAction || 'idle';
-            this._commitSwitch(target);
-            break;
-          }
-        } else {
-          this.frameIdx = (this.frameIdx + 1) % 8;
-        }
-      }
-
-      if (this.fadeT < 1) {
-        const dur = Math.max(0.06, this.blendDuration);
-        this.fadeT = Math.min(1, this.fadeT + dt / dur);
-      }
-
-      // Smooth 2.5D horizontal turn (zero snap!)
-      const turnRate = Math.min(1, dt * 13);
-      this.facingCur = lerp(this.facingCur, this.facingTarget, turnRate);
-      if (Math.abs(this.facingCur - this.facingTarget) < 0.005) this.facingCur = this.facingTarget;
-    }
-
-    _drawSpriteFrame(ctx, actionId, idx, alpha) {
-      const sheet = this.sheets[actionId];
-      if (!sheet || alpha <= 0.005) return;
-      const col = idx % this.cols;
-      const row = Math.floor(idx / this.cols);
-      const sx = col * this.frameW;
-      const sy = row * this.frameH;
-
-      const cw = this.canvas.width;
-      const ch = this.canvas.height;
-      const scale = Math.min((cw * 0.94) / this.frameW, (ch * 0.94) / this.frameH);
-      const dw = this.frameW * scale;
-      const dh = this.frameH * scale;
-
-      ctx.save();
-      ctx.globalAlpha *= alpha;
-      ctx.translate(cw / 2, ch * 0.96);
-      ctx.scale(this.facingCur, 1);
-      ctx.drawImage(sheet, sx, sy, this.frameW, this.frameH, -dw / 2, -dh, dw, dh);
-      ctx.restore();
-    }
-
-    render() {
-      const ctx = this.ctx;
-      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      if (!this.sheets[this.action]) return;
-
-      // Subtle grounded shadow right below feet (does NOT obscure shoes!)
-      ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
-      ctx.beginPath();
-      ctx.ellipse(this.canvas.width / 2, this.canvas.height * 0.935, this.canvas.width * 0.17, this.canvas.height * 0.018, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      if (this.fadeT < 1 && this.fadeFromAction) {
-        const t = smoothstep(this.fadeT);
-        this._drawSpriteFrame(ctx, this.fadeFromAction, this.fadeFromFrame, 1 - t);
-        this._drawSpriteFrame(ctx, this.action, this.frameIdx, t);
-      } else {
-        // Optional subtle inter-frame micro-blend in last 25% of frame duration for silky 2D motion
-        const meta = this.getMeta(this.action);
-        const stepMs = (this.exiting ? 65 : meta.frameMs) / Math.max(0.25, this.speed);
-        const frac = clamp(this.frameAccMs / stepMs, 0, 1);
-        if (this.smoothTransition && this.blendDuration > 0.01 && frac > 0.72) {
-          const nextIdx = this.exiting
-            ? (this.frameIdx < 7 ? this.frameIdx + 1 : 0)
-            : (this.frameIdx + 1) % 8;
-          const nextAct = (this.exiting && this.frameIdx === 7 && this.pendingAction) ? this.pendingAction : this.action;
-          const microT = smoothstep((frac - 0.72) / 0.28) * 0.45;
-          this._drawSpriteFrame(ctx, this.action, this.frameIdx, 1 - microT);
-          this._drawSpriteFrame(ctx, nextAct, nextIdx, microT);
-        } else {
-          this._drawSpriteFrame(ctx, this.action, this.frameIdx, 1);
-        }
-      }
-    }
-  }
-
-  ShopLandMascot.ACTION_CATALOG = ACTION_CATALOG;
-
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = ShopLandMascot;
-  } else {
-    global.ShopLandMascot = ShopLandMascot;
-  }
-})(typeof window !== 'undefined' ? window : globalThis);
-
-  </script>
-  <script>
-    const EMBEDDED_SHEETS = null;
-    const IS_STANDALONE_ARTIFACT = false;
     const ASSETS_PREFIX = './';
-    const SHEET_FW = 360;
-    const SHEET_FH = 400;
+    const CACHE_BUST = '?v=3';
 
     const I18N = {
       zh: {
-        title: '逐幀手繪 20 套無縫動作工作台 v2（Lala #63 × Olala #60）',
-        subtitle: '共 160 幀真正逐幀手繪（彎肘、實握道具、自然表情）｜統一基準待機幀銜接，循環與切換皆零 Pop',
-        tabLab: '🎬 20 套手繪無縫測試台',
+        title: 'Google Flow 真 24fps 透明循環影片工作台 v3（Lala #63 × Olala #60）',
+        subtitle: '共 20 支 Google Flow 首尾幀鎖定真 24fps 透明背景影片（VP9 yuva420p .webm ＋ 24fps 透明 .webp）｜純黑底 #09090b 逐支零綠邊驗收',
+        tabLab: '🎬 20 支真 24fps 無縫測試台',
         tabSandbox: '🌐 ShopLand 網頁真實跑動模擬',
-        tabLoops: '📦 全部 20 支透明 Loop ＆ 精靈圖下載',
+        tabLoops: '📦 全部 20 支透明影片 (.webm / .webp) 下載',
         stressOff: '🔥 開啟連續隨機換動作壓測',
-        stressOn: '⏹️ 壓測中（每 2.2 秒換動作）',
+        stressOn: '⏹️ 壓測中（每 3.0 秒換動作）',
+        modeSmart: '⚡ 切換：智能平滑',
+        modeSeam: '🔗 切換：嚴格尾幀 0% Pop',
+        btnPause: '⏸ 暫停',
+        btnPlay: '▶ 播放',
         flipBtn: '↔ 平滑轉身',
         speedLabel: '速度',
         bgBlack: '純黑', bgChecker: '透明格', bgWhite: '純白',
-        bannerText: '<b>v2 全面升級（徹底捨棄僵硬紙偶拼貼）：</b>全部 20 套動作皆為 <b>8 幀真正手繪精靈表</b>（真實彎肘、握緊放大鏡／金盾／購物袋／夾板與筆／小店），且所有表達動作皆以<b>同一張標準待機姿勢（Frame 1 & Frame 8）</b>平滑進出，統一校正腳底基準線與身高，切換動作自動走完收尾過渡幀再進下一組——<b>絕不 Pop！</b>',
-        bannerBadge: '160 幀逐幀手繪 · ZERO-POP',
+        bannerText: '<b>v3 全面真影片化（完全取代精靈圖）：</b>全部 20 支動作皆由 <b>Google Flow（Omni 1.2 Flash · 24fps · 71 幀）</b>以「<b>首幀＝尾幀＝同一張 #00FF00 綠幕基準圖</b>」生成，經色差去背＋全域零溢色 Despill＋VP9 邊緣防滲色處理，並以解碼後的 <b>VP9 Alpha `.webm`</b> 在純黑底 `#09090b` 逐支檢查通過——單支循環零接縫、任意切換零 Pop！',
+        bannerBadge: '20 支 24fps 真影片 · VP9 ALPHA',
         lalaRole: '買家購物＆LINE 客服 · 防詐阻擋 · 古董估價 · B2B 混箱批發教練',
         olalaRole: '60 秒極速開店 · PDF 型錄自動建檔 · 三階批發定價 · 一鍵換膚店面設計',
-        sbTitle: '🌐 點擊下方任意 ShopLand 情境卡 — 看手繪角色自然走／跑過去並無縫銜接動作！',
-        sbSub: '自動從「待機 → 平滑轉身 → 走／跑過去 → 收尾回到基準姿勢 → 展開專屬動作」，全程不跳動',
+        sbTitle: '🌐 點擊下方任意 ShopLand 情境卡 — 看 24fps 真影片角色自然走／跑過去並無縫銜接動作！',
+        sbSub: 'Chrome / Edge / Firefox 原生硬解透明 VP9 .webm，Safari / iOS 自動無縫降級 24fps 透明 .webp',
         sbLalaBtn: '🟣 Lala AI（買家購物站）',
         sbOlalaBtn: '🟢 Olala AI（賣家中心）',
         sbSiteLala: 'ShopLand Mall — AI 買家購物＆古董鑑賞',
         sbSiteOlala: 'ShopLand Seller Center — 60 秒極速開店',
-        dlHeading: '📦 完整可上架素材包（20 支透明無縫 .webp ＋ 20 張 4×2 透明精靈表 ＋ 零跳動引擎 .js）',
-        dlSub: '同時提供標準待機基準圖（hub_neutral.png），若您要再丟進本機 Google Flow / Veo 生影片（設首尾幀為同一張）也能直接套用！',
-        dlEngineBtn: '⬇️ 零跳動引擎 (.js)',
-        dlLalaHubBtn: '⬇️ Lala 待機基準圖 (.png)',
-        dlOlalaHubBtn: '⬇️ Olala 待機基準圖 (.png)',
-        loopLalaHeading: '🟣 Lala AI（#63）10 套手繪透明無縫循環',
-        loopOlalaHeading: '🟢 Olala AI（#60）10 套手繪透明無縫循環',
-        btnDlWebp: '⬇️ 動圖 (.webp)',
-        btnDlSheet: '⬇️ 精靈圖 (.png)',
-        btnPreviewInLab: '▶ 在測試台播放',
-        artifactDlHint: '（在公開 GitHub Pages 網址版可直接一鍵下載全部 20 支原檔 .webp 與高清精靈圖）'
+        dlHeading: '📦 v3 完整可上架透明影片包（20 支 VP9 Alpha .webm ＋ 20 支 24fps 透明 .webp ＋ v3 零跳動引擎）',
+        dlSub: '每支皆為 480×640 統一裁切座標（71 幀 @ 24fps，2.96 秒無縫循環），另附解碼後純黑底 #09090b QA 驗收總表。',
+        dlEngineBtn: '⬇️ v3 影片引擎 (.js)',
+        dlLalaHubBtn: '⬇️ Lala 基準圖 (.png)',
+        dlOlalaHubBtn: '⬇️ Olala 基準圖 (.png)',
+        dlQaLalaBtn: '🔍 Lala 黑底 QA 總表',
+        dlQaOlalaBtn: '🔍 Olala 黑底 QA 總表',
+        loopLalaHeading: '🟣 Lala AI（#63）10 支 24fps 透明無縫影片',
+        loopOlalaHeading: '🟢 Olala AI（#60）10 支 24fps 透明無縫影片',
+        btnDlWebm: '⬇️ .webm',
+        btnDlWebp: '⬇️ .webp',
+        btnPreviewInLab: '▶ 測試'
       },
       en: {
-        title: 'Hand-Drawn 20-Action Motion Studio v2 (Lala #63 × Olala #60)',
-        subtitle: '160 True Hand-Drawn Frames (Natural Elbows, Gripped Props & Expressions) | Canonical Hub Zero-Pop Loops',
-        tabLab: '🎬 20-Action Zero-Pop Lab',
+        title: 'Google Flow True 24fps Transparent Video Studio v3 (Lala #63 × Olala #60)',
+        subtitle: '20 Real Google Flow Start=End Looping 24fps Transparent Videos (VP9 yuva420p .webm + 24fps .webp) | Verified Zero-Fringe on #09090b',
+        tabLab: '🎬 20-Video 24fps Zero-Pop Lab',
         tabSandbox: '🌐 Live ShopLand Website Sandbox',
-        tabLoops: '📦 All 20 Transparent Loops & Downloads',
+        tabLoops: '📦 All 20 Transparent Videos (.webm / .webp)',
         stressOff: '🔥 Start Random Switch Stress Test',
-        stressOn: '⏹️ Stress Testing (Switch every 2.2s)',
+        stressOn: '⏹️ Stress Testing (Every 3.0s)',
+        modeSmart: '⚡ Switch: Smart Blend',
+        modeSeam: '🔗 Switch: Strict 0% Pop Seam',
+        btnPause: '⏸ Pause',
+        btnPlay: '▶ Play',
         flipBtn: '↔ Smooth Turn',
         speedLabel: 'Speed',
         bgBlack: 'Black', bgChecker: 'Alpha', bgWhite: 'White',
-        bannerText: '<b>v2 Complete Rebuild (Zero Cutout Paper-Dolls):</b> Every single one of the 20 actions is a <b>true 8-frame hand-drawn sprite sheet</b> with real bent elbows & gripped props, normalized to identical height & foot baseline, and anchored to the <b>same Canonical Neutral Hub Pose (F1/F8)</b> for smooth exit→hub→enter transitions — <b>ZERO POP!</b>',
-        bannerBadge: '160 HAND-DRAWN FRAMES · ZERO-POP',
+        bannerText: '<b>v3 True 24fps Video Upgrade (Zero Sprite Sheets):</b> All 20 actions are generated in <b>Google Flow (Omni 1.2 Flash · 24fps · 71 frames)</b> with <b>pixel-identical Start == End #00FF00 anchor frames</b>, studio chroma-keyed with unconditional despill & VP9 edge bleed protection, and verified post-decode on pure `#09090b` black for spotless transparent playback.',
+        bannerBadge: '20 × 24FPS REAL VIDEO · VP9 ALPHA',
         lalaRole: 'Web & LINE Personal Shopper · Anti-Scam Shield · Antique Appraiser · B2B Deal Coach',
         olalaRole: 'Under-60s Store Setup · PDF Catalog Builder · 3-Tier B2B Pricing · 1-Click Storefront Themes',
-        sbTitle: '🌐 Click any ShopLand scenario card — watch hand-drawn characters walk/sprint over with ZERO pop!',
-        sbSub: 'Transitions smoothly: Idle → Turn → Walk/Run → Exit to Hub → Expressive Action',
+        sbTitle: '🌐 Click any ShopLand scenario card — watch real 24fps transparent characters walk/sprint over seamlessly!',
+        sbSub: 'Native VP9 Alpha .webm on Chrome/Edge/Firefox with automatic 24fps transparent .webp fallback on Safari/iOS',
         sbLalaBtn: '🟣 Lala AI (Buyer Mall)',
         sbOlalaBtn: '🟢 Olala AI (Seller Center)',
         sbSiteLala: 'ShopLand Mall — AI Shopping & Antique Appraisal',
         sbSiteOlala: 'ShopLand Seller Center — 60-Sec Store Setup',
-        dlHeading: '📦 Production Pack (20 Transparent Looping .webp + 20 4×2 Sprite Sheets + Zero-Pop JS Runtime)',
-        dlSub: 'Includes Canonical Neutral Hub PNGs (hub_neutral.png) ready for direct Google Flow / Veo start=end looping too!',
-        dlEngineBtn: '⬇️ Zero-Pop Engine (.js)',
-        dlLalaHubBtn: '⬇️ Lala Neutral Hub (.png)',
-        dlOlalaHubBtn: '⬇️ Olala Neutral Hub (.png)',
-        loopLalaHeading: '🟣 Lala AI (#63) — 10 Hand-Drawn Seamless Loops',
-        loopOlalaHeading: '🟢 Olala AI (#60) — 10 Hand-Drawn Seamless Loops',
-        btnDlWebp: '⬇️ Loop (.webp)',
-        btnDlSheet: '⬇️ Sheet (.png)',
-        btnPreviewInLab: '▶ Play in Lab',
-        artifactDlHint: '(Open the public GitHub Pages link for 1-click full-res .webp & Sprite Sheet downloads)'
+        dlHeading: '📦 v3 Production Video Pack (20 VP9 Alpha .webm + 20 24fps Transparent .webp + v3 Zero-Pop Runtime)',
+        dlSub: 'Unified 480×640 framing (71 frames @ 24fps, 2.96s seamless loops) plus decoded-WebM #09090b QA proof sheets.',
+        dlEngineBtn: '⬇️ v3 Video Engine (.js)',
+        dlLalaHubBtn: '⬇️ Lala Neutral (.png)',
+        dlOlalaHubBtn: '⬇️ Olala Neutral (.png)',
+        dlQaLalaBtn: '🔍 Lala Black-BG QA',
+        dlQaOlalaBtn: '🔍 Olala Black-BG QA',
+        loopLalaHeading: '🟣 Lala AI (#63) — 10 True 24fps Transparent Video Loops',
+        loopOlalaHeading: '🟢 Olala AI (#60) — 10 True 24fps Transparent Video Loops',
+        btnDlWebm: '⬇️ .webm',
+        btnDlWebp: '⬇️ .webp',
+        btnPreviewInLab: '▶ Lab'
       }
     };
 
     const SANDBOX_SCENARIOS = {
       lala_63: [
-        { targetX: 10, move: 'walk', action: 'wave',     zh: '👋 進站歡迎',    en: '👋 Welcome',       msgZh: '嗨！歡迎來 ShopLand，告訴我你想找什麼風格，我馬上幫你挑！', msgEn: 'Hi! Tell me what style or occasion you are shopping for!' },
-        { targetX: 42, move: 'walk', action: 'think',    zh: '🔍 AI 托腮比價', en: '🔍 AI Search',    msgZh: '讓我想一下⋯正在比對全站正品與 LINE 專屬價！',               msgEn: 'Let me think... comparing authentic SKUs & instant prices!' },
-        { targetX: 70, move: 'run',  action: 'shield',   zh: '🛡️ 阻擋假貨',    en: '🛡️ Scam Blocker', msgZh: '已啟動 Entrupy AI 防詐金盾，這家是 100% 認證正品！',         msgEn: 'Entrupy AI buyer protection active — 100% verified authentic!' },
-        { targetX: 16, move: 'walk', action: 'appraise', zh: '🔎 放大鏡鑑定',  en: '🔎 Appraise',     msgZh: '拍張照片給我，我幫你鑑定古董估價並開啟精品競標！',           msgEn: 'Snap a photo — I will appraise value & open live bidding!' },
-        { targetX: 46, move: 'run',  action: 'celebrate',zh: '🛍️ 提袋慶祝省錢',en: '🛍️ B2B Savings',  msgZh: '太棒了！混搭達 5 箱解鎖 Tier 2 批發價，現省 40%！',          msgEn: 'Awesome! Mix & match unlocked Tier 2 wholesale — 40% off!' },
-        { targetX: 70, move: 'walk', action: 'point',    zh: '👉 一鍵結帳',    en: '👉 PromptPay',    msgZh: '點這邊 1-Tap PromptPay QR，免跳頁直接安全結帳！',            msgEn: 'Tap right here for 1-tap PromptPay QR instant checkout!' }
+        { targetX: 8,  move: 'walk', action: 'wave',     zh: '👋 進站歡迎',    en: '👋 Welcome',       msgZh: '嗨！歡迎來 ShopLand，告訴我你想找什麼風格，我馬上幫你挑！', msgEn: 'Hi! Tell me what style or occasion you are shopping for!' },
+        { targetX: 40, move: 'walk', action: 'think',    zh: '🔍 AI 托腮比價', en: '🔍 AI Search',    msgZh: '讓我想一下⋯正在比對全站正品與 LINE 專屬價！',               msgEn: 'Let me think... comparing authentic SKUs & instant prices!' },
+        { targetX: 68, move: 'run',  action: 'shield',   zh: '🛡️ 阻擋假貨',    en: '🛡️ Scam Blocker', msgZh: '已啟動 Entrupy AI 防詐金盾，這家是 100% 認證正品！',         msgEn: 'Entrupy AI buyer protection active — 100% verified authentic!' },
+        { targetX: 14, move: 'walk', action: 'appraise', zh: '🔎 放大鏡鑑定',  en: '🔎 Appraise',     msgZh: '拍張照片給我，我幫你鑑定古董估價並開啟精品競標！',           msgEn: 'Snap a photo — I will appraise value & open live bidding!' },
+        { targetX: 44, move: 'run',  action: 'celebrate',zh: '🛍️ 提袋慶祝省錢',en: '🛍️ B2B Savings',  msgZh: '太棒了！混搭達 5 箱解鎖 Tier 2 批發價，現省 40%！',          msgEn: 'Awesome! Mix & match unlocked Tier 2 wholesale — 40% off!' },
+        { targetX: 68, move: 'walk', action: 'point',    zh: '👉 一鍵結帳',    en: '👉 PromptPay',    msgZh: '點這邊 1-Tap PromptPay QR，免跳頁直接安全結帳！',            msgEn: 'Tap right here for 1-tap PromptPay QR instant checkout!' }
       ],
       olala_60: [
-        { targetX: 10, move: 'run',  action: 'upload',   zh: '📄 丟 PDF 建檔', en: '📄 Drop Brochure',msgZh: '把型錄或商品照拖進來，我幫你一筆筆自動建好中英文商品頁！',   msgEn: 'Drop your PDF or photo — I auto-build every TH/EN listing!' },
-        { targetX: 42, move: 'walk', action: 'ok_wink',  zh: '😉 Shadow KYC',  en: '😉 Shadow KYC',   msgZh: 'LINE 一鍵登入就能開賣，DBD 與 FDA 審核交給我悄悄搞定！',     msgEn: '1-tap LINE sign-in to sell now — I handle KYC in background!' },
-        { targetX: 70, move: 'walk', action: 'pricing',  zh: '📈 三階批發定價',en: '📈 B2B Pricing',  msgZh: '看這張成長圖！已幫你算好零售與 3 階批發毛利和箱重物流！',    msgEn: 'Look at that growth! 3-tier wholesale pricing & courier ready!' },
-        { targetX: 16, move: 'walk', action: 'design',   zh: '🎨 一鍵換膚店面',en: '🎨 Store Themes', msgZh: '精品風、咖啡廳風或動漫風？畫筆一點馬上幫你的小店換新裝！',   msgEn: 'Luxury, Café, or Anime? One brush tap updates your store!' },
-        { targetX: 46, move: 'walk', action: 'talk',     zh: '🎧 耳麥 GTM 指導',en: '🎧 GTM Advisor', msgZh: '根據市場熱搜 Top 10 數據，建議先從混箱體驗組切入新加坡買家！',msgEn: 'Based on Top 10 search trends, launch mix-cartons for ASEAN!' },
-        { targetX: 70, move: 'run',  action: 'launch',   zh: '🚀 60秒商店上線',en: '🚀 Live in 60s!', msgZh: '不到 60 秒商店正式開張！火箭升空迎接零售與 B2B 批發大單！',  msgEn: 'Store is LIVE in under 60 seconds! Ready for B2B orders!' }
+        { targetX: 8,  move: 'run',  action: 'upload',   zh: '📄 丟 PDF 建檔', en: '📄 Drop Brochure',msgZh: '把型錄或商品照拖進來，我幫你一筆筆自動建好中英文商品頁！',   msgEn: 'Drop your PDF or photo — I auto-build every TH/EN listing!' },
+        { targetX: 40, move: 'walk', action: 'ok_wink',  zh: '😉 Shadow KYC',  en: '😉 Shadow KYC',   msgZh: 'LINE 一鍵登入就能開賣，DBD 與 FDA 審核交給我悄悄搞定！',     msgEn: '1-tap LINE sign-in to sell now — I handle KYC in background!' },
+        { targetX: 68, move: 'walk', action: 'pricing',  zh: '📈 三階批發定價',en: '📈 B2B Pricing',  msgZh: '看這張成長圖！已幫你算好零售與 3 階批發毛利和箱重物流！',    msgEn: 'Look at that growth! 3-tier wholesale pricing & courier ready!' },
+        { targetX: 14, move: 'walk', action: 'design',   zh: '🎨 一鍵換膚店面',en: '🎨 Store Themes', msgZh: '精品風、咖啡廳風或動漫風？畫筆一點馬上幫你的小店換新裝！',   msgEn: 'Luxury, Café, or Anime? One brush tap updates your store!' },
+        { targetX: 44, move: 'walk', action: 'talk',     zh: '🎧 耳麥 GTM 指導',en: '🎧 GTM Advisor', msgZh: '根據市場熱搜 Top 10 數據，建議先從混箱體驗組切入新加坡買家！',msgEn: 'Based on Top 10 search trends, launch mix-cartons for ASEAN!' },
+        { targetX: 68, move: 'run',  action: 'launch',   zh: '🚀 60秒商店上線',en: '🚀 Live in 60s!', msgZh: '不到 60 秒商店正式開張！火箭升空迎接零售與 B2B 批發大單！',  msgEn: 'Store is LIVE in under 60 seconds! Ready for B2B orders!' }
       ]
     };
 
@@ -611,35 +308,52 @@
       return (s === 'en' || s === 'zh') ? s : 'zh';
     }
 
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const app = {
       lang: initLang(),
       view: 'lab',
       bg: 'black',
       speed: 1.0,
       facing: 1,
+      switchMode: 'smart',
+      paused: reducedMotionQuery.matches,
       stress: false,
       stressTimer: null,
+      loopsBuilt: false,
       sbRole: 'lala_63',
-      sbX: 68,
-      sbTargetX: 68,
+      sbX: 66,
+      sbTargetX: 66,
       sbFinalAction: 'idle',
       sbMoving: false,
-      sbMsgZh: '點擊上方任意情境卡，看手繪角色平順走過去切換動作（絕不跳動）！',
-      sbMsgEn: 'Click any scenario card above to watch smooth zero-pop hand-drawn motion!'
+      sbMsgZh: '點擊上方任意情境卡，看 24fps 真影片角色平順走過去無縫切換動作！',
+      sbMsgEn: 'Click any scenario card above to watch smooth 24fps transparent video motion!'
     };
 
     const t = () => I18N[app.lang];
     let lalaMascot, olalaMascot, sbMascot;
+    let lazyVideoObserver = null;
 
     function makeMascot(canvasId, charId) {
       return new ShopLandMascot(document.getElementById(canvasId), {
         character: charId,
-        sheetsBaseUrl: ASSETS_PREFIX + charId + '/spritesheets/',
-        sheetMap: EMBEDDED_SHEETS ? EMBEDDED_SHEETS[charId] : null,
-        frameW: SHEET_FW,
-        frameH: SHEET_FH,
+        baseUrl: ASSETS_PREFIX + charId + '/',
+        frameW: 480,
+        frameH: 640,
         speed: app.speed,
-        blendDuration: 0.16
+        switchMode: app.switchMode,
+        blendDuration: 0.20
+      });
+    }
+
+    function applyPauseState() {
+      for (const m of [lalaMascot, olalaMascot, sbMascot]) {
+        if (!m) continue;
+        if (app.paused) m.stop();
+        else m.start();
+      }
+      document.querySelectorAll('#viewLoops video').forEach((v) => {
+        if (app.paused) v.pause();
+        else if (app.view === 'loops') v.play().catch(() => {});
       });
     }
 
@@ -651,6 +365,8 @@
       document.getElementById('uiTabLab').textContent = L.tabLab;
       document.getElementById('uiTabSandbox').textContent = L.tabSandbox;
       document.getElementById('uiTabLoops').textContent = L.tabLoops;
+      document.getElementById('btnSwitchMode').textContent = app.switchMode === 'seam' ? L.modeSeam : L.modeSmart;
+      document.getElementById('btnPlayPause').textContent = app.paused ? L.btnPlay : L.btnPause;
       document.getElementById('btnFlipFacing').textContent = L.flipBtn;
       document.getElementById('uiSpeedLabel').textContent = L.speedLabel;
       document.getElementById('uiBgBlack').textContent = L.bgBlack;
@@ -665,9 +381,15 @@
       document.getElementById('sbRoleLala').textContent = L.sbLalaBtn;
       document.getElementById('sbRoleOlala').textContent = L.sbOlalaBtn;
       document.getElementById('uiDlHeading').textContent = L.dlHeading;
-      document.getElementById('uiDlSub').textContent = L.dlSub + (IS_STANDALONE_ARTIFACT ? ' ' + L.artifactDlHint : '');
+      document.getElementById('uiDlSub').textContent = L.dlSub;
       document.getElementById('uiLoopLalaHeading').textContent = L.loopLalaHeading;
       document.getElementById('uiLoopOlalaHeading').textContent = L.loopOlalaHeading;
+
+      const fmtTag = ShopLandMascot.supportsVp9Alpha()
+        ? '24fps VP9 Alpha WebM · 480×640'
+        : '24fps Transparent WebP · 480×640';
+      document.getElementById('lalaFormatTag').textContent = fmtTag;
+      document.getElementById('olalaFormatTag').textContent = fmtTag;
 
       document.getElementById('langBtnZh').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'zh' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
       document.getElementById('langBtnEn').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'en' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
@@ -701,7 +423,9 @@
       renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
       renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
       renderSandboxUI();
-      renderLoopsGrid();
+      if (app.view === 'loops' || app.loopsBuilt) {
+        renderLoopsGrid();
+      }
     }
 
     function renderActionButtons(charId, containerId, mascot, accent) {
@@ -747,33 +471,52 @@
       `).join('');
     }
 
+    function attachLazyMediaFallback() {
+      if (lazyVideoObserver) { lazyVideoObserver.disconnect(); lazyVideoObserver = null; }
+      const supportsNativeLazy = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+      if (supportsNativeLazy) return;
+
+      lazyVideoObserver = new IntersectionObserver((entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const v = entry.target;
+          if (v.dataset.src) {
+            v.src = v.dataset.src;
+            delete v.dataset.src;
+            v.preload = 'metadata';
+            v.load();
+            if (!app.paused) v.play().catch(() => {});
+          }
+          obs.unobserve(v);
+        }
+      }, { rootMargin: '200px 0px' });
+
+      document.querySelectorAll('#viewLoops video[data-src]').forEach((v) => lazyVideoObserver.observe(v));
+    }
+
     function renderLoopsGrid() {
+      app.loopsBuilt = true;
       const L = t();
-      const engWrap = document.getElementById('engineDownloadWrap');
-      if (!IS_STANDALONE_ARTIFACT) {
-        engWrap.innerHTML = `
-          <a href="${ASSETS_PREFIX}shopland-mascot-engine.js" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white hover:bg-indigo-500">${L.dlEngineBtn}</a>
-          <a href="${ASSETS_PREFIX}lala_63/frames/hub_neutral.png" download="Lala_63_neutral_hub.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlLalaHubBtn}</a>
-          <a href="${ASSETS_PREFIX}olala_60/frames/hub_neutral.png" download="Olala_60_neutral_hub.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlOlalaHubBtn}</a>
-        `;
-      } else {
-        engWrap.innerHTML = `<span class="text-xs text-zinc-400">${L.artifactDlHint}</span>`;
-      }
+      const useVp9 = ShopLandMascot.supportsVp9Alpha();
+      const supportsNativeLazy = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+
+      document.getElementById('engineDownloadWrap').innerHTML = `
+        <a href="${ASSETS_PREFIX}shopland-mascot-engine.js${CACHE_BUST}" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white hover:bg-indigo-500">${L.dlEngineBtn}</a>
+        <a href="${ASSETS_PREFIX}lala_63/frames/hub_neutral.png${CACHE_BUST}" download="Lala_63_neutral_480x640.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlLalaHubBtn}</a>
+        <a href="${ASSETS_PREFIX}olala_60/frames/hub_neutral.png${CACHE_BUST}" download="Olala_60_neutral_480x640.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlOlalaHubBtn}</a>
+        <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_lala_63.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-indigo-500/40 bg-indigo-950/40 text-indigo-200 hover:bg-indigo-900/50">${L.dlQaLalaBtn}</a>
+        <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_olala_60.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/40 bg-emerald-950/40 text-emerald-200 hover:bg-emerald-900/50">${L.dlQaOlalaBtn}</a>
+      `;
 
       const buildCards = (charId, targetId) => {
         const list = ShopLandMascot.ACTION_CATALOG[charId];
+        const posterUrl = `${ASSETS_PREFIX}${charId}/frames/hub_neutral.png${CACHE_BUST}`;
         document.getElementById(targetId).innerHTML = list.map((a) => {
-          const webpUrl = `${ASSETS_PREFIX}${charId}/loops_webp/${charId}_${a.id}.webp`;
-          const sheetUrl = `${ASSETS_PREFIX}${charId}/spritesheets/${charId}_${a.id}_sheet.png`;
-          const previewEl = IS_STANDALONE_ARTIFACT
-            ? `<canvas class="mini-loop-canvas w-full h-44" width="220" height="244" data-minichar="${charId}" data-miniact="${a.id}"></canvas>`
-            : `<img src="${webpUrl}" alt="${a.id}" loading="lazy" class="w-full h-44 object-contain" />`;
-          const dlRow = IS_STANDALONE_ARTIFACT
-            ? `<button type="button" data-jumplab="${charId}:${a.id}" class="w-full py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 cursor-pointer">${L.btnPreviewInLab}</button>`
-            : `<div class="flex gap-1">
-                <a href="${webpUrl}" download="${charId}_${a.id}_loop.webp" class="flex-1 py-1 rounded-lg text-[11px] font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500">${L.btnDlWebp}</a>
-                <a href="${sheetUrl}" download="${charId}_${a.id}_sheet.png" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-zinc-700 text-zinc-200 hover:bg-zinc-800">${L.btnDlSheet}</a>
-               </div>`;
+          const webmUrl = `${ASSETS_PREFIX}${charId}/loops_webm/${charId}_${a.id}.webm${CACHE_BUST}`;
+          const webpUrl = `${ASSETS_PREFIX}${charId}/loops_webp/${charId}_${a.id}.webp${CACHE_BUST}`;
+          const previewEl = useVp9
+            ? `<video loading="lazy" preload="${supportsNativeLazy ? 'metadata' : 'none'}" ${app.paused ? '' : 'autoplay'} loop muted playsinline width="480" height="640" poster="${posterUrl}" ${supportsNativeLazy ? `src="${webmUrl}"` : `data-src="${webmUrl}"`} aria-hidden="true" class="w-full h-48 object-contain"></video>`
+            : `<img src="${webpUrl}" alt="${a.en}" width="480" height="640" loading="lazy" class="w-full h-48 object-contain" />`;
           return `
             <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden flex flex-col">
               <div class="bg-[#09090b] p-2 flex items-center justify-center">${previewEl}</div>
@@ -782,7 +525,11 @@
                   <div class="text-xs font-bold text-white truncate">${app.lang === 'zh' ? a.zh : a.en}</div>
                   <div class="text-[11px] text-zinc-400 truncate mt-0.5">${app.lang === 'zh' ? a.useZh : a.useEn}</div>
                 </div>
-                ${dlRow}
+                <div class="flex gap-1">
+                  <a href="${webmUrl}" download="${charId}_${a.id}_24fps.webm" class="flex-1 py-1 rounded-lg text-[11px] font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500">${L.btnDlWebm}</a>
+                  <a href="${webpUrl}" download="${charId}_${a.id}_24fps.webp" class="flex-1 py-1 rounded-lg text-[11px] font-semibold text-center border border-zinc-700 text-zinc-200 hover:bg-zinc-800">${L.btnDlWebp}</a>
+                  <button type="button" data-jumplab="${charId}:${a.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-zinc-700 text-indigo-300 hover:bg-zinc-800 cursor-pointer">${L.btnPreviewInLab}</button>
+                </div>
               </div>
             </div>
           `;
@@ -790,33 +537,14 @@
       };
       buildCards('lala_63', 'loopGridLala');
       buildCards('olala_60', 'loopGridOlala');
-
-      if (IS_STANDALONE_ARTIFACT && app.view === 'loops') {
-        initMiniCanvases();
-      }
-    }
-
-    let miniMascots = [];
-    function clearMiniCanvases() { miniMascots.forEach((m) => m.stop()); miniMascots = []; }
-    function initMiniCanvases() {
-      clearMiniCanvases();
-      document.querySelectorAll('.mini-loop-canvas').forEach((cv) => {
-        const cid = cv.dataset.minichar;
-        const m = new ShopLandMascot(cv, {
-          character: cid,
-          sheetMap: EMBEDDED_SHEETS[cid],
-          frameW: SHEET_FW,
-          frameH: SHEET_FH
-        });
-        m.ready.then(() => { m.setAction(cv.dataset.miniact, { immediate: true }); m.start(); });
-        miniMascots.push(m);
-      });
+      if (useVp9) attachLazyMediaFallback();
     }
 
     function toggleStressTest() {
       app.stress = !app.stress;
       if (app.stressTimer) { clearInterval(app.stressTimer); app.stressTimer = null; }
       if (app.stress) {
+        if (app.paused) { app.paused = false; applyPauseState(); }
         const step = () => {
           const lList = ShopLandMascot.ACTION_CATALOG.lala_63;
           const oList = ShopLandMascot.ACTION_CATALOG.olala_60;
@@ -828,7 +556,7 @@
           renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
         };
         step();
-        app.stressTimer = setInterval(step, 2200);
+        app.stressTimer = setInterval(step, 3000);
       }
       renderStaticUI();
     }
@@ -837,11 +565,11 @@
       if (sbMascot) sbMascot.stop();
       app.sbRole = charId;
       app.sbMoving = false;
-      app.sbX = 68;
-      app.sbTargetX = 68;
+      app.sbX = 66;
+      app.sbTargetX = 66;
       sbMascot = makeMascot('sbCanvas', charId);
       await sbMascot.ready;
-      sbMascot.start();
+      if (!app.paused) sbMascot.start();
       document.getElementById('sbActorWrap').style.left = app.sbX + '%';
       renderSandboxUI();
     }
@@ -856,10 +584,9 @@
       if (app.view === 'sandbox' && sbMascot) {
         const dx = app.sbTargetX - app.sbX;
         if (Math.abs(dx) > 0.6) {
-          const speedPct = sbMascot.action === 'run' ? 38 : 24;
+          const speedPct = sbMascot.action === 'run' ? 36 : 22;
           const step = Math.sign(dx) * Math.min(Math.abs(dx), speedPct * dt);
           app.sbX += step;
-          // Walk/run sprites naturally face LEFT; mirror to face RIGHT when moving right!
           sbMascot.setFacing(dx > 0 ? -1 : 1);
           document.getElementById('sbActorWrap').style.left = app.sbX.toFixed(2) + '%';
         } else if (app.sbMoving) {
@@ -877,22 +604,36 @@
     document.querySelectorAll('.view-btn').forEach((b) => {
       b.addEventListener('click', () => {
         app.view = b.dataset.view;
-        if (app.view !== 'loops') clearMiniCanvases();
         renderStaticUI();
+        if (app.view === 'loops' && !app.paused) {
+          document.querySelectorAll('#viewLoops video').forEach((v) => v.play().catch(() => {}));
+        }
       });
     });
     document.getElementById('btnStressTest').addEventListener('click', toggleStressTest);
+    document.getElementById('btnSwitchMode').addEventListener('click', () => {
+      app.switchMode = app.switchMode === 'smart' ? 'seam' : 'smart';
+      if (lalaMascot) lalaMascot.setSwitchMode(app.switchMode);
+      if (olalaMascot) olalaMascot.setSwitchMode(app.switchMode);
+      if (sbMascot) sbMascot.setSwitchMode(app.switchMode);
+      renderStaticUI();
+    });
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      app.paused = !app.paused;
+      applyPauseState();
+      renderStaticUI();
+    });
     document.getElementById('btnFlipFacing').addEventListener('click', () => {
       app.facing = -app.facing;
-      lalaMascot.setFacing(app.facing);
-      olalaMascot.setFacing(app.facing);
+      if (lalaMascot) lalaMascot.setFacing(app.facing);
+      if (olalaMascot) olalaMascot.setFacing(app.facing);
     });
     document.getElementById('speedSlider').addEventListener('input', (e) => {
       app.speed = parseFloat(e.target.value);
       document.getElementById('speedVal').textContent = app.speed.toFixed(1) + 'x';
-      if (lalaMascot) lalaMascot.speed = app.speed;
-      if (olalaMascot) olalaMascot.speed = app.speed;
-      if (sbMascot) sbMascot.speed = app.speed;
+      if (lalaMascot) lalaMascot.setSpeed(app.speed);
+      if (olalaMascot) olalaMascot.setSpeed(app.speed);
+      if (sbMascot) sbMascot.setSpeed(app.speed);
     });
     document.querySelectorAll('.bg-btn').forEach((b) => {
       b.addEventListener('click', () => { app.bg = b.dataset.bg; renderStaticUI(); });
@@ -902,6 +643,7 @@
       const btn = e.target.closest('.act-btn');
       if (!btn) return;
       if (app.stress) toggleStressTest();
+      if (app.paused) { app.paused = false; applyPauseState(); }
       const cid = btn.dataset.char;
       const aid = btn.dataset.action;
       if (cid === 'lala_63') {
@@ -918,6 +660,7 @@
     document.getElementById('sbCardsGrid').addEventListener('click', (e) => {
       const card = e.target.closest('.sb-card');
       if (!card || !sbMascot) return;
+      if (app.paused) { app.paused = false; applyPauseState(); }
       const sc = SANDBOX_SCENARIOS[app.sbRole][Number(card.dataset.sc)];
       app.sbMsgZh = sc.msgZh;
       app.sbMsgEn = sc.msgEn;
@@ -938,18 +681,27 @@
       if (!jb) return;
       const [cid, aid] = jb.dataset.jumplab.split(':');
       app.view = 'lab';
-      clearMiniCanvases();
+      if (app.paused) { app.paused = false; applyPauseState(); }
       if (cid === 'lala_63') lalaMascot.setAction(aid);
       else olalaMascot.setAction(aid);
+      renderStaticUI();
+    });
+
+    reducedMotionQuery.addEventListener('change', (ev) => {
+      app.paused = ev.matches;
+      applyPauseState();
       renderStaticUI();
     });
 
     (async function boot() {
       lalaMascot = makeMascot('lalaCanvas', 'lala_63');
       olalaMascot = makeMascot('olalaCanvas', 'olala_60');
+      renderStaticUI();
       await Promise.all([lalaMascot.ready, olalaMascot.ready]);
-      lalaMascot.start();
-      olalaMascot.start();
+      if (!app.paused) {
+        lalaMascot.start();
+        olalaMascot.start();
+      }
       await mountSandboxMascot('lala_63');
       renderStaticUI();
       requestAnimationFrame(uiTick);
