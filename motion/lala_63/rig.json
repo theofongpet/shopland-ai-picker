@@ -1,0 +1,165 @@
+{
+  "id": "lala_63",
+  "name": "Lala AI (#63)",
+  "canvasW": 832,
+  "canvasH": 1248,
+  "rootPivot": [
+    416,
+    860
+  ],
+  "colors": {
+    "skin": [
+      255,
+      225,
+      198
+    ],
+    "blazer": [
+      58,
+      61,
+      76
+    ],
+    "hair": [
+      124,
+      72,
+      54
+    ],
+    "ink": [
+      36,
+      26,
+      24
+    ],
+    "mouthFill": [
+      235,
+      130,
+      128
+    ],
+    "blush": [
+      248,
+      178,
+      166
+    ],
+    "accent": [
+      99,
+      102,
+      241
+    ]
+  },
+  "face": {
+    "eyeL": {
+      "cx": 315,
+      "cy": 355,
+      "rx": 38,
+      "ry": 41
+    },
+    "eyeR": {
+      "cx": 472,
+      "cy": 353,
+      "rx": 39,
+      "ry": 41
+    },
+    "mouth": {
+      "cx": 396,
+      "cy": 443,
+      "rx": 38,
+      "ry": 16
+    },
+    "hasGlasses": true
+  },
+  "parts": {
+    "ponytail": {
+      "file": "ponytail.png",
+      "w": 276,
+      "h": 753,
+      "offsetX": 464,
+      "offsetY": 48,
+      "pivotX": 71,
+      "pivotY": 77,
+      "worldPivotX": 535,
+      "worldPivotY": 125
+    },
+    "legL": {
+      "file": "legL.png",
+      "w": 118,
+      "h": 236,
+      "offsetX": 297,
+      "offsetY": 938,
+      "pivotX": 71,
+      "pivotY": 24,
+      "worldPivotX": 368,
+      "worldPivotY": 962
+    },
+    "legR": {
+      "file": "legR.png",
+      "w": 97,
+      "h": 249,
+      "offsetX": 407,
+      "offsetY": 938,
+      "pivotX": 53,
+      "pivotY": 24,
+      "worldPivotX": 460,
+      "worldPivotY": 962
+    },
+    "armL": {
+      "file": "armL.png",
+      "w": 177,
+      "h": 357,
+      "offsetX": 162,
+      "offsetY": 516,
+      "pivotX": 146,
+      "pivotY": 34,
+      "worldPivotX": 308,
+      "worldPivotY": 550
+    },
+    "armR": {
+      "file": "armR.png",
+      "w": 177,
+      "h": 369,
+      "offsetX": 492,
+      "offsetY": 514,
+      "pivotX": 32,
+      "pivotY": 36,
+      "worldPivotX": 524,
+      "worldPivotY": 550
+    },
+    "torso": {
+      "file": "torso.png",
+      "w": 289,
+      "h": 534,
+      "offsetX": 268,
+      "offsetY": 458,
+      "pivotX": 148,
+      "pivotY": 302,
+      "worldPivotX": 416,
+      "worldPivotY": 760
+    },
+    "head": {
+      "file": "head.png",
+      "w": 424,
+      "h": 459,
+      "offsetX": 197,
+      "offsetY": 50,
+      "pivotX": 219,
+      "pivotY": 446,
+      "worldPivotX": 416,
+      "worldPivotY": 496
+    }
+  },
+  "handTips": {
+    "armL": [
+      -112,
+      285
+    ],
+    "armR": [
+      111,
+      288
+    ]
+  },
+  "props": {
+    "tablet": "prop_tablet.png",
+    "bag": "prop_bag.png",
+    "shield": "prop_shield.png",
+    "loupe": "prop_loupe.png",
+    "tag": "prop_tag.png",
+    "chat": "prop_chat.png"
+  }
+}

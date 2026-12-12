@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- build:motion-v1 -->
+  <title>ShopLand AI Motion Studio — Lala #63 × Olala #60 (20 Seamless Loops)</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShopLand AI Motion Studio — Lala #63 × Olala #60 (20 Seamless Loops)" />
+  <meta property="og:description" content="Live 60 FPS Zero-Pop Skeletal Animation Studio with 10 seamless looping actions each for Lala AI (#63) & Olala AI (#60)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { background-color: #09090b; color: #f4f4f5; margin: 0; padding: 0; }
+    .bg-checker {
+      background-color: #18181b;
+      background-image:
+        linear-gradient(45deg, #27272a 25%, transparent 25%),
+        linear-gradient(-45deg, #27272a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272a 75%),
+        linear-gradient(-45deg, transparent 75%, #27272a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
+  <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION</span>
+            <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate"></h1>
+          </div>
+          <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <a href="./index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800">← 143 選角庫</a>
+          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
+            <button id="langBtnZh" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">中文</button>
+            <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-view="lab" id="uiTabLab" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="sandbox" id="uiTabSandbox" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="loops" id="uiTabLoops" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+        </nav>
+
+        <div id="labControls" class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="btnStressTest" type="button" class="px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer"></button>
+          <button id="btnFlipFacing" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">
+            <span id="uiBlendLabel"></span>
+            <input id="blendSlider" type="range" min="0" max="0.6" step="0.02" value="0.28" class="w-20 accent-indigo-500 cursor-pointer" />
+            <span id="blendVal" class="font-mono text-indigo-300 w-10 text-right">0.28s</span>
+          </label>
+          <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
+            <button data-bg="black" id="uiBgBlack" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="checker" id="uiBgChecker" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="white" id="uiBgWhite" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-16 space-y-5">
+    <!-- ZERO-POP EXPLAINER BANNER -->
+    <div id="uiBanner" class="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 px-4 py-3 text-xs text-indigo-200 flex flex-wrap items-center justify-between gap-2">
+      <div id="uiBannerText" class="leading-relaxed"></div>
+      <span id="uiBannerBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-semibold"></span>
+    </div>
+
+    <!-- VIEW 1: LIVE 60 FPS ZERO-POP LAB -->
+    <section id="viewLab" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- LALA #63 CARD -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">LALA AI #63</span>
+              <span id="lalaActiveBadge" class="text-xs font-semibold text-indigo-300"></span>
+            </div>
+            <p id="uiLalaRole" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <span id="lalaBlendMeter" class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">LOOP 60fps</span>
+        </div>
+
+        <div id="lalaStageWrap" class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[400px] overflow-hidden">
+          <canvas id="lalaCanvas" width="520" height="650" class="max-h-full max-w-full"></canvas>
+          <div id="lalaUsePill" class="absolute bottom-3 left-3 right-3 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs bg-zinc-950/85 border border-zinc-700/80 text-zinc-200 backdrop-blur"></span>
+          </div>
+        </div>
+
+        <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
+          <div id="lalaActionBtns" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- OLALA #60 CARD -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">OLALA AI #60</span>
+              <span id="olalaActiveBadge" class="text-xs font-semibold text-emerald-300"></span>
+            </div>
+            <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <span id="olalaBlendMeter" class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">LOOP 60fps</span>
+        </div>
+
+        <div id="olalaStageWrap" class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[400px] overflow-hidden">
+          <canvas id="olalaCanvas" width="520" height="650" class="max-h-full max-w-full"></canvas>
+          <div id="olalaUsePill" class="absolute bottom-3 left-3 right-3 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs bg-zinc-950/85 border border-zinc-700/80 text-zinc-200 backdrop-blur"></span>
+          </div>
+        </div>
+
+        <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
+          <div id="olalaActionBtns" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE WEBSITE INTERACTIVE SANDBOX -->
+    <section id="viewSandbox" class="hidden space-y-4">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="uiSbTitle" class="text-sm sm:text-base font-bold text-white"></h2>
+            <p id="uiSbSub" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-950 p-0.5 text-xs">
+            <button id="sbRoleLala" type="button" class="px-3 py-1.5 rounded-md font-bold transition cursor-pointer"></button>
+            <button id="sbRoleOlala" type="button" class="px-3 py-1.5 rounded-md font-bold transition cursor-pointer"></button>
+          </div>
+        </div>
+
+        <!-- Interactive Mock ShopLand Page -->
+        <div id="sandboxViewport" class="relative rounded-2xl border border-zinc-800 bg-[#09090b] min-h-[430px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs">SHOPLAND</span>
+              <span id="sbSiteName" class="text-xs text-zinc-300 font-semibold"></span>
+            </div>
+            <span id="sbStateLabel" class="text-xs font-mono text-emerald-400"></span>
+          </div>
+
+          <div id="sbCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 relative z-10"></div>
+
+          <!-- Walking / Running AI Mascot Actor -->
+          <div class="relative h-44 sm:h-48 w-full">
+            <div id="sbActorWrap" class="absolute bottom-0 flex items-end gap-2 transition-none" style="left: 72%;">
+              <div id="sbBubble" class="mb-12 max-w-[200px] sm:max-w-[240px] rounded-2xl rounded-br-sm bg-zinc-900/95 border-2 border-indigo-400 px-3 py-2 shadow-2xl">
+                <p id="sbBubbleName" class="text-xs font-bold text-white"></p>
+                <p id="sbBubbleMsg" class="text-xs text-zinc-300 mt-0.5 leading-snug"></p>
+              </div>
+              <canvas id="sbCanvas" width="320" height="400" class="w-32 h-40 sm:w-36 sm:h-44 shrink-0 pointer-events-none"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ALL 20 SEAMLESS TRANSPARENT LOOP DOWNLOADS -->
+    <section id="viewLoops" class="hidden space-y-6">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="uiDlHeading" class="text-sm sm:text-base font-bold text-white"></h2>
+          <p id="uiDlSub" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+        <div id="engineDownloadWrap" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="uiLoopLalaHeading" class="text-sm font-bold text-indigo-300"></h3>
+        <div id="loopGridLala" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="uiLoopOlalaHeading" class="text-sm font-bold text-emerald-300"></h3>
+        <div id="loopGridOlala" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+/**
+ * ShopLand AI Dynamic Mascot Engine (v1.0)
+ * ----------------------------------------
+ * Real-time 60 FPS 2D Skeletal Animation Runtime for Lala AI (#63) & Olala AI (#60).
+ *
+ * Zero-Pop Guarantees:
+ *  1. Every action pose is a strictly periodic closed-form harmonic function over phase p in [0, 1),
+ *     so pose(0) === pose(1) identically (zero loop seam).
+ *  2. Switching between ANY two actions at ANY millisecond cross-fades every bone transform,
+ *     squash/stretch, facing flip, hair spring, and prop alpha/scale over `blendDuration` (default 0.28s)
+ *     using cubic smoothstep interpolation — eliminating pops/snaps completely.
+ *
+ * Usage:
+ *   const mascot = new ShopLandMascot(canvasEl, {
+ *     character: 'lala_63', // or 'olala_60'
+ *     rig: rigJson,
+ *     assetsBaseUrl: './lala_63/parts/', // or imageMap: { head: 'data:image/png;base64,...' }
+ *   });
+ *   await mascot.ready;
+ *   mascot.setAction('wave');
+ */
+(function (global) {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const DEG = Math.PI / 180;
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smoothstep(t) {
+    const x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+
+  // ---- Action Catalog Metadata (Bilingual ZH / EN) ----
+  const ACTION_CATALOG = {
+    lala_63: [
+      { id: 'idle',      period: 2.8, zh: '1. 待機呼吸＆眨眼',   en: '1. Idle Breathe & Blink',   useZh: '頁面角落待機懸浮',           useEn: 'Corner floating standby' },
+      { id: 'wave',      period: 1.4, zh: '2. 熱情招手歡迎',     en: '2. Greeting Wave',          useZh: '首次進站／LINE 開場打招呼',   useEn: 'First-visit & LINE greeting' },
+      { id: 'walk',      period: 1.1, zh: '3. 巡場散步移動',     en: '3. Patrol Walk Cycle',      useZh: '在商品架間自然走動巡場',      useEn: 'Strolling across shelves' },
+      { id: 'run',       period: 0.72,zh: '4. 急忙跑去報好康',   en: '4. Flash-Deal Sprint',      useZh: '奔向即期特賣／限時折扣區',    useEn: 'Dashing to Outlet flash deals' },
+      { id: 'point',     period: 1.5, zh: '5. 指向商品＆結帳',   en: '5. Point & Highlight CTA',  useZh: '引導推薦卡片或一鍵 PromptPay', useEn: 'Highlighting cards & checkout' },
+      { id: 'talk',      period: 1.3, zh: '6. AI 多語語音對話',  en: '6. Multilingual AI Chat',   useZh: 'Web/LINE 即時穿搭與商品解說', useEn: 'Active AI chat & styling' },
+      { id: 'think',     period: 2.2, zh: '7. AI 搜尋比價思考',  en: '7. AI Search & Thinking',   useZh: '即時 AI 搜尋比價與翻譯中',    useEn: 'Searching & comparing prices' },
+      { id: 'shield',    period: 1.8, zh: '8. 防詐金盾正品守護', en: '8. Scam-Blocker Shield',    useZh: 'Entrupy 防詐驗證／阻擋假貨',  useEn: 'Fake & scam buyer protection' },
+      { id: 'appraise',  period: 1.9, zh: '9. 古董＆二手鑑定',   en: '9. Antique Loupe Scan',     useZh: '精品古董估價與二手正品鑑定',  useEn: 'Heirloom & pre-loved appraisal' },
+      { id: 'celebrate', period: 1.25,zh: '10. 滿箱批發省錢慶祝',en: '10. Deal Unlocked Celebrate',useZh: 'B2B 混箱達標／搶到優惠慶祝', useEn: 'B2B tier savings & checkout win' }
+    ],
+    olala_60: [
+      { id: 'idle',      period: 2.8, zh: '1. 待機呼吸＆耳麥',   en: '1. Idle & Headset Ready',   useZh: '賣家中心待命懸浮',           useEn: 'Seller Center standby' },
+      { id: 'ok_wink',   period: 1.8, zh: '2. 招牌眨眼比 OK',    en: '2. Signature Wink & OK',    useZh: '60 秒完成設定／Shadow KYC 通過', useEn: 'Setup confirmed & Shadow KYC' },
+      { id: 'walk',      period: 1.05,zh: '3. 輕快巡店移動',     en: '3. Brisk Store Walk',       useZh: '引導賣家切換開店流程步驟',    useEn: 'Moving across setup steps' },
+      { id: 'run',       period: 0.72,zh: '4. 60秒極速開店衝刺', en: '4. 60-Sec Fast Sprint',     useZh: '強調 60 秒內極速上線商店',    useEn: 'Under-60s store launch rush' },
+      { id: 'point',     period: 1.5, zh: '5. 指向功能教學引導', en: '5. Step-by-Step Pointer',   useZh: '指向「拖曳型錄」或發布按鈕',  useEn: 'Pointing to upload / publish' },
+      { id: 'talk',      period: 1.3, zh: '6. 耳麥語音開店指導', en: '6. Headset GTM Coaching',   useZh: '市場調研與 GTM 策略語音建議', useEn: 'Voice guidance & GTM coaching' },
+      { id: 'upload',    period: 1.5, zh: '7. PDF 型錄自動建檔', en: '7. Auto-Build Listings',    useZh: '解析 PDF／型錄自動生成中英商品', useEn: 'Parsing brochure into SKUs' },
+      { id: 'pricing',   period: 1.7, zh: '8. 三階批發智能定價', en: '8. 3-Tier B2B Pricing',     useZh: '自動設定批發階梯價與毛利分析', useEn: 'Smart retail & B2B tier pricing' },
+      { id: 'design',    period: 1.9, zh: '9. 一鍵換膚店面設計', en: '9. 1-Click Theme Design',   useZh: '切換精品／咖啡廳／動漫店面風格', useEn: 'Switching custom store themes' },
+      { id: 'launch',    period: 1.25,zh: '10. 開店成功火箭慶祝',en: '10. Store Live Rocket!',    useZh: '商店正式上線／接到首單慶祝',  useEn: 'Store live milestone celebration' }
+    ]
+  };
+
+  function defaultPose() {
+    return {
+      bodyX: 0,
+      bodyY: 0,
+      bodyRot: 0,
+      scaleX: 1,
+      scaleY: 1,
+      headRot: 0,
+      headY: 0,
+      ponyRot: 0,
+      armLRot: 0,
+      armRRot: 0,
+      legLRot: 0,
+      legRRot: 0,
+      legLY: 0,
+      legRY: 0,
+      okArmMix: 0,
+      headsetGlow: 0.25,
+      eyeMode: 'normal', // normal | wink | happy | focus
+      mouthMode: 'smile', // smile | open | talk | ooh
+      mouthOpen: 0,
+      propLeft: null,   // { key, dx, dy, rot, scale, space: 'handL'|'world' }
+      propRight: null,  // { key, dx, dy, rot, scale, space: 'handR'|'world' }
+      fx: null          // 'speed' | 'dots' | 'waves' | 'sparkles' | 'shieldAura' | 'ticks'
+    };
+  }
+
+  /**
+   * Closed-form periodic pose evaluator: guaranteed pose(0) === pose(1).
+   * @param {string} charId 'lala_63' | 'olala_60'
+   * @param {string} actionId
+   * @param {number} p Normalized phase in [0, 1)
+   */
+  function evaluatePose(charId, actionId, p) {
+    const pose = defaultPose();
+    const s1 = Math.sin(TAU * p);
+    const c1 = Math.cos(TAU * p);
+    const s2 = Math.sin(TAU * 2 * p);
+    const c2 = Math.cos(TAU * 2 * p);
+    const s3 = Math.sin(TAU * 3 * p);
+    const isLala = charId === 'lala_63';
+
+    if (actionId === 'idle') {
+      pose.bodyY = -7 * s1;
+      pose.scaleX = 1 + 0.012 * s1;
+      pose.scaleY = 1 - 0.012 * s1;
+      pose.headRot = 2.8 * Math.sin(TAU * p - 0.5);
+      pose.headY = -2.5 * s1;
+      pose.ponyRot = -4 * Math.sin(TAU * p - 0.9);
+      pose.armLRot = 4 * s1;
+      pose.armRRot = -4 * s1;
+      pose.headsetGlow = 0.35 + 0.25 * (0.5 + 0.5 * s2);
+      if (isLala) {
+        pose.armRRot = 24 + 3 * s1;
+        pose.propRight = { key: 'tablet', dx: -14, dy: -36, rot: -10 + 2 * s1, scale: 0.78, space: 'handR' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'wave') {
+      const bounce = Math.abs(s1);
+      pose.bodyY = -18 * bounce;
+      pose.bodyRot = -2.5 + 3.5 * s1;
+      pose.scaleX = 1 - 0.028 * bounce + 0.018;
+      pose.scaleY = 1 + 0.032 * bounce - 0.015;
+      pose.headRot = -5 + 5 * s1;
+      pose.ponyRot = -6 - 7 * Math.sin(TAU * p - 0.8);
+      pose.armLRot = 118 + 20 * s2; // cheerful high wave up-left!
+      pose.armRRot = 24 + 4 * s1;
+      pose.legLRot = 4 * s1;
+      pose.legRRot = -4 * s1;
+      pose.eyeMode = 'happy';
+      pose.mouthMode = 'open';
+      pose.fx = 'sparkles';
+      if (isLala) {
+        pose.propRight = { key: 'tablet', dx: -14, dy: -36, rot: -10, scale: 0.76, space: 'handR' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'ok_wink') {
+      const bounce = 0.5 + 0.5 * s1;
+      pose.bodyY = -12 * bounce;
+      pose.bodyRot = -2 + 2.5 * s1;
+      pose.scaleX = 1 - 0.018 * s1;
+      pose.scaleY = 1 + 0.02 * s1;
+      pose.headRot = -4 + 4.5 * Math.sin(TAU * p - 0.4);
+      pose.armLRot = 8 * s2;
+      pose.okArmMix = 1;
+      pose.armRRot = -12 + 6 * s1;
+      pose.legLRot = -2 * s1;
+      pose.legRRot = 2 * s1;
+      pose.eyeMode = 'wink';
+      pose.mouthMode = 'open';
+      pose.headsetGlow = 0.55 + 0.45 * (0.5 + 0.5 * s2);
+      pose.fx = 'sparkles';
+      return pose;
+    }
+
+    if (actionId === 'walk') {
+      const stepBounce = Math.abs(s1);
+      pose.bodyX = 8 * c1;
+      pose.bodyY = -16 * stepBounce;
+      pose.bodyRot = 3.5 + 3.2 * c1;
+      pose.scaleX = 1 - 0.022 * stepBounce + 0.012;
+      pose.scaleY = 1 + 0.025 * stepBounce - 0.012;
+      pose.headRot = -2 + 4 * Math.sin(TAU * p - 0.6);
+      pose.headY = -4 * stepBounce;
+      pose.ponyRot = -6 - 8 * Math.sin(TAU * p - 1.1);
+      pose.armLRot = 24 * s1 + 12;
+      pose.armRRot = 24 * s1 - 12;
+      pose.legLRot = 24 * s1;
+      pose.legRRot = -24 * s1;
+      pose.legLY = -Math.max(0, c1) * 18;
+      pose.legRY = -Math.max(0, -c1) * 18;
+      pose.mouthMode = 'smile';
+      return pose;
+    }
+
+    if (actionId === 'run') {
+      const hop = Math.abs(s1);
+      pose.bodyX = 12 * c1;
+      pose.bodyY = -30 * hop - 4;
+      pose.bodyRot = -8.5 - 3.5 * c1; // leaning forward left into the sprint!
+      pose.scaleX = 1 - 0.04 * hop + 0.025;
+      pose.scaleY = 1 + 0.045 * hop - 0.022;
+      pose.headRot = 4 + 4 * Math.sin(TAU * p - 0.5);
+      pose.headY = -6 * hop;
+      pose.ponyRot = -14 - 10 * Math.sin(TAU * p - 1.0);
+      pose.armLRot = 36 * s1 + 42;
+      pose.armRRot = 36 * s1 - 36;
+      pose.legLRot = 34 * s1;
+      pose.legRRot = -34 * s1;
+      pose.legLY = -Math.max(0, c1) * 28;
+      pose.legRY = -Math.max(0, -c1) * 28;
+      pose.mouthMode = 'open';
+      pose.fx = 'speed';
+      if (isLala) {
+        pose.armLRot = 68 + 16 * s1;
+        pose.propLeft = { key: 'tag', dx: -16, dy: 18, rot: -14 + 14 * s1, scale: 0.72, space: 'handL' };
+      } else {
+        pose.armLRot = 72 + 16 * s1;
+        pose.propLeft = { key: 'stopwatch', dx: -18, dy: -16, rot: 12 * s2, scale: 0.74, space: 'handL' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'point') {
+      const pulse = 0.5 + 0.5 * s2;
+      pose.bodyX = -10 * (0.5 + 0.5 * s1);
+      pose.bodyY = -9 * pulse;
+      pose.bodyRot = -4 - 2.2 * s1;
+      pose.headRot = -3 + 3 * s1;
+      pose.ponyRot = -5 - 6 * Math.sin(TAU * p - 0.7);
+      pose.armLRot = 84 + 12 * s2; // crisp outward left pointer!
+      pose.armRRot = isLala ? 24 + 3 * s1 : -14 + 5 * s1;
+      pose.legLRot = 6;
+      pose.legRRot = -5;
+      pose.mouthMode = 'open';
+      pose.fx = 'sparkles';
+      if (isLala) {
+        pose.propRight = { key: 'tablet', dx: -14, dy: -36, rot: -10, scale: 0.78, space: 'handR' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'talk') {
+      pose.bodyY = -8 * (0.5 + 0.5 * s2);
+      pose.bodyRot = 2.2 * s1;
+      pose.headRot = 4.5 * s1;
+      pose.headY = -4 * (0.5 + 0.5 * s2);
+      pose.ponyRot = -5 * Math.sin(TAU * p - 0.8);
+      pose.armLRot = 48 + 16 * s1;
+      pose.armRRot = -44 + 16 * c1;
+      pose.mouthMode = 'talk';
+      pose.mouthOpen = 0.25 + 0.75 * (0.5 + 0.5 * s3);
+      pose.headsetGlow = 0.5 + 0.5 * (0.5 + 0.5 * s3);
+      pose.fx = 'waves';
+      if (isLala) {
+        pose.propLeft = { key: 'chat', dx: -255, dy: -320 + 14 * s1, rot: -4 + 4 * s1, scale: 0.78, space: 'world' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'think') {
+      pose.bodyY = -5 * s1;
+      pose.bodyRot = -3 + 1.8 * s1;
+      pose.headRot = -8 + 3.2 * s1;
+      pose.ponyRot = -4 * Math.sin(TAU * p - 0.6);
+      pose.armLRot = 58 + 7 * s1;
+      pose.armRRot = 24 + 3 * s1;
+      pose.eyeMode = 'focus';
+      pose.mouthMode = 'ooh';
+      pose.fx = 'dots';
+      if (isLala) {
+        pose.propRight = { key: 'tablet', dx: -14, dy: -36, rot: -10 + 3 * s1, scale: 0.76, space: 'handR' };
+      }
+      return pose;
+    }
+
+    if (actionId === 'shield') {
+      const pulse = 0.5 + 0.5 * s1;
+      pose.bodyY = -11 * pulse;
+      pose.bodyRot = -2 + 2 * s1;
+      pose.scaleX = 1 - 0.015 * s1;
+      pose.scaleY = 1 + 0.018 * s1;
+      pose.headRot = 3 * s1;
+      pose.ponyRot = -5 - 6 * Math.sin(TAU * p - 0.8);
+      pose.armLRot = 88 + 8 * s1;
+      pose.armRRot = -18 - 5 * s1;
+      pose.mouthMode = 'smile';
+      pose.fx = 'shieldAura';
+      pose.propLeft = { key: 'shield', dx: -22, dy: -18, rot: -6 + 5 * s1, scale: 0.92 + 0.05 * s2, space: 'handL' };
+      return pose;
+    }
+
+    if (actionId === 'appraise') {
+      pose.bodyX = -8 * s1;
+      pose.bodyY = -6 * Math.abs(s1);
+      pose.bodyRot = -5 + 3 * s1;
+      pose.headRot = -6 + 4.5 * c1;
+      pose.ponyRot = -6 - 7 * Math.sin(TAU * p - 0.9);
+      pose.armLRot = 78 + 14 * s1;
+      pose.armRRot = 24 + 4 * c1;
+      pose.eyeMode = 'focus';
+      pose.mouthMode = 'ooh';
+      pose.fx = 'sparkles';
+      pose.propLeft = { key: 'loupe', dx: -24 + 10 * c1, dy: -22 + 10 * s1, rot: -14 + 12 * s1, scale: 0.92, space: 'handL' };
+      return pose;
+    }
+
+    if (actionId === 'upload') {
+      pose.bodyY = -8 * (0.5 + 0.5 * s2);
+      pose.bodyRot = 2 * s1;
+      pose.headRot = 4 + 3.5 * s2;
+      pose.armLRot = 58 + 16 * s2;
+      pose.armRRot = 24 + 5 * s1;
+      pose.mouthMode = 'smile';
+      pose.headsetGlow = 0.6 + 0.4 * (0.5 + 0.5 * s2);
+      pose.fx = 'ticks';
+      pose.propRight = { key: 'clipboard', dx: -16, dy: -40, rot: -8 + 3 * s1, scale: 0.86, space: 'handR' };
+      return pose;
+    }
+
+    if (actionId === 'pricing') {
+      const pulse = 0.5 + 0.5 * s1;
+      pose.bodyY = -12 * pulse;
+      pose.bodyRot = -2.5 + 3 * s1;
+      pose.headRot = -3 + 4 * s1;
+      pose.armLRot = 84 + 10 * s1;
+      pose.armRRot = -26 + 8 * s1;
+      pose.mouthMode = 'open';
+      pose.fx = 'sparkles';
+      pose.propLeft = { key: 'chart', dx: -26, dy: -22, rot: -6 + 5 * s1, scale: 0.9, space: 'handL' };
+      return pose;
+    }
+
+    if (actionId === 'design') {
+      pose.bodyY = -10 * (0.5 + 0.5 * s2);
+      pose.bodyRot = 4.5 * s1;
+      pose.headRot = -5 * s1;
+      pose.armLRot = 78 + 14 * s1;
+      pose.armRRot = -76 + 14 * s1;
+      pose.eyeMode = 'happy';
+      pose.mouthMode = 'open';
+      pose.fx = 'sparkles';
+      pose.propLeft = { key: 'palette', dx: -22, dy: -16, rot: -15 + 14 * s1, scale: 0.86, space: 'handL' };
+      pose.propRight = { key: 'shop', dx: 22, dy: -22 + 10 * s2, rot: 4 * s1, scale: 0.86, space: 'handR' };
+      return pose;
+    }
+
+    if (actionId === 'celebrate' || actionId === 'launch') {
+      const hop = Math.abs(s1);
+      pose.bodyY = -40 * hop;
+      pose.bodyRot = 4.5 * s1;
+      pose.scaleX = 1 - 0.05 * hop + 0.035;
+      pose.scaleY = 1 + 0.06 * hop - 0.03;
+      pose.headRot = 6 * s1;
+      pose.headY = -5 * hop;
+      pose.ponyRot = -10 - 12 * Math.sin(TAU * p - 0.8);
+      pose.armLRot = 110 + 16 * s2;
+      pose.armRRot = -110 - 16 * s2;
+      pose.legLRot = -16 * hop + 8 * s1;
+      pose.legRRot = 16 * hop - 8 * s1;
+      pose.legLY = -16 * hop;
+      pose.legRY = -16 * hop;
+      pose.eyeMode = 'happy';
+      pose.mouthMode = 'open';
+      pose.headsetGlow = 0.7 + 0.3 * hop;
+      pose.fx = 'sparkles';
+      if (isLala) {
+        pose.propLeft = { key: 'bag', dx: -22, dy: 14, rot: -14 + 14 * s1, scale: 0.86, space: 'handL' };
+        pose.propRight = { key: 'tag', dx: 24, dy: -22, rot: 14 * c1, scale: 0.78, space: 'handR' };
+      } else {
+        pose.propLeft = { key: 'rocket', dx: -275 + 14 * c1, dy: -315 - 24 * hop, rot: -10 + 10 * s1, scale: 0.84, space: 'world' };
+        pose.propRight = { key: 'shop', dx: 285, dy: -285 - 16 * hop, rot: 5 * s1, scale: 0.80, space: 'world' };
+      }
+      return pose;
+    }
+
+    return pose;
+  }
+
+  function blendNumericPoses(a, b, alpha) {
+    const t = smoothstep(alpha);
+    return {
+      bodyX: lerp(a.bodyX, b.bodyX, t),
+      bodyY: lerp(a.bodyY, b.bodyY, t),
+      bodyRot: lerp(a.bodyRot, b.bodyRot, t),
+      scaleX: lerp(a.scaleX, b.scaleX, t),
+      scaleY: lerp(a.scaleY, b.scaleY, t),
+      headRot: lerp(a.headRot, b.headRot, t),
+      headY: lerp(a.headY, b.headY, t),
+      ponyRot: lerp(a.ponyRot, b.ponyRot, t),
+      armLRot: lerp(a.armLRot, b.armLRot, t),
+      armRRot: lerp(a.armRRot, b.armRRot, t),
+      legLRot: lerp(a.legLRot, b.legLRot, t),
+      legRRot: lerp(a.legRRot, b.legRRot, t),
+      legLY: lerp(a.legLY, b.legLY, t),
+      legRY: lerp(a.legRY, b.legRY, t),
+      okArmMix: lerp(a.okArmMix, b.okArmMix, t),
+      headsetGlow: lerp(a.headsetGlow, b.headsetGlow, t),
+      mouthOpen: lerp(a.mouthOpen, b.mouthOpen, t),
+      eyeMode: t < 0.5 ? a.eyeMode : b.eyeMode,
+      mouthMode: t < 0.5 ? a.mouthMode : b.mouthMode,
+      fx: t < 0.5 ? a.fx : b.fx,
+      // Keep both source & target props for smooth opacity/scale crossfade!
+      _propFadeA: 1 - t,
+      _propFadeB: t,
+      _propsA: { left: a.propLeft, right: a.propRight },
+      _propsB: { left: b.propLeft, right: b.propRight }
+    };
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = (e) => reject(new Error('Failed to load ' + src));
+      img.src = src;
+    });
+  }
+
+  class ShopLandMascot {
+    constructor(canvas, opts) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.charId = opts.character || 'lala_63';
+      this.rig = opts.rig;
+      this.assetsBaseUrl = opts.assetsBaseUrl || '';
+      this.imageMap = opts.imageMap || null;
+      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.28;
+      this.speed = opts.speed != null ? opts.speed : 1.0;
+
+      this.images = {};
+      this.action = 'idle';
+      this.prevAction = null;
+      this.phase = 0;
+      this.prevPhase = 0;
+      this.blendT = 1; // 1 = fully in `action`
+      this.prevPoseSnapshot = null;
+
+      this.facingTarget = 1; // 1 = normal, -1 = mirrored
+      this.facingCur = 1;
+      this.blinkTimer = 0;
+      this.time = 0;
+      this.rafId = null;
+      this.lastTs = null;
+      this.paused = false;
+
+      // Secondary spring physics for smooth hair lag
+      this.hairAngle = 0;
+      this.hairVel = 0;
+
+      this.ready = this._loadAssets();
+    }
+
+    async _loadAssets() {
+      const tasks = [];
+      const allKeys = {};
+      for (const [k, info] of Object.entries(this.rig.parts)) {
+        allKeys[k] = info.file;
+      }
+      for (const [k, fname] of Object.entries(this.rig.props || {})) {
+        allKeys['prop_' + k] = fname;
+      }
+      for (const [k, fname] of Object.entries(allKeys)) {
+        const src = (this.imageMap && this.imageMap[k])
+          ? this.imageMap[k]
+          : (this.assetsBaseUrl + fname);
+        tasks.push(loadImage(src).then((img) => { this.images[k] = img; }));
+      }
+      await Promise.all(tasks);
+      this.render();
+      return this;
+    }
+
+    getActionPeriod(actionId) {
+      const list = ACTION_CATALOG[this.charId] || [];
+      const item = list.find((a) => a.id === actionId);
+      return item ? item.period : 1.5;
+    }
+
+    setAction(nextAction, opts) {
+      if (nextAction === this.action && this.blendT >= 1) return;
+      const dur = (opts && opts.blendDuration != null) ? opts.blendDuration : this.blendDuration;
+      // Snapshot the exact live pose RIGHT NOW so switching mid-blend STILL never pops!
+      this.prevPoseSnapshot = this._getCurrentBlendedPose();
+      this.prevAction = this.action;
+      this.action = nextAction;
+      this.phase = 0;
+      this.blendT = dur <= 0 ? 1 : 0;
+      this._activeBlendDuration = Math.max(0.05, dur);
+    }
+
+    setFacing(dir) {
+      this.facingTarget = dir < 0 ? -1 : 1;
+    }
+
+    start() {
+      if (this.rafId) return;
+      this.paused = false;
+      this.lastTs = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(0.05, (now - this.lastTs) / 1000);
+        this.lastTs = now;
+        this.update(dt);
+        this.render();
+        if (!this.paused) this.rafId = requestAnimationFrame(tick);
+      };
+      this.rafId = requestAnimationFrame(tick);
+    }
+
+    stop() {
+      this.paused = true;
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    }
+
+    update(dt) {
+      const step = dt * this.speed;
+      this.time += step;
+      this.blinkTimer += step;
+
+      const period = this.getActionPeriod(this.action);
+      this.phase = (this.phase + step / period) % 1;
+
+      if (this.blendT < 1) {
+        const dur = this._activeBlendDuration || this.blendDuration;
+        this.blendT = Math.min(1, this.blendT + dt / dur);
+      }
+
+      // Smooth 2.5D horizontal turn (zero snap!)
+      const turnRate = Math.min(1, dt * 11);
+      this.facingCur = lerp(this.facingCur, this.facingTarget, turnRate);
+      if (Math.abs(this.facingCur - this.facingTarget) < 0.005) this.facingCur = this.facingTarget;
+
+      // Damped spring-pendulum for ponytail secondary follow-through
+      const targetPose = this._getCurrentBlendedPose();
+      const springTarget = targetPose.ponyRot - targetPose.bodyRot * 0.45 - targetPose.headRot * 0.35;
+      const k = 120;
+      const damp = 14;
+      const acc = k * (springTarget - this.hairAngle) - damp * this.hairVel;
+      this.hairVel += acc * dt;
+      this.hairAngle += this.hairVel * dt;
+    }
+
+    _getCurrentBlendedPose() {
+      const liveTarget = evaluatePose(this.charId, this.action, this.phase);
+      if (this.blendT >= 1 || !this.prevPoseSnapshot) {
+        return Object.assign({}, liveTarget, {
+          _propFadeA: 0,
+          _propFadeB: 1,
+          _propsA: { left: null, right: null },
+          _propsB: { left: liveTarget.propLeft, right: liveTarget.propRight }
+        });
+      }
+      return blendNumericPoses(this.prevPoseSnapshot, liveTarget, this.blendT);
+    }
+
+    _getBlinkAmount() {
+      // Smooth periodic natural blink every ~3.4s (lasts 0.16s)
+      const cycle = this.blinkTimer % 3.4;
+      if (cycle < 0.08) return smoothstep(cycle / 0.08);
+      if (cycle < 0.16) return 1 - smoothstep((cycle - 0.08) / 0.08);
+      return 0;
+    }
+
+    _drawPart(ctx, key, rotDeg, extraX, extraY, alpha) {
+      const img = this.images[key];
+      const info = this.rig.parts[key];
+      if (!img || !info) return;
+      ctx.save();
+      if (alpha != null && alpha < 0.999) ctx.globalAlpha *= alpha;
+      ctx.translate(info.worldPivotX + (extraX || 0), info.worldPivotY + (extraY || 0));
+      if (rotDeg) ctx.rotate(rotDeg * DEG);
+      ctx.drawImage(img, -info.pivotX, -info.pivotY);
+      ctx.restore();
+    }
+
+    _drawProp(ctx, propSpec, pose, fade) {
+      if (!propSpec || fade <= 0.01) return;
+      const img = this.images['prop_' + propSpec.key];
+      if (!img) return;
+      const s = (propSpec.scale || 1) * (0.45 + 0.55 * smoothstep(fade));
+      ctx.save();
+      ctx.globalAlpha *= smoothstep(fade);
+
+      if (propSpec.space === 'handL' || propSpec.space === 'handR') {
+        const armKey = propSpec.space === 'handL' ? 'armL' : 'armR';
+        const armInfo = this.rig.parts[armKey];
+        const armRot = (armKey === 'armL' ? pose.armLRot : pose.armRRot) * DEG;
+        const tip = this.rig.handTips[armKey];
+        // Compute exact rotated hand position in character local space
+        const rx = tip[0] * Math.cos(armRot) - tip[1] * Math.sin(armRot);
+        const ry = tip[0] * Math.sin(armRot) + tip[1] * Math.cos(armRot);
+        ctx.translate(armInfo.worldPivotX + rx + (propSpec.dx || 0), armInfo.worldPivotY + ry + (propSpec.dy || 0));
+        ctx.rotate((propSpec.rot || 0) * DEG);
+      } else {
+        // World space anchored around character center (416, 620)
+        ctx.translate(416 + (propSpec.dx || 0), 620 + (propSpec.dy || 0));
+        ctx.rotate((propSpec.rot || 0) * DEG);
+      }
+      ctx.scale(s, s);
+      ctx.drawImage(img, -img.width / 2, -img.height / 2);
+      ctx.restore();
+    }
+
+    _drawFaceOverlay(ctx, pose) {
+      const f = this.rig.face;
+      const col = this.rig.colors;
+      const skin = `rgb(${col.skin[0]},${col.skin[1]},${col.skin[2]})`;
+      const ink = `rgb(${col.ink[0]},${col.ink[1]},${col.ink[2]})`;
+      const mouthFill = `rgb(${col.mouthFill[0]},${col.mouthFill[1]},${col.mouthFill[2]})`;
+      const blink = pose.eyeMode === 'normal' ? this._getBlinkAmount() : 0;
+
+      // Helper to cover an eye with matched skin matte & draw clean cartoon arc
+      const drawClosedEye = (eye, style, amt) => {
+        if (amt <= 0.05) return;
+        ctx.save();
+        ctx.globalAlpha *= amt;
+        // Soft skin patch strictly inside glasses lens / eye area
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.ellipse(eye.cx, eye.cy, eye.rx * 0.98, eye.ry * 0.96, 0, 0, TAU);
+        ctx.fill();
+        // Crisp cartoon lash curve matching original ink thickness
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        if (style === 'happy' || style === 'wink') {
+          ctx.arc(eye.cx, eye.cy + 14, eye.rx * 0.68, Math.PI * 1.15, Math.PI * 1.85, false);
+        } else {
+          // Gentle downward blink curve
+          ctx.arc(eye.cx, eye.cy - 10, eye.rx * 0.65, Math.PI * 0.16, Math.PI * 0.84, false);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (pose.eyeMode === 'happy') {
+        drawClosedEye(f.eyeL, 'happy', 1);
+        drawClosedEye(f.eyeR, 'happy', 1);
+      } else if (pose.eyeMode === 'wink') {
+        drawClosedEye(f.eyeR, 'wink', 1);
+      } else if (blink > 0.05) {
+        drawClosedEye(f.eyeL, 'blink', blink);
+        drawClosedEye(f.eyeR, 'blink', blink);
+      }
+
+      // Dynamic mouth expressions (open happy, animated lip-sync talk, curious ooh)
+      if (pose.mouthMode !== 'smile') {
+        const m = f.mouth;
+        ctx.save();
+        // Mask original thin smile line smoothly with local skin tone
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.ellipse(m.cx, m.cy, m.rx * 1.1, m.ry * 1.15, 0, 0, TAU);
+        ctx.fill();
+
+        ctx.fillStyle = mouthFill;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5.5;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        if (pose.mouthMode === 'open') {
+          ctx.beginPath();
+          ctx.moveTo(m.cx - 28, m.cy - 6);
+          ctx.quadraticCurveTo(m.cx, m.cy - 10, m.cx + 28, m.cy - 6);
+          ctx.quadraticCurveTo(m.cx + 22, m.cy + 26, m.cx, m.cy + 26);
+          ctx.quadraticCurveTo(m.cx - 22, m.cy + 26, m.cx - 28, m.cy - 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (pose.mouthMode === 'talk') {
+          const hOpen = 6 + 20 * clamp(pose.mouthOpen, 0, 1);
+          const wOpen = 16 + 10 * clamp(pose.mouthOpen, 0, 1);
+          ctx.beginPath();
+          ctx.ellipse(m.cx, m.cy + hOpen * 0.22, wOpen, hOpen * 0.72, 0, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+        } else if (pose.mouthMode === 'ooh') {
+          ctx.beginPath();
+          ctx.ellipse(m.cx, m.cy + 4, 13, 14, 0, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Olala headset cyan luminous AI glow pulse
+      if (f.headsetGlow) {
+        const g = f.headsetGlow;
+        const glow = clamp(pose.headsetGlow, 0, 1);
+        ctx.save();
+        const grad = ctx.createRadialGradient(g.cx, g.cy, 4, g.cx, g.cy, g.r * (1.8 + 0.6 * glow));
+        grad.addColorStop(0, `rgba(56, 232, 255, ${0.42 * glow})`);
+        grad.addColorStop(1, 'rgba(56, 232, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(g.cx, g.cy, g.r * 2.4, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    _drawFX(ctx, pose) {
+      if (!pose.fx) return;
+      const p = this.phase;
+      ctx.save();
+      if (pose.fx === 'sparkles') {
+        const stars = [
+          { x: 165, y: 240, phaseOff: 0, sz: 22, col: '#fbbf24' },
+          { x: 665, y: 215, phaseOff: 0.35, sz: 18, col: '#38bdf8' },
+          { x: 695, y: 360, phaseOff: 0.7, sz: 14, col: '#fbbf24' }
+        ];
+        for (const st of stars) {
+          const pulse = 0.55 + 0.45 * Math.sin(TAU * (p + st.phaseOff));
+          const sy = st.y - 12 * Math.sin(TAU * (p + st.phaseOff));
+          this._drawStar4(ctx, st.x, sy, st.sz * pulse, st.col);
+        }
+      } else if (pose.fx === 'speed') {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          const shift = ((p * 2 + i * 0.33) % 1) * 55;
+          const y = 620 + i * 115;
+          ctx.globalAlpha = 1 - ((p * 2 + i * 0.33) % 1);
+          ctx.beginPath();
+          ctx.moveTo(640 + shift, y);
+          ctx.lineTo(725 + shift, y);
+          ctx.stroke();
+        }
+      } else if (pose.fx === 'dots') {
+        // Floating animated AI thinking dots
+        for (let i = 0; i < 3; i++) {
+          const bounce = Math.sin(TAU * (p - i * 0.16));
+          const cx = 615 + i * 38;
+          const cy = 225 - Math.max(0, bounce) * 20;
+          ctx.fillStyle = '#38bdf8';
+          ctx.strokeStyle = '#1e1b4b';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 12, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (pose.fx === 'waves') {
+        // Sound / voice rings radiating near headset / mouth
+        const ox = this.charId === 'olala_60' ? 620 : 610;
+        const oy = 345;
+        for (let i = 0; i < 3; i++) {
+          const t = (p * 2 + i / 3) % 1;
+          ctx.strokeStyle = this.charId === 'olala_60' ? '#38e8ff' : '#818cf8';
+          ctx.globalAlpha = (1 - t) * 0.85;
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(ox, oy, 22 + t * 65, -0.55, 0.55);
+          ctx.stroke();
+        }
+      } else if (pose.fx === 'shieldAura') {
+        const pulse = 0.5 + 0.5 * Math.sin(TAU * p);
+        const grad = ctx.createRadialGradient(210, 520, 20, 210, 520, 145 + 25 * pulse);
+        grad.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
+        grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(210, 520, 175, 0, TAU);
+        ctx.fill();
+      } else if (pose.fx === 'ticks') {
+        // Rising checkmarks / listing dots for Olala auto-builder
+        for (let i = 0; i < 3; i++) {
+          const t = (p + i / 3) % 1;
+          const x = 620 + i * 32;
+          const y = 440 - t * 140;
+          ctx.globalAlpha = Math.sin(Math.PI * t);
+          this._drawStar4(ctx, x, y, 16, '#34d399');
+        }
+      }
+      ctx.restore();
+    }
+
+    _drawStar4(ctx, cx, cy, r, fill) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = '#241a18';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.36;
+        const a = (i * Math.PI) / 4;
+        const x = Math.cos(a) * rad;
+        const y = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    render() {
+      const ctx = this.ctx;
+      const cw = this.canvas.width;
+      const ch = this.canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+      if (!this.images.head || !this.images.torso) return;
+
+      const pose = this._getCurrentBlendedPose();
+      const rigW = this.rig.canvasW;
+      const rigH = this.rig.canvasH;
+      // Fit rig nicely inside canvas with generous headroom & side margin for jumps and held props
+      const fitScale = Math.min(cw / (rigW * 1.38), ch / (rigH * 1.12));
+
+      ctx.save();
+      // Anchor at bottom-center feet level so squash-and-stretch grounds cleanly!
+      ctx.translate(cw / 2, ch * 0.94);
+      ctx.scale(fitScale, fitScale);
+
+      // Subtle grounded shadow ellipse that shrinks smoothly during jumps!
+      const shadowScale = clamp(1 + pose.bodyY / 180, 0.55, 1.08);
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(pose.bodyX * 0.6, 12, 138 * shadowScale, 20 * shadowScale, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // Apply facing flip + root translation + squash/stretch around feet (416, 1175)
+      ctx.scale(this.facingCur, 1);
+      ctx.translate(pose.bodyX, pose.bodyY);
+      ctx.scale(pose.scaleX, pose.scaleY);
+      ctx.rotate(pose.bodyRot * DEG);
+      ctx.translate(-416, -1175);
+
+      // 1. PONYTAIL (behind everything, driven by live spring physics!)
+      if (this.images.ponytail) {
+        this._drawPart(ctx, 'ponytail', this.hairAngle, 0, pose.headY);
+      }
+
+      // 2. LEGS (behind skirt — hip joint 100% hidden!)
+      this._drawPart(ctx, 'legL', pose.legLRot, 0, pose.legLY);
+      this._drawPart(ctx, 'legR', pose.legRRot, 0, pose.legRY);
+
+      // 3. ARMS (behind torso lapels/vest armholes so shoulder cap never gaps!)
+      if (this.images.armL_ok && pose.okArmMix > 0.01) {
+        if (pose.okArmMix < 0.99) {
+          this._drawPart(ctx, 'armL', pose.armLRot, 0, 0, 1 - pose.okArmMix);
+        }
+        this._drawPart(ctx, 'armL_ok', pose.armLRot * 0.35, 0, 0, pose.okArmMix);
+      } else {
+        this._drawPart(ctx, 'armL', pose.armLRot, 0, 0, 1);
+      }
+      this._drawPart(ctx, 'armR', pose.armRRot, 0, 0, 1);
+
+      // 4. TORSO (unoccluded blazer/vest + skirt)
+      this._drawPart(ctx, 'torso', 0, 0, 0, 1);
+
+      // 5. HEAD + LIVE FACIAL EXPRESSIONS (blink, wink, happy, talk, headset glow)
+      ctx.save();
+      const hi = this.rig.parts.head;
+      ctx.translate(hi.worldPivotX, hi.worldPivotY + pose.headY);
+      ctx.rotate(pose.headRot * DEG);
+      ctx.drawImage(this.images.head, -hi.pivotX, -hi.pivotY);
+      // Draw face overlays in world space relative to head pivot
+      ctx.translate(-hi.worldPivotX, -hi.worldPivotY);
+      this._drawFaceOverlay(ctx, pose);
+      ctx.restore();
+
+      // 6. PROPS (smooth alpha+scale crossfade between old & new action props!)
+      if (pose._propFadeA > 0.01) {
+        const sameL = pose._propsA.left && pose._propsB.left && pose._propsA.left.key === pose._propsB.left.key;
+        const sameR = pose._propsA.right && pose._propsB.right && pose._propsA.right.key === pose._propsB.right.key;
+        if (!sameL) this._drawProp(ctx, pose._propsA.left, pose, pose._propFadeA);
+        if (!sameR) this._drawProp(ctx, pose._propsA.right, pose, pose._propFadeA);
+      }
+      if (pose._propFadeB > 0.01) {
+        const sameL = pose._propsA.left && pose._propsB.left && pose._propsA.left.key === pose._propsB.left.key;
+        const sameR = pose._propsA.right && pose._propsB.right && pose._propsA.right.key === pose._propsB.right.key;
+        this._drawProp(ctx, pose._propsB.left, pose, sameL ? 1 : pose._propFadeB);
+        this._drawProp(ctx, pose._propsB.right, pose, sameR ? 1 : pose._propFadeB);
+      }
+
+      // 7. AMBIENT MOTION FX (sparkles, speed lines, voice waves, thinking dots)
+      this._drawFX(ctx, pose);
+
+      ctx.restore();
+    }
+  }
+
+  ShopLandMascot.ACTION_CATALOG = ACTION_CATALOG;
+  ShopLandMascot.evaluatePose = evaluatePose;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = ShopLandMascot;
+  } else {
+    global.ShopLandMascot = ShopLandMascot;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+    const RIGS = {"lala_63":{"id":"lala_63","name":"Lala AI (#63)","canvasW":832,"canvasH":1248,"rootPivot":[416,860],"colors":{"skin":[255,225,198],"blazer":[58,61,76],"hair":[124,72,54],"ink":[36,26,24],"mouthFill":[235,130,128],"blush":[248,178,166],"accent":[99,102,241]},"face":{"eyeL":{"cx":315,"cy":355,"rx":38,"ry":41},"eyeR":{"cx":472,"cy":353,"rx":39,"ry":41},"mouth":{"cx":396,"cy":443,"rx":38,"ry":16},"hasGlasses":true},"parts":{"ponytail":{"file":"ponytail.png","w":276,"h":753,"offsetX":464,"offsetY":48,"pivotX":71,"pivotY":77,"worldPivotX":535,"worldPivotY":125},"legL":{"file":"legL.png","w":118,"h":236,"offsetX":297,"offsetY":938,"pivotX":71,"pivotY":24,"worldPivotX":368,"worldPivotY":962},"legR":{"file":"legR.png","w":97,"h":249,"offsetX":407,"offsetY":938,"pivotX":53,"pivotY":24,"worldPivotX":460,"worldPivotY":962},"armL":{"file":"armL.png","w":177,"h":357,"offsetX":162,"offsetY":516,"pivotX":146,"pivotY":34,"worldPivotX":308,"worldPivotY":550},"armR":{"file":"armR.png","w":177,"h":369,"offsetX":492,"offsetY":514,"pivotX":32,"pivotY":36,"worldPivotX":524,"worldPivotY":550},"torso":{"file":"torso.png","w":289,"h":534,"offsetX":268,"offsetY":458,"pivotX":148,"pivotY":302,"worldPivotX":416,"worldPivotY":760},"head":{"file":"head.png","w":424,"h":459,"offsetX":197,"offsetY":50,"pivotX":219,"pivotY":446,"worldPivotX":416,"worldPivotY":496}},"handTips":{"armL":[-112,285],"armR":[111,288]},"props":{"tablet":"prop_tablet.png","bag":"prop_bag.png","shield":"prop_shield.png","loupe":"prop_loupe.png","tag":"prop_tag.png","chat":"prop_chat.png"}},"olala_60":{"id":"olala_60","name":"Olala AI (#60)","canvasW":832,"canvasH":1248,"rootPivot":[416,840],"colors":{"skin":[254,227,203],"vest":[63,82,115],"ink":[36,26,24],"mouthFill":[235,130,128],"blush":[248,178,166],"accent":[16,185,129],"cyan":[56,224,240]},"face":{"eyeL":{"cx":334,"cy":340,"rx":38,"ry":41},"eyeR":{"cx":474,"cy":338,"rx":39,"ry":41},"mouth":{"cx":402,"cy":412,"rx":34,"ry":15},"headsetGlow":{"cx":580,"cy":348,"r":22},"hasGlasses":false},"parts":{"legL":{"file":"legL.png","w":124,"h":290,"offsetX":295,"offsetY":888,"pivotX":75,"pivotY":24,"worldPivotX":370,"worldPivotY":912},"legR":{"file":"legR.png","w":108,"h":296,"offsetX":401,"offsetY":888,"pivotX":63,"pivotY":24,"worldPivotX":464,"worldPivotY":912},"armL":{"file":"armL.png","w":192,"h":341,"offsetX":160,"offsetY":488,"pivotX":166,"pivotY":48,"worldPivotX":326,"worldPivotY":536},"armL_ok":{"file":"armL_ok.png","w":199,"h":252,"offsetX":150,"offsetY":430,"pivotX":176,"pivotY":106,"worldPivotX":326,"worldPivotY":536},"armR":{"file":"armR.png","w":198,"h":349,"offsetX":480,"offsetY":486,"pivotX":28,"pivotY":50,"worldPivotX":508,"worldPivotY":536},"torso":{"file":"torso.png","w":318,"h":508,"offsetX":261,"offsetY":430,"pivotX":155,"pivotY":290,"worldPivotX":416,"worldPivotY":720},"head":{"file":"head.png","w":422,"h":401,"offsetX":219,"offsetY":83,"pivotX":195,"pivotY":383,"worldPivotX":414,"worldPivotY":466}},"handTips":{"armL":[-121,264],"armR":[117,266]},"props":{"clipboard":"prop_clipboard.png","stopwatch":"prop_stopwatch.png","shop":"prop_shop.png","rocket":"prop_rocket.png","chart":"prop_chart.png","palette":"prop_palette.png"}}};
+    const EMBEDDED_IMAGES = null;
+    const IS_STANDALONE_ARTIFACT = false;
+    const ASSETS_PREFIX = './motion/';
+
+    const I18N = {
+      zh: {
+        title: '動態 AI 助理 20 套無縫動作工作台（Lala #63 × Olala #60）',
+        subtitle: '60 FPS 2D 骨骼即時渲染＋0.28 秒平滑混合轉場｜每套動作數學閉合 Loop，任意切換絕不 Pop 跳動',
+        tabLab: '🎬 60 FPS 零跳動動作測試台',
+        tabSandbox: '🌐 ShopLand 網頁真實跑動模擬',
+        tabLoops: '📦 全部 20 支透明無縫 Loop ＆ 下載',
+        stressOff: '🔥 開啟連續隨機換動作壓測',
+        stressOn: '⏹️ 壓測中（每 1.8 秒換動作）',
+        flipBtn: '↔ 平滑轉身',
+        blendLabel: '轉場混合',
+        bgBlack: '純黑', bgChecker: '透明格', bgWhite: '純白',
+        bannerText: '<b>為什麼完全不會 Pop（跳一下）？</b>① 每一套動作都是 0→2π 週期閉合循環（首尾幀完全一致）；② 切換動作時引擎會鎖定當下每一節骨骼與道具角度，在 <b>0.28 秒</b>內平滑插值過渡（你可以把上方「轉場混合」拖到 0.00s 對比差別！）。',
+        bannerBadge: 'ZERO-POP 骨骼引擎 v1.0',
+        lalaRole: '買家購物＆LINE 客服 · 防詐阻擋 · 古董估價 · B2B 混箱批發教練',
+        olalaRole: '60 秒極速開店 · PDF 型錄自動建檔 · 三階批發定價 · 一鍵換膚店面設計',
+        sbTitle: '🌐 點擊下方任意 ShopLand 網站情境卡片 — 看角色如何自然走／跑過去並無縫切換動作！',
+        sbSub: '角色會自動從「待機 → 平滑轉身 → 走／跑過去 → 執行專屬功能動作 → 說話」，全程完全不會跳一下',
+        sbLalaBtn: '🟣 Lala AI（買家購物站）',
+        sbOlalaBtn: '🟢 Olala AI（賣家中心）',
+        sbSiteLala: 'ShopLand Mall — AI 買家購物＆古董鑑賞',
+        sbSiteOlala: 'ShopLand Seller Center — 60 秒極速開店',
+        dlHeading: '📦 完整可上架素材包（透明無縫循環 WebP ＋ Sprite Sheet ＋ 骨骼 JS 引擎）',
+        dlSub: '所有動畫皆為去背透明底（黑底／白底皆零白邊），可直接當 <img> 使用，或導入 shopland-mascot-engine.js 實現零 Pop 即時互動！',
+        dlEngineBtn: '⬇️ 下載骨骼引擎 (.js)',
+        dlLalaRigBtn: '⬇️ Lala #63 Rig (.json)',
+        dlOlalaRigBtn: '⬇️ Olala #60 Rig (.json)',
+        loopLalaHeading: '🟣 Lala AI（#63）10 套透明無縫循環動作',
+        loopOlalaHeading: '🟢 Olala AI（#60）10 套透明無縫循環動作',
+        btnDlWebp: '⬇️ 透明動圖 (.webp)',
+        btnDlSheet: '⬇️ 精靈圖 (.png)',
+        btnPreviewInLab: '▶ 即時測試',
+        artifactDlHint: '（在公開網址版可直接一鍵下載全部 20 支 .webp 與 Sprite Sheet）'
+      },
+      en: {
+        title: 'Dynamic AI Mascot Motion Studio — Lala #63 × Olala #60 (20 Loops)',
+        subtitle: '60 FPS 2D Skeletal Runtime + 0.28s Smooth Cross-Fade | Strictly Periodic Loops with Zero Pop on Any Switch',
+        tabLab: '🎬 60 FPS Zero-Pop Motion Lab',
+        tabSandbox: '🌐 Live ShopLand Website Sandbox',
+        tabLoops: '📦 All 20 Transparent Loops & Downloads',
+        stressOff: '🔥 Start Random Switch Stress Test',
+        stressOn: '⏹️ Stress Testing (Switch every 1.8s)',
+        flipBtn: '↔ Smooth Turn',
+        blendLabel: 'Cross-Fade',
+        bgBlack: 'Black', bgChecker: 'Alpha', bgWhite: 'White',
+        bannerText: '<b>Zero-Pop Guarantee:</b> (1) Every action is a mathematically closed periodic loop (frame 0 === frame N); (2) Switching to ANY action at ANY millisecond smoothly cross-fades every bone, hair spring & prop over <b>0.28s</b> (drag Cross-Fade to 0.00s to compare!).',
+        bannerBadge: 'ZERO-POP RIG ENGINE v1.0',
+        lalaRole: 'Web & LINE Personal Shopper · Anti-Scam Shield · Antique Appraiser · B2B Deal Coach',
+        olalaRole: 'Under-60s Store Setup · PDF Catalog Builder · 3-Tier B2B Pricing · 1-Click Storefront Themes',
+        sbTitle: '🌐 Click any ShopLand scenario card below — watch the mascot walk/sprint over & switch actions with ZERO pop!',
+        sbSub: 'Automatically transitions Idle → Smooth Turn → Walk/Run → Action Pose → Explain seamlessly at 60 FPS',
+        sbLalaBtn: '🟣 Lala AI (Buyer Mall)',
+        sbOlalaBtn: '🟢 Olala AI (Seller Center)',
+        sbSiteLala: 'ShopLand Mall — AI Shopping & Antique Appraisal',
+        sbSiteOlala: 'ShopLand Seller Center — 60-Sec Store Setup',
+        dlHeading: '📦 Production Asset Pack (Transparent Looping WebP + Sprite Sheets + Skeletal JS Runtime)',
+        dlSub: 'All 20 animations have clean alpha transparency (zero white halo on dark or light sites) + drop-in zero-pop JS engine!',
+        dlEngineBtn: '⬇️ Mascot Engine (.js)',
+        dlLalaRigBtn: '⬇️ Lala #63 Rig (.json)',
+        dlOlalaRigBtn: '⬇️ Olala #60 Rig (.json)',
+        loopLalaHeading: '🟣 Lala AI (#63) — 10 Seamless Transparent Loops',
+        loopOlalaHeading: '🟢 Olala AI (#60) — 10 Seamless Transparent Loops',
+        btnDlWebp: '⬇️ Loop (.webp)',
+        btnDlSheet: '⬇️ Sheet (.png)',
+        btnPreviewInLab: '▶ Test Live',
+        artifactDlHint: '(Open the public GitHub Pages link for 1-click .webp & Sprite Sheet downloads)'
+      }
+    };
+
+    const SANDBOX_SCENARIOS = {
+      lala_63: [
+        { targetX: 12, move: 'walk', action: 'wave',     zh: '👋 進站歡迎',   en: '👋 Welcome',       msgZh: '嗨！歡迎來 ShopLand，告訴我你想找什麼風格，我馬上幫你挑！', msgEn: 'Hi! Tell me what style or occasion you are shopping for!' },
+        { targetX: 44, move: 'walk', action: 'think',    zh: '🔍 AI 語意搜尋', en: '🔍 AI Search',    msgZh: '正在比對全站正品與 LINE 專屬價，3 秒內幫你找好！',           msgEn: 'Comparing authentic SKUs and instant prices across ShopLand...' },
+        { targetX: 74, move: 'run',  action: 'shield',   zh: '🛡️ 阻擋假貨',   en: '🛡️ Scam Blocker', msgZh: '已啟動 Entrupy AI 防詐檢查，這家是 100% 認證正品！',         msgEn: 'Entrupy AI buyer protection active — 100% verified authentic!' },
+        { targetX: 18, move: 'walk', action: 'appraise', zh: '🔎 古董鑑定',   en: '🔎 Appraise',     msgZh: '拍張照片給我，我幫你鑑定年代估價並開啟精品競標！',           msgEn: 'Snap a photo — I will estimate fair value & open live bidding!' },
+        { targetX: 48, move: 'run',  action: 'celebrate',zh: '🛍️ B2B 混箱省錢',en: '🛍️ B2B Savings',  msgZh: '太棒了！混搭達 5 箱解鎖 Tier 2 批發價，現省 40%！',          msgEn: 'Awesome! Mix & match unlocked Tier 2 wholesale — 40% savings!' },
+        { targetX: 74, move: 'walk', action: 'point',    zh: '👉 一鍵結帳',   en: '👉 PromptPay',    msgZh: '點這邊 1-Tap PromptPay QR，免跳頁直接安全結帳！',            msgEn: 'Tap right here for 1-tap PromptPay QR instant checkout!' }
+      ],
+      olala_60: [
+        { targetX: 12, move: 'run',  action: 'upload',   zh: '📄 丟 PDF 建檔', en: '📄 Drop Brochure',msgZh: '把型錄或商品照拖進來，我幫你自動建好中英文商品頁！',         msgEn: 'Drop your PDF or photo — I auto-build every TH/EN listing!' },
+        { targetX: 44, move: 'walk', action: 'ok_wink',  zh: '😉 Shadow KYC', en: '😉 Shadow KYC',   msgZh: 'LINE 一鍵登入就能開賣，DBD 與 FDA 審核我在背景悄悄搞定！',    msgEn: '1-tap LINE sign-in to sell now — I handle KYC quietly in background!' },
+        { targetX: 74, move: 'walk', action: 'pricing',  zh: '📈 三階批發定價',en: '📈 B2B Pricing',  msgZh: '已幫你試算零售與 3 階批發毛利，並排好箱重與物流取件！',      msgEn: 'Auto-configured 3-tier wholesale pricing, box weights & courier!' },
+        { targetX: 18, move: 'walk', action: 'design',   zh: '🎨 一鍵換膚店面',en: '🎨 Store Themes', msgZh: '精品風、咖啡廳風或動漫風？點一下馬上幫你的商店換新裝！',     msgEn: 'Luxury, Café, or Anime? Switch custom store designs in 1 click!' },
+        { targetX: 48, move: 'walk', action: 'talk',     zh: '🎧 GTM 策略指導',en: '🎧 GTM Advisor',  msgZh: '根據市場熱搜 Top 10 數據，建議先從混箱體驗組切入新加坡買家！',msgEn: 'Based on Top 10 search trends, launch mix-carton packs for ASEAN!' },
+        { targetX: 74, move: 'run',  action: 'launch',   zh: '🚀 60秒商店上線',en: '🚀 Live in 60s!', msgZh: '不到 60 秒商店正式開張！準備迎接零售與 B2B 批發大單！',       msgEn: 'Store is LIVE in under 60 seconds! Ready for retail & B2B orders!' }
+      ]
+    };
+
+    function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function initLang() {
+      try { const p = new URLSearchParams(location.search).get('lang'); if (p === 'en' || p === 'zh') return p; } catch (e) {}
+      const s = safeGet('shopland_ai_lang_v1', '');
+      return (s === 'en' || s === 'zh') ? s : 'zh';
+    }
+
+    const app = {
+      lang: initLang(),
+      view: 'lab',
+      bg: 'black',
+      blend: 0.28,
+      facing: 1,
+      stress: false,
+      stressTimer: null,
+      sbRole: 'lala_63',
+      sbX: 70,
+      sbTargetX: 70,
+      sbFinalAction: 'idle',
+      sbMoving: false,
+      sbMsgZh: '點擊上方任意卡片，看我平順走過去切換動作（零跳動）！',
+      sbMsgEn: 'Click any scenario card above to watch seamless zero-pop transitions!'
+    };
+
+    const t = () => I18N[app.lang];
+    let lalaMascot, olalaMascot, sbMascot;
+
+    function makeMascot(canvasId, charId) {
+      return new ShopLandMascot(document.getElementById(canvasId), {
+        character: charId,
+        rig: RIGS[charId],
+        assetsBaseUrl: ASSETS_PREFIX + charId + '/parts/',
+        imageMap: EMBEDDED_IMAGES ? EMBEDDED_IMAGES[charId] : null,
+        blendDuration: app.blend
+      });
+    }
+
+    function renderStaticUI() {
+      const L = t();
+      document.documentElement.lang = app.lang === 'en' ? 'en' : 'zh-Hant';
+      document.getElementById('uiTitle').textContent = L.title;
+      document.getElementById('uiSubtitle').textContent = L.subtitle;
+      document.getElementById('uiTabLab').textContent = L.tabLab;
+      document.getElementById('uiTabSandbox').textContent = L.tabSandbox;
+      document.getElementById('uiTabLoops').textContent = L.tabLoops;
+      document.getElementById('btnFlipFacing').textContent = L.flipBtn;
+      document.getElementById('uiBlendLabel').textContent = L.blendLabel;
+      document.getElementById('uiBgBlack').textContent = L.bgBlack;
+      document.getElementById('uiBgChecker').textContent = L.bgChecker;
+      document.getElementById('uiBgWhite').textContent = L.bgWhite;
+      document.getElementById('uiBannerText').innerHTML = L.bannerText;
+      document.getElementById('uiBannerBadge').textContent = L.bannerBadge;
+      document.getElementById('uiLalaRole').textContent = L.lalaRole;
+      document.getElementById('uiOlalaRole').textContent = L.olalaRole;
+      document.getElementById('uiSbTitle').textContent = L.sbTitle;
+      document.getElementById('uiSbSub').textContent = L.sbSub;
+      document.getElementById('sbRoleLala').textContent = L.sbLalaBtn;
+      document.getElementById('sbRoleOlala').textContent = L.sbOlalaBtn;
+      document.getElementById('uiDlHeading').textContent = L.dlHeading;
+      document.getElementById('uiDlSub').textContent = L.dlSub + (IS_STANDALONE_ARTIFACT ? ' ' + L.artifactDlHint : '');
+      document.getElementById('uiLoopLalaHeading').textContent = L.loopLalaHeading;
+      document.getElementById('uiLoopOlalaHeading').textContent = L.loopOlalaHeading;
+
+      document.getElementById('langBtnZh').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'zh' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
+      document.getElementById('langBtnEn').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'en' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
+
+      const sBtn = document.getElementById('btnStressTest');
+      sBtn.textContent = app.stress ? L.stressOn : L.stressOff;
+      sBtn.className = `px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer ${
+        app.stress ? 'bg-rose-600 text-white border-rose-500 animate-pulse' : 'bg-indigo-600 text-white border-indigo-500 hover:bg-indigo-500'
+      }`;
+
+      document.querySelectorAll('.view-btn').forEach((b) => {
+        const active = b.dataset.view === app.view;
+        b.className = `view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+          active ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-zinc-900 text-zinc-200 border-zinc-800 hover:bg-zinc-800'
+        }`;
+      });
+      document.getElementById('viewLab').classList.toggle('hidden', app.view !== 'lab');
+      document.getElementById('viewSandbox').classList.toggle('hidden', app.view !== 'sandbox');
+      document.getElementById('viewLoops').classList.toggle('hidden', app.view !== 'loops');
+      document.getElementById('labControls').classList.toggle('hidden', app.view !== 'lab');
+
+      document.querySelectorAll('.bg-btn').forEach((b) => {
+        const active = b.dataset.bg === app.bg;
+        b.className = `bg-btn px-2 py-1 rounded-md cursor-pointer font-semibold ${active ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
+      });
+      document.querySelectorAll('.stage-wrap').forEach((el) => {
+        el.classList.remove('bg-[#09090b]', 'bg-checker', 'bg-white');
+        el.classList.add(app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : 'bg-[#09090b]');
+      });
+
+      renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
+      renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
+      renderSandboxUI();
+      renderLoopsGrid();
+    }
+
+    function renderActionButtons(charId, containerId, mascot, accent) {
+      const list = ShopLandMascot.ACTION_CATALOG[charId];
+      const cur = mascot ? mascot.action : 'idle';
+      const curItem = list.find((a) => a.id === cur) || list[0];
+      const badgeId = charId === 'lala_63' ? 'lalaActiveBadge' : 'olalaActiveBadge';
+      const pillId = charId === 'lala_63' ? 'lalaUsePill' : 'olalaUsePill';
+      document.getElementById(badgeId).textContent = app.lang === 'zh' ? curItem.zh : curItem.en;
+      document.querySelector(`#${pillId} span`).textContent = app.lang === 'zh' ? curItem.useZh : curItem.useEn;
+
+      const activeCls = accent === 'indigo'
+        ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-950/50'
+        : 'bg-emerald-600 text-white border-emerald-400 shadow-lg shadow-emerald-950/50';
+      document.getElementById(containerId).innerHTML = list.map((a) => {
+        const active = a.id === cur;
+        return `<button type="button" data-char="${charId}" data-action="${a.id}"
+          class="act-btn text-left px-2.5 py-2 rounded-xl border text-xs transition cursor-pointer ${
+            active ? activeCls : 'bg-zinc-900 text-zinc-200 border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700'
+          }">
+          <div class="font-bold truncate">${app.lang === 'zh' ? a.zh : a.en}</div>
+          <div class="text-[11px] ${active ? 'text-white/80' : 'text-zinc-400'} truncate mt-0.5">${app.lang === 'zh' ? a.useZh : a.useEn}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function renderSandboxUI() {
+      const L = t();
+      const isLala = app.sbRole === 'lala_63';
+      document.getElementById('sbRoleLala').className = `px-3 py-1.5 rounded-md font-bold transition cursor-pointer ${isLala ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
+      document.getElementById('sbRoleOlala').className = `px-3 py-1.5 rounded-md font-bold transition cursor-pointer ${!isLala ? 'bg-emerald-600 text-white' : 'text-zinc-400 hover:text-white'}`;
+      document.getElementById('sbSiteName').textContent = isLala ? L.sbSiteLala : L.sbSiteOlala;
+      document.getElementById('sbBubbleName').textContent = isLala ? 'Lala AI (#63)' : 'Olala AI (#60)';
+      document.getElementById('sbBubbleMsg').textContent = app.lang === 'zh' ? app.sbMsgZh : app.sbMsgEn;
+      document.getElementById('sbBubble').style.borderColor = isLala ? '#818cf8' : '#34d399';
+
+      const cards = SANDBOX_SCENARIOS[app.sbRole];
+      document.getElementById('sbCardsGrid').innerHTML = cards.map((sc, idx) => `
+        <button type="button" data-sc="${idx}" class="sb-card text-left p-3 rounded-xl border border-zinc-800 bg-zinc-900/90 hover:border-indigo-400 hover:bg-zinc-800/80 transition cursor-pointer">
+          <div class="text-xs font-bold text-white">${app.lang === 'zh' ? sc.zh : sc.en}</div>
+          <div class="text-[11px] text-zinc-400 mt-1 line-clamp-2">${app.lang === 'zh' ? sc.msgZh : sc.msgEn}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderLoopsGrid() {
+      const L = t();
+      const engWrap = document.getElementById('engineDownloadWrap');
+      if (!IS_STANDALONE_ARTIFACT) {
+        engWrap.innerHTML = `
+          <a href="${ASSETS_PREFIX}shopland-mascot-engine.js" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white hover:bg-indigo-500">${L.dlEngineBtn}</a>
+          <a href="${ASSETS_PREFIX}lala_63/rig.json" download="lala_63_rig.json" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlLalaRigBtn}</a>
+          <a href="${ASSETS_PREFIX}olala_60/rig.json" download="olala_60_rig.json" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlOlalaRigBtn}</a>
+        `;
+      } else {
+        engWrap.innerHTML = `<span class="text-xs text-zinc-400">${L.artifactDlHint}</span>`;
+      }
+
+      const buildCards = (charId, targetId) => {
+        const list = ShopLandMascot.ACTION_CATALOG[charId];
+        document.getElementById(targetId).innerHTML = list.map((a) => {
+          const webpUrl = `${ASSETS_PREFIX}${charId}/loops_webp/${charId}_${a.id}.webp`;
+          const sheetUrl = `${ASSETS_PREFIX}${charId}/spritesheets/${charId}_${a.id}_sheet.png`;
+          const previewEl = IS_STANDALONE_ARTIFACT
+            ? `<canvas class="mini-loop-canvas w-full h-44" width="240" height="300" data-minichar="${charId}" data-miniact="${a.id}"></canvas>`
+            : `<img src="${webpUrl}" alt="${a.id}" loading="lazy" class="w-full h-44 object-contain" />`;
+          const dlRow = IS_STANDALONE_ARTIFACT
+            ? `<button type="button" data-jumplab="${charId}:${a.id}" class="w-full py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 cursor-pointer">${L.btnPreviewInLab}</button>`
+            : `<div class="flex gap-1">
+                <a href="${webpUrl}" download="${charId}_${a.id}_loop.webp" class="flex-1 py-1 rounded-lg text-[11px] font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500">${L.btnDlWebp}</a>
+                <a href="${sheetUrl}" download="${charId}_${a.id}_sheet.png" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-zinc-700 text-zinc-200 hover:bg-zinc-800">${L.btnDlSheet}</a>
+               </div>`;
+          return `
+            <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden flex flex-col">
+              <div class="bg-checker p-2 flex items-center justify-center">${previewEl}</div>
+              <div class="p-2.5 space-y-2 border-t border-zinc-800">
+                <div>
+                  <div class="text-xs font-bold text-white truncate">${app.lang === 'zh' ? a.zh : a.en}</div>
+                  <div class="text-[11px] text-zinc-400 truncate mt-0.5">${app.lang === 'zh' ? a.useZh : a.useEn}</div>
+                </div>
+                ${dlRow}
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+      buildCards('lala_63', 'loopGridLala');
+      buildCards('olala_60', 'loopGridOlala');
+
+      if (IS_STANDALONE_ARTIFACT && app.view === 'loops') {
+        initMiniCanvases();
+      }
+    }
+
+    let miniMascots = [];
+    function clearMiniCanvases() {
+      miniMascots.forEach((m) => m.stop());
+      miniMascots = [];
+    }
+    function initMiniCanvases() {
+      clearMiniCanvases();
+      document.querySelectorAll('.mini-loop-canvas').forEach((cv) => {
+        const m = new ShopLandMascot(cv, {
+          character: cv.dataset.minichar,
+          rig: RIGS[cv.dataset.minichar],
+          imageMap: EMBEDDED_IMAGES[cv.dataset.minichar],
+          blendDuration: 0.01
+        });
+        m.ready.then(() => { m.setAction(cv.dataset.miniact, { blendDuration: 0 }); m.start(); });
+        miniMascots.push(m);
+      });
+    }
+
+    function toggleStressTest() {
+      app.stress = !app.stress;
+      if (app.stressTimer) { clearInterval(app.stressTimer); app.stressTimer = null; }
+      if (app.stress) {
+        const step = () => {
+          const lList = ShopLandMascot.ACTION_CATALOG.lala_63;
+          const oList = ShopLandMascot.ACTION_CATALOG.olala_60;
+          const nextL = lList[Math.floor(Math.random() * lList.length)].id;
+          const nextO = oList[Math.floor(Math.random() * oList.length)].id;
+          lalaMascot.setAction(nextL, { blendDuration: app.blend });
+          olalaMascot.setAction(nextO, { blendDuration: app.blend });
+          renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
+          renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
+        };
+        step();
+        app.stressTimer = setInterval(step, 1800);
+      }
+      renderStaticUI();
+    }
+
+    async function mountSandboxMascot(charId) {
+      if (sbMascot) sbMascot.stop();
+      app.sbRole = charId;
+      app.sbMoving = false;
+      app.sbX = 68;
+      app.sbTargetX = 68;
+      sbMascot = makeMascot('sbCanvas', charId);
+      await sbMascot.ready;
+      sbMascot.start();
+      document.getElementById('sbActorWrap').style.left = app.sbX + '%';
+      renderSandboxUI();
+    }
+
+    // Smooth 60fps physical X-patrol loop for Sandbox view!
+    let sbLastTs = performance.now();
+    function sandboxLoop(now) {
+      const dt = Math.min(0.05, (now - sbLastTs) / 1000);
+      sbLastTs = now;
+      if (app.view === 'sandbox' && sbMascot) {
+        const dx = app.sbTargetX - app.sbX;
+        if (Math.abs(dx) > 0.6) {
+          const speedPct = sbMascot.action === 'run' ? 38 : 24;
+          const step = Math.sign(dx) * Math.min(Math.abs(dx), speedPct * dt);
+          app.sbX += step;
+          // Face direction of travel smoothly (zero snap!)
+          sbMascot.setFacing(dx > 0 ? -1 : 1);
+          document.getElementById('sbActorWrap').style.left = app.sbX.toFixed(2) + '%';
+        } else if (app.sbMoving) {
+          app.sbMoving = false;
+          sbMascot.setFacing(1);
+          sbMascot.setAction(app.sbFinalAction, { blendDuration: 0.30 });
+        }
+        document.getElementById('sbStateLabel').textContent = `STATE: ${sbMascot.action.toUpperCase()} · BLEND ${Math.round(sbMascot.blendT * 100)}%`;
+      }
+      requestAnimationFrame(sandboxLoop);
+    }
+
+    // Event bindings
+    document.getElementById('langBtnZh').addEventListener('click', () => { app.lang = 'zh'; safeSet('shopland_ai_lang_v1', 'zh'); renderStaticUI(); });
+    document.getElementById('langBtnEn').addEventListener('click', () => { app.lang = 'en'; safeSet('shopland_ai_lang_v1', 'en'); renderStaticUI(); });
+    document.querySelectorAll('.view-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        app.view = b.dataset.view;
+        if (app.view !== 'loops') clearMiniCanvases();
+        renderStaticUI();
+      });
+    });
+    document.getElementById('btnStressTest').addEventListener('click', toggleStressTest);
+    document.getElementById('btnFlipFacing').addEventListener('click', () => {
+      app.facing = -app.facing;
+      lalaMascot.setFacing(app.facing);
+      olalaMascot.setFacing(app.facing);
+    });
+    document.getElementById('blendSlider').addEventListener('input', (e) => {
+      app.blend = parseFloat(e.target.value);
+      document.getElementById('blendVal').textContent = app.blend.toFixed(2) + 's';
+      lalaMascot.blendDuration = app.blend;
+      olalaMascot.blendDuration = app.blend;
+    });
+    document.querySelectorAll('.bg-btn').forEach((b) => {
+      b.addEventListener('click', () => { app.bg = b.dataset.bg; renderStaticUI(); });
+    });
+
+    document.getElementById('viewLab').addEventListener('click', (e) => {
+      const btn = e.target.closest('.act-btn');
+      if (!btn) return;
+      if (app.stress) toggleStressTest();
+      const cid = btn.dataset.char;
+      const aid = btn.dataset.action;
+      if (cid === 'lala_63') {
+        lalaMascot.setAction(aid, { blendDuration: app.blend });
+        renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
+      } else {
+        olalaMascot.setAction(aid, { blendDuration: app.blend });
+        renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
+      }
+    });
+
+    document.getElementById('sbRoleLala').addEventListener('click', () => mountSandboxMascot('lala_63'));
+    document.getElementById('sbRoleOlala').addEventListener('click', () => mountSandboxMascot('olala_60'));
+    document.getElementById('sbCardsGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.sb-card');
+      if (!card || !sbMascot) return;
+      const sc = SANDBOX_SCENARIOS[app.sbRole][Number(card.dataset.sc)];
+      app.sbMsgZh = sc.msgZh;
+      app.sbMsgEn = sc.msgEn;
+      app.sbTargetX = sc.targetX;
+      app.sbFinalAction = sc.action;
+      if (Math.abs(app.sbTargetX - app.sbX) > 2) {
+        app.sbMoving = true;
+        sbMascot.setAction(sc.move, { blendDuration: 0.26 });
+      } else {
+        app.sbMoving = false;
+        sbMascot.setAction(sc.action, { blendDuration: 0.28 });
+      }
+      renderSandboxUI();
+    });
+
+    document.getElementById('viewLoops').addEventListener('click', (e) => {
+      const jb = e.target.closest('[data-jumplab]');
+      if (!jb) return;
+      const [cid, aid] = jb.dataset.jumplab.split(':');
+      app.view = 'lab';
+      clearMiniCanvases();
+      if (cid === 'lala_63') lalaMascot.setAction(aid, { blendDuration: app.blend });
+      else olalaMascot.setAction(aid, { blendDuration: app.blend });
+      renderStaticUI();
+    });
+
+    // Boot!
+    (async function boot() {
+      lalaMascot = makeMascot('lalaCanvas', 'lala_63');
+      olalaMascot = makeMascot('olalaCanvas', 'olala_60');
+      await Promise.all([lalaMascot.ready, olalaMascot.ready]);
+      lalaMascot.start();
+      olalaMascot.start();
+      await mountSandboxMascot('lala_63');
+      renderStaticUI();
+      requestAnimationFrame(sandboxLoop);
+    })();
+  </script>
+</body>
+</html>
