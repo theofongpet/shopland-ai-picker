@@ -61,10 +61,18 @@
           <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+          <a id="uiLalaMotionBtn" href="./lala.html"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-950/50 transition">
+            🟣 Lala 動畫頁
+          </a>
+          <a id="uiOlalaMotionBtn" href="./olala.html"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition">
+            🟢 Olala 動畫頁
+          </a>
           <a id="uiMotionNavBtn" href="./motion.html"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition">
-            🎬 v3 真影片動畫 (24fps)
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">
+            🎬 雙頁入口
           </a>
           <!-- Language Toggle (中文 / EN) -->
           <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs" role="group" aria-label="Language Switch">
@@ -98,9 +106,17 @@
           <button data-tab="favs" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
             <span id="uiTabFavs"></span> <span id="favTabCount" class="opacity-75 ml-0.5">0</span>
           </button>
-          <a id="uiMotionTabLink" href="./motion.html"
+          <a id="uiLalaTabLink" href="./lala.html"
+            class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-500/60 bg-indigo-950/50 text-indigo-300 hover:bg-indigo-600 hover:text-white transition">
+            🟣 Lala 24fps 動畫
+          </a>
+          <a id="uiOlalaTabLink" href="./olala.html"
             class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/60 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-600 hover:text-white transition">
-            🎬 v3 24fps 透明影片
+            🟢 Olala 24fps 動畫
+          </a>
+          <a id="uiMotionTabLink" href="./motion.html"
+            class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white transition">
+            🎬 雙頁入口
           </a>
         </nav>
 
@@ -374,8 +390,12 @@
       zh: {
         pageTitle: '動態 AI 助理角色挑選工作台（共 143 款）',
         subtitle: 'Lala AI（長髮 #01–#70 + #42購物袋×3）× Olala AI（短髮 #01–#70）｜#41/#42 延伸、板＋筆、簡化版與初版',
-        motionNavBtn: '🎬 v3 真影片動畫 (24fps)',
-        motionTabLink: '🎬 v3 24fps 透明影片',
+        lalaMotionBtn: '🟣 Lala 動畫頁',
+        olalaMotionBtn: '🟢 Olala 動畫頁',
+        motionNavBtn: '🎬 雙頁入口',
+        lalaTabLink: '🟣 Lala 24fps 動畫',
+        olalaTabLink: '🟢 Olala 24fps 動畫',
+        motionTabLink: '🎬 雙頁入口',
         favBtn: '♥ 已選',
         tabAll: '全部角色',
         tabLala: 'Lala AI（長髮）',
@@ -489,8 +509,12 @@
       en: {
         pageTitle: 'Dynamic AI Assistant Character Studio (143 Concepts)',
         subtitle: 'Lala AI (Long Hair #01–#70 + #42 Bag ×3) × Olala AI (Short Hair #01–#70) | #41/#42 Style, Board+Pen & More',
-        motionNavBtn: '🎬 v3 Real 24fps Motion',
-        motionTabLink: '🎬 v3 24fps Transparent Video',
+        lalaMotionBtn: '🟣 Lala Motion',
+        olalaMotionBtn: '🟢 Olala Motion',
+        motionNavBtn: '🎬 Split Hub',
+        lalaTabLink: '🟣 Lala 24fps Page',
+        olalaTabLink: '🟢 Olala 24fps Page',
+        motionTabLink: '🎬 Motion Hub',
         favBtn: '♥ Picks',
         tabAll: 'All',
         tabLala: 'Lala AI (Long Hair)',
@@ -705,7 +729,11 @@
       document.getElementById('uiTitle').textContent = L.pageTitle;
       document.getElementById('uiSubtitle').textContent = L.subtitle;
       document.getElementById('uiFavBtnLabel').textContent = L.favBtn;
+      document.getElementById('uiLalaMotionBtn').textContent = L.lalaMotionBtn;
+      document.getElementById('uiOlalaMotionBtn').textContent = L.olalaMotionBtn;
       document.getElementById('uiMotionNavBtn').textContent = L.motionNavBtn;
+      document.getElementById('uiLalaTabLink').textContent = L.lalaTabLink;
+      document.getElementById('uiOlalaTabLink').textContent = L.olalaTabLink;
       document.getElementById('uiMotionTabLink').textContent = L.motionTabLink;
       document.getElementById('uiTabAll').textContent = L.tabAll;
       document.getElementById('uiTabLala').textContent = L.tabLala;

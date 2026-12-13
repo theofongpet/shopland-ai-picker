@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- build:motion-v3-flow-24fps-video -->
-  <title>ShopLand AI Motion Studio v3 — Lala #63 × Olala #60 (20 True 24fps Transparent Videos)</title>
+  <!-- build:motion-v3-split-hub -->
+  <title>ShopLand AI Motion Studio v3 — Split Character Pages (Lala #63 &amp; Olala #60)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ShopLand AI Motion Studio v3 — Lala #63 × Olala #60 (20 True 24fps Transparent Videos)" />
-  <meta property="og:description" content="20 true Google Flow 24fps seamless looping transparent VP9 WebM & animated WebP videos for Lala AI (#63) & Olala AI (#60) with Start=End zero-pop switching." />
+  <meta property="og:title" content="ShopLand AI Motion Studio v3 — Lala #63 & Olala #60 Dedicated Pages" />
+  <meta property="og:description" content="Choose between dedicated 24fps transparent motion studio pages for Lala AI (#63) and Olala AI (#60) — 10 animations each." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html, body { background-color: #09090b; color: #f4f4f5; margin: 0; padding: 0; }
@@ -22,394 +22,194 @@
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
   <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION v3</span>
-            <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate"></h1>
-          </div>
-          <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION v3</span>
+          <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate"></h1>
         </div>
-
-        <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <a href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800">← 143 選角庫</a>
-          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
-            <button id="langBtnZh" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">中文</button>
-            <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">EN</button>
-          </div>
-        </div>
+        <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <nav aria-label="Studio Views" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button data-view="lab" id="uiTabLab" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
-          <button data-view="sandbox" id="uiTabSandbox" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
-          <button data-view="loops" id="uiTabLoops" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
-        </nav>
-
-        <div id="labControls" class="flex flex-wrap items-center gap-2 text-xs">
-          <button id="btnStressTest" type="button" class="px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer"></button>
-          <button id="btnSwitchMode" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
-          <button id="btnPlayPause" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
-          <button id="btnFlipFacing" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">
-            <span id="uiSpeedLabel"></span>
-            <input id="speedSlider" type="range" min="0.5" max="1.6" step="0.1" value="1.0" class="w-16 accent-indigo-500 cursor-pointer" />
-            <span id="speedVal" class="font-mono text-indigo-300 w-8 text-right">1.0x</span>
-          </label>
-          <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
-            <button data-bg="black" id="uiBgBlack" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
-            <button data-bg="checker" id="uiBgChecker" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
-            <button data-bg="white" id="uiBgWhite" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
-          </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+        <a id="uiNavLala" href="./lala.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition">🟣 Lala #63</a>
+        <a id="uiNavOlala" href="./olala.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition">🟢 Olala #60</a>
+        <a id="uiNavPicker" href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">← 143 Picker</a>
+        <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 text-xs">
+          <button data-bg="black" id="uiBgBlack" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+          <button data-bg="checker" id="uiBgChecker" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+          <button data-bg="white" id="uiBgWhite" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+        </div>
+        <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
+          <button id="langBtnZh" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">中文</button>
+          <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">EN</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-16 space-y-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 pb-16 space-y-5">
     <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 px-4 py-3 text-xs text-indigo-200 flex flex-wrap items-center justify-between gap-2">
       <div id="uiBannerText" class="leading-relaxed"></div>
       <span id="uiBannerBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-semibold"></span>
     </div>
 
-    <!-- VIEW 1: LIVE 24FPS TRANSPARENT VIDEO ZERO-POP LAB -->
-    <section id="viewLab" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- LALA #63 -->
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
-        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- PAGE 1: LALA AI #63 -->
+      <article class="rounded-2xl border border-zinc-800 hover:border-indigo-500/60 bg-zinc-900/90 overflow-hidden flex flex-col transition">
+        <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">LALA AI #63</span>
-              <span id="lalaActiveBadge" class="text-xs font-semibold text-indigo-300 truncate"></span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">PAGE 1 · LALA AI #63</span>
+              <span id="uiLalaTag" class="text-xs font-semibold text-indigo-300"></span>
             </div>
-            <p id="uiLalaRole" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
+            <p id="uiLalaRole" class="text-xs text-zinc-400 mt-1"></p>
           </div>
-          <span id="lalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
+          <span id="lalaMeter" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[420px] p-3 overflow-hidden">
-          <canvas id="lalaCanvas" width="480" height="640" class="max-h-full max-w-full"></canvas>
-        </div>
+        <a href="./lala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[400px] p-4 overflow-hidden">
+          <canvas id="lalaCanvas" width="480" height="640" class="max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"></canvas>
+        </a>
 
-        <div class="px-4 py-2 border-t border-zinc-800/80 bg-zinc-950/90 flex items-center justify-between text-xs">
-          <span id="lalaUseCaption" class="text-zinc-300 font-medium"></span>
-          <span id="lalaFormatTag" class="text-[11px] text-zinc-500 font-mono">24fps VP9 Alpha · 480×640</span>
-        </div>
+        <div class="p-4 border-t border-zinc-800 bg-zinc-950/70 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div id="uiLalaJumpLabel" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400"></div>
+            <div id="lalaQuickLinks" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
 
-        <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
-          <div id="lalaActionBtns" class="grid grid-cols-2 gap-1.5"></div>
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <a id="uiLalaOpenBtn" href="./lala.html" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-950/50 transition"></a>
+            <a id="uiLalaSandboxBtn" href="./lala.html?view=sandbox" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiLalaDlBtn" href="./lala.html?view=loops" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- OLALA #60 -->
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
-        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+      <!-- PAGE 2: OLALA AI #60 -->
+      <article class="rounded-2xl border border-zinc-800 hover:border-emerald-500/60 bg-zinc-900/90 overflow-hidden flex flex-col transition">
+        <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">OLALA AI #60</span>
-              <span id="olalaActiveBadge" class="text-xs font-semibold text-emerald-300 truncate"></span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">PAGE 2 · OLALA AI #60</span>
+              <span id="uiOlalaTag" class="text-xs font-semibold text-emerald-300"></span>
             </div>
-            <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
+            <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-1"></p>
           </div>
-          <span id="olalaStatusMeter" class="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
+          <span id="olalaMeter" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[360px] sm:h-[420px] p-3 overflow-hidden">
-          <canvas id="olalaCanvas" width="480" height="640" class="max-h-full max-w-full"></canvas>
-        </div>
+        <a href="./olala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[400px] p-4 overflow-hidden">
+          <canvas id="olalaCanvas" width="480" height="640" class="max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"></canvas>
+        </a>
 
-        <div class="px-4 py-2 border-t border-zinc-800/80 bg-zinc-950/90 flex items-center justify-between text-xs">
-          <span id="olalaUseCaption" class="text-zinc-300 font-medium"></span>
-          <span id="olalaFormatTag" class="text-[11px] text-zinc-500 font-mono">24fps VP9 Alpha · 480×640</span>
-        </div>
-
-        <div class="p-3 border-t border-zinc-800 bg-zinc-950/60">
-          <div id="olalaActionBtns" class="grid grid-cols-2 gap-1.5"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: LIVE WEBSITE INTERACTIVE SANDBOX -->
-    <section id="viewSandbox" class="hidden space-y-4">
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="uiSbTitle" class="text-sm sm:text-base font-bold text-white"></h2>
-            <p id="uiSbSub" class="text-xs text-zinc-400 mt-0.5"></p>
-          </div>
-          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-950 p-0.5 text-xs">
-            <button id="sbRoleLala" type="button" class="px-3 py-1.5 rounded-md font-bold transition cursor-pointer"></button>
-            <button id="sbRoleOlala" type="button" class="px-3 py-1.5 rounded-md font-bold transition cursor-pointer"></button>
-          </div>
-        </div>
-
-        <div class="relative rounded-2xl border border-zinc-800 bg-[#09090b] min-h-[460px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
-          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs">SHOPLAND</span>
-              <span id="sbSiteName" class="text-xs text-zinc-300 font-semibold"></span>
-            </div>
-            <span id="sbStateLabel" class="text-xs font-mono text-emerald-400"></span>
+        <div class="p-4 border-t border-zinc-800 bg-zinc-950/70 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div id="uiOlalaJumpLabel" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400"></div>
+            <div id="olalaQuickLinks" class="grid grid-cols-2 gap-1.5"></div>
           </div>
 
-          <div id="sbCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 relative z-10"></div>
-
-          <div class="relative h-52 sm:h-56 w-full">
-            <div id="sbActorWrap" class="absolute bottom-0 flex items-end gap-2" style="left: 66%;">
-              <div id="sbBubble" class="mb-16 max-w-[200px] sm:max-w-[240px] rounded-2xl rounded-br-sm bg-zinc-900/95 border-2 border-indigo-400 px-3 py-2 shadow-2xl">
-                <p id="sbBubbleName" class="text-xs font-bold text-white"></p>
-                <p id="sbBubbleMsg" class="text-xs text-zinc-300 mt-0.5 leading-snug"></p>
-              </div>
-              <canvas id="sbCanvas" width="360" height="480" class="w-36 h-48 sm:w-40 sm:h-52 shrink-0 pointer-events-none"></canvas>
-            </div>
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <a id="uiOlalaOpenBtn" href="./olala.html" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-center bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition"></a>
+            <a id="uiOlalaSandboxBtn" href="./olala.html?view=sandbox" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiOlalaDlBtn" href="./olala.html?view=loops" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: ALL 20 SEAMLESS 24FPS TRANSPARENT VIDEO DOWNLOADS -->
-    <section id="viewLoops" class="hidden space-y-6">
-      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="uiDlHeading" class="text-sm sm:text-base font-bold text-white"></h2>
-          <p id="uiDlSub" class="text-xs text-zinc-400 mt-0.5"></p>
-        </div>
-        <div id="engineDownloadWrap" class="flex flex-wrap items-center gap-2 text-xs"></div>
-      </div>
-
-      <div class="space-y-3">
-        <h3 id="uiLoopLalaHeading" class="text-sm font-bold text-indigo-300"></h3>
-        <div id="loopGridLala" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
-      </div>
-
-      <div class="space-y-3">
-        <h3 id="uiLoopOlalaHeading" class="text-sm font-bold text-emerald-300"></h3>
-        <div id="loopGridOlala" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
-      </div>
+      </article>
     </section>
   </main>
 
-  <script src="./shopland-mascot-engine.js?v=3"></script>
+  <script src="./shopland-mascot-engine.js?v=4"></script>
   <script>
     const ASSETS_PREFIX = './';
-    const CACHE_BUST = '?v=3';
-
     const I18N = {
       zh: {
-        title: 'Google Flow 真 24fps 透明循環影片工作台 v3（Lala #63 × Olala #60）',
-        subtitle: '共 20 支 Google Flow 首尾幀鎖定真 24fps 透明背景影片（VP9 yuva420p .webm ＋ 24fps 透明 .webp）｜純黑底 #09090b 逐支零綠邊驗收',
-        tabLab: '🎬 20 支真 24fps 無縫測試台',
-        tabSandbox: '🌐 ShopLand 網頁真實跑動模擬',
-        tabLoops: '📦 全部 20 支透明影片 (.webm / .webp) 下載',
-        stressOff: '🔥 開啟連續隨機換動作壓測',
-        stressOn: '⏹️ 壓測中（每 3.0 秒換動作）',
-        modeSmart: '⚡ 切換：智能平滑',
-        modeSeam: '🔗 切換：嚴格尾幀 0% Pop',
-        btnPause: '⏸ 暫停',
-        btnPlay: '▶ 播放',
-        flipBtn: '↔ 平滑轉身',
-        speedLabel: '速度',
+        title: 'ShopLand AI 24fps 動畫雙獨立工作台入口（Lala #63 × Olala #60）',
+        subtitle: '已拆分為 2 個獨立專屬頁面：Page 1 為 Lala AI #63 完整 10 支動畫、Page 2 為 Olala AI #60 完整 10 支動畫',
+        navLala: '🟣 進入 Lala #63 專屬頁',
+        navOlala: '🟢 進入 Olala #60 專屬頁',
+        navPicker: '← 143 選角庫',
         bgBlack: '純黑', bgChecker: '透明格', bgWhite: '純白',
-        bannerText: '<b>v3 全面真影片化（完全取代精靈圖）：</b>全部 20 支動作皆由 <b>Google Flow（Omni 1.2 Flash · 24fps · 71 幀）</b>以「<b>首幀＝尾幀＝同一張 #00FF00 綠幕基準圖</b>」生成，經色差去背＋全域零溢色 Despill＋VP9 邊緣防滲色處理，並以解碼後的 <b>VP9 Alpha `.webm`</b> 在純黑底 `#09090b` 逐支檢查通過——單支循環零接縫、任意切換零 Pop！',
-        bannerBadge: '20 支 24fps 真影片 · VP9 ALPHA',
+        bannerText: '<b>雙角色獨立頁面架構：</b>點擊下方任一角色卡片或動作按鈕，即可進入專屬的 24fps 透明動畫工作台（含完整 10 支動作測試台、網頁跑動模擬與 <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> / <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code> 下載）。',
+        bannerBadge: '2 個獨立專屬頁 · 共 20 支 24fps 影片',
+        lalaTag: '10 支買家＆LINE 專屬動畫',
         lalaRole: '買家購物＆LINE 客服 · 防詐阻擋 · 古董估價 · B2B 混箱批發教練',
+        lalaJump: '快速直達 Lala #63 任一動畫（10 支）',
+        lalaOpen: '🟣 開啟 Lala AI #63 獨立專屬頁 →',
+        olalaTag: '10 支賣家＆極速開店專屬動畫',
         olalaRole: '60 秒極速開店 · PDF 型錄自動建檔 · 三階批發定價 · 一鍵換膚店面設計',
-        sbTitle: '🌐 點擊下方任意 ShopLand 情境卡 — 看 24fps 真影片角色自然走／跑過去並無縫銜接動作！',
-        sbSub: 'Chrome / Edge / Firefox 原生硬解透明 VP9 .webm，Safari / iOS 自動無縫降級 24fps 透明 .webp',
-        sbLalaBtn: '🟣 Lala AI（買家購物站）',
-        sbOlalaBtn: '🟢 Olala AI（賣家中心）',
-        sbSiteLala: 'ShopLand Mall — AI 買家購物＆古董鑑賞',
-        sbSiteOlala: 'ShopLand Seller Center — 60 秒極速開店',
-        dlHeading: '📦 v3 完整可上架透明影片包（20 支 VP9 Alpha .webm ＋ 20 支 24fps 透明 .webp ＋ v3 零跳動引擎）',
-        dlSub: '每支皆為 480×640 統一裁切座標（71 幀 @ 24fps，2.96 秒無縫循環），另附解碼後純黑底 #09090b QA 驗收總表。',
-        dlEngineBtn: '⬇️ v3 影片引擎 (.js)',
-        dlLalaHubBtn: '⬇️ Lala 基準圖 (.png)',
-        dlOlalaHubBtn: '⬇️ Olala 基準圖 (.png)',
-        dlQaLalaBtn: '🔍 Lala 黑底 QA 總表',
-        dlQaOlalaBtn: '🔍 Olala 黑底 QA 總表',
-        loopLalaHeading: '🟣 Lala AI（#63）10 支 24fps 透明無縫影片',
-        loopOlalaHeading: '🟢 Olala AI（#60）10 支 24fps 透明無縫影片',
-        btnDlWebm: '⬇️ .webm',
-        btnDlWebp: '⬇️ .webp',
-        btnPreviewInLab: '▶ 測試'
+        olalaJump: '快速直達 Olala #60 任一動畫（10 支）',
+        olalaOpen: '🟢 開啟 Olala AI #60 獨立專屬頁 →',
+        sandboxBtn: '🌐 網頁模擬',
+        dlBtn: '📦 影片下載'
       },
       en: {
-        title: 'Google Flow True 24fps Transparent Video Studio v3 (Lala #63 × Olala #60)',
-        subtitle: '20 Real Google Flow Start=End Looping 24fps Transparent Videos (VP9 yuva420p .webm + 24fps .webp) | Verified Zero-Fringe on #09090b',
-        tabLab: '🎬 20-Video 24fps Zero-Pop Lab',
-        tabSandbox: '🌐 Live ShopLand Website Sandbox',
-        tabLoops: '📦 All 20 Transparent Videos (.webm / .webp)',
-        stressOff: '🔥 Start Random Switch Stress Test',
-        stressOn: '⏹️ Stress Testing (Every 3.0s)',
-        modeSmart: '⚡ Switch: Smart Blend',
-        modeSeam: '🔗 Switch: Strict 0% Pop Seam',
-        btnPause: '⏸ Pause',
-        btnPlay: '▶ Play',
-        flipBtn: '↔ Smooth Turn',
-        speedLabel: 'Speed',
+        title: 'ShopLand AI 24fps Motion Studio — 2 Dedicated Character Pages',
+        subtitle: 'Split into 2 standalone pages: Page 1 for Lala AI #63 (all 10 animations) & Page 2 for Olala AI #60 (all 10 animations)',
+        navLala: '🟣 Open Lala #63 Page',
+        navOlala: '🟢 Open Olala #60 Page',
+        navPicker: '← 143 Picker',
         bgBlack: 'Black', bgChecker: 'Alpha', bgWhite: 'White',
-        bannerText: '<b>v3 True 24fps Video Upgrade (Zero Sprite Sheets):</b> All 20 actions are generated in <b>Google Flow (Omni 1.2 Flash · 24fps · 71 frames)</b> with <b>pixel-identical Start == End #00FF00 anchor frames</b>, studio chroma-keyed with unconditional despill & VP9 edge bleed protection, and verified post-decode on pure `#09090b` black for spotless transparent playback.',
-        bannerBadge: '20 × 24FPS REAL VIDEO · VP9 ALPHA',
+        bannerText: '<b>Split Standalone Character Studios:</b> Open either character card — or click any specific animation below — to jump straight into its dedicated 24fps Motion Studio page (full Lab, Live Sandbox & <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> / <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code> Downloads).',
+        bannerBadge: '2 SEPARATE PAGES · 20 × 24FPS LOOPS',
+        lalaTag: 'All 10 Buyer & LINE Animations',
         lalaRole: 'Web & LINE Personal Shopper · Anti-Scam Shield · Antique Appraiser · B2B Deal Coach',
+        lalaJump: 'Quick-jump to any Lala #63 animation (10 total)',
+        lalaOpen: '🟣 Open Lala AI #63 Dedicated Page →',
+        olalaTag: 'All 10 Seller & Onboarding Animations',
         olalaRole: 'Under-60s Store Setup · PDF Catalog Builder · 3-Tier B2B Pricing · 1-Click Storefront Themes',
-        sbTitle: '🌐 Click any ShopLand scenario card — watch real 24fps transparent characters walk/sprint over seamlessly!',
-        sbSub: 'Native VP9 Alpha .webm on Chrome/Edge/Firefox with automatic 24fps transparent .webp fallback on Safari/iOS',
-        sbLalaBtn: '🟣 Lala AI (Buyer Mall)',
-        sbOlalaBtn: '🟢 Olala AI (Seller Center)',
-        sbSiteLala: 'ShopLand Mall — AI Shopping & Antique Appraisal',
-        sbSiteOlala: 'ShopLand Seller Center — 60-Sec Store Setup',
-        dlHeading: '📦 v3 Production Video Pack (20 VP9 Alpha .webm + 20 24fps Transparent .webp + v3 Zero-Pop Runtime)',
-        dlSub: 'Unified 480×640 framing (71 frames @ 24fps, 2.96s seamless loops) plus decoded-WebM #09090b QA proof sheets.',
-        dlEngineBtn: '⬇️ v3 Video Engine (.js)',
-        dlLalaHubBtn: '⬇️ Lala Neutral (.png)',
-        dlOlalaHubBtn: '⬇️ Olala Neutral (.png)',
-        dlQaLalaBtn: '🔍 Lala Black-BG QA',
-        dlQaOlalaBtn: '🔍 Olala Black-BG QA',
-        loopLalaHeading: '🟣 Lala AI (#63) — 10 True 24fps Transparent Video Loops',
-        loopOlalaHeading: '🟢 Olala AI (#60) — 10 True 24fps Transparent Video Loops',
-        btnDlWebm: '⬇️ .webm',
-        btnDlWebp: '⬇️ .webp',
-        btnPreviewInLab: '▶ Lab'
+        olalaJump: 'Quick-jump to any Olala #60 animation (10 total)',
+        olalaOpen: '🟢 Open Olala AI #60 Dedicated Page →',
+        sandboxBtn: '🌐 Sandbox',
+        dlBtn: '📦 Downloads'
       }
     };
 
-    const SANDBOX_SCENARIOS = {
-      lala_63: [
-        { targetX: 8,  move: 'walk', action: 'wave',     zh: '👋 進站歡迎',    en: '👋 Welcome',       msgZh: '嗨！歡迎來 ShopLand，告訴我你想找什麼風格，我馬上幫你挑！', msgEn: 'Hi! Tell me what style or occasion you are shopping for!' },
-        { targetX: 40, move: 'walk', action: 'think',    zh: '🔍 AI 托腮比價', en: '🔍 AI Search',    msgZh: '讓我想一下⋯正在比對全站正品與 LINE 專屬價！',               msgEn: 'Let me think... comparing authentic SKUs & instant prices!' },
-        { targetX: 68, move: 'run',  action: 'shield',   zh: '🛡️ 阻擋假貨',    en: '🛡️ Scam Blocker', msgZh: '已啟動 Entrupy AI 防詐金盾，這家是 100% 認證正品！',         msgEn: 'Entrupy AI buyer protection active — 100% verified authentic!' },
-        { targetX: 14, move: 'walk', action: 'appraise', zh: '🔎 放大鏡鑑定',  en: '🔎 Appraise',     msgZh: '拍張照片給我，我幫你鑑定古董估價並開啟精品競標！',           msgEn: 'Snap a photo — I will appraise value & open live bidding!' },
-        { targetX: 44, move: 'run',  action: 'celebrate',zh: '🛍️ 提袋慶祝省錢',en: '🛍️ B2B Savings',  msgZh: '太棒了！混搭達 5 箱解鎖 Tier 2 批發價，現省 40%！',          msgEn: 'Awesome! Mix & match unlocked Tier 2 wholesale — 40% off!' },
-        { targetX: 68, move: 'walk', action: 'point',    zh: '👉 一鍵結帳',    en: '👉 PromptPay',    msgZh: '點這邊 1-Tap PromptPay QR，免跳頁直接安全結帳！',            msgEn: 'Tap right here for 1-tap PromptPay QR instant checkout!' }
-      ],
-      olala_60: [
-        { targetX: 8,  move: 'run',  action: 'upload',   zh: '📄 丟 PDF 建檔', en: '📄 Drop Brochure',msgZh: '把型錄或商品照拖進來，我幫你一筆筆自動建好中英文商品頁！',   msgEn: 'Drop your PDF or photo — I auto-build every TH/EN listing!' },
-        { targetX: 40, move: 'walk', action: 'ok_wink',  zh: '😉 Shadow KYC',  en: '😉 Shadow KYC',   msgZh: 'LINE 一鍵登入就能開賣，DBD 與 FDA 審核交給我悄悄搞定！',     msgEn: '1-tap LINE sign-in to sell now — I handle KYC in background!' },
-        { targetX: 68, move: 'walk', action: 'pricing',  zh: '📈 三階批發定價',en: '📈 B2B Pricing',  msgZh: '看這張成長圖！已幫你算好零售與 3 階批發毛利和箱重物流！',    msgEn: 'Look at that growth! 3-tier wholesale pricing & courier ready!' },
-        { targetX: 14, move: 'walk', action: 'design',   zh: '🎨 一鍵換膚店面',en: '🎨 Store Themes', msgZh: '精品風、咖啡廳風或動漫風？畫筆一點馬上幫你的小店換新裝！',   msgEn: 'Luxury, Café, or Anime? One brush tap updates your store!' },
-        { targetX: 44, move: 'walk', action: 'talk',     zh: '🎧 耳麥 GTM 指導',en: '🎧 GTM Advisor', msgZh: '根據市場熱搜 Top 10 數據，建議先從混箱體驗組切入新加坡買家！',msgEn: 'Based on Top 10 search trends, launch mix-cartons for ASEAN!' },
-        { targetX: 68, move: 'run',  action: 'launch',   zh: '🚀 60秒商店上線',en: '🚀 Live in 60s!', msgZh: '不到 60 秒商店正式開張！火箭升空迎接零售與 B2B 批發大單！',  msgEn: 'Store is LIVE in under 60 seconds! Ready for B2B orders!' }
-      ]
-    };
-
-    function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (_) { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
     function initLang() {
-      try { const p = new URLSearchParams(location.search).get('lang'); if (p === 'en' || p === 'zh') return p; } catch (e) {}
+      try { const p = new URLSearchParams(location.search).get('lang'); if (p === 'en' || p === 'zh') return p; } catch (_) {}
       const s = safeGet('shopland_ai_lang_v1', '');
       return (s === 'en' || s === 'zh') ? s : 'zh';
     }
 
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const app = {
-      lang: initLang(),
-      view: 'lab',
-      bg: 'black',
-      speed: 1.0,
-      facing: 1,
-      switchMode: 'smart',
-      paused: reducedMotionQuery.matches,
-      stress: false,
-      stressTimer: null,
-      loopsBuilt: false,
-      sbRole: 'lala_63',
-      sbX: 66,
-      sbTargetX: 66,
-      sbFinalAction: 'idle',
-      sbMoving: false,
-      sbMsgZh: '點擊上方任意情境卡，看 24fps 真影片角色平順走過去無縫切換動作！',
-      sbMsgEn: 'Click any scenario card above to watch smooth 24fps transparent video motion!'
-    };
+    const app = { lang: initLang(), bg: 'black' };
+    let lalaMascot, olalaMascot;
 
-    const t = () => I18N[app.lang];
-    let lalaMascot, olalaMascot, sbMascot;
-    let lazyVideoObserver = null;
-
-    function makeMascot(canvasId, charId) {
-      return new ShopLandMascot(document.getElementById(canvasId), {
-        character: charId,
-        baseUrl: ASSETS_PREFIX + charId + '/',
-        frameW: 480,
-        frameH: 640,
-        speed: app.speed,
-        switchMode: app.switchMode,
-        blendDuration: 0.20
-      });
-    }
-
-    function applyPauseState() {
-      for (const m of [lalaMascot, olalaMascot, sbMascot]) {
-        if (!m) continue;
-        if (app.paused) m.stop();
-        else m.start();
-      }
-      document.querySelectorAll('#viewLoops video').forEach((v) => {
-        if (app.paused) v.pause();
-        else if (app.view === 'loops') v.play().catch(() => {});
-      });
-    }
-
-    function renderStaticUI() {
-      const L = t();
+    function render() {
+      const L = I18N[app.lang];
       document.documentElement.lang = app.lang === 'en' ? 'en' : 'zh-Hant';
       document.getElementById('uiTitle').textContent = L.title;
       document.getElementById('uiSubtitle').textContent = L.subtitle;
-      document.getElementById('uiTabLab').textContent = L.tabLab;
-      document.getElementById('uiTabSandbox').textContent = L.tabSandbox;
-      document.getElementById('uiTabLoops').textContent = L.tabLoops;
-      document.getElementById('btnSwitchMode').textContent = app.switchMode === 'seam' ? L.modeSeam : L.modeSmart;
-      document.getElementById('btnPlayPause').textContent = app.paused ? L.btnPlay : L.btnPause;
-      document.getElementById('btnFlipFacing').textContent = L.flipBtn;
-      document.getElementById('uiSpeedLabel').textContent = L.speedLabel;
+      document.getElementById('uiNavLala').textContent = L.navLala;
+      document.getElementById('uiNavOlala').textContent = L.navOlala;
+      document.getElementById('uiNavPicker').textContent = L.navPicker;
       document.getElementById('uiBgBlack').textContent = L.bgBlack;
       document.getElementById('uiBgChecker').textContent = L.bgChecker;
       document.getElementById('uiBgWhite').textContent = L.bgWhite;
       document.getElementById('uiBannerText').innerHTML = L.bannerText;
       document.getElementById('uiBannerBadge').textContent = L.bannerBadge;
-      document.getElementById('uiLalaRole').textContent = L.lalaRole;
-      document.getElementById('uiOlalaRole').textContent = L.olalaRole;
-      document.getElementById('uiSbTitle').textContent = L.sbTitle;
-      document.getElementById('uiSbSub').textContent = L.sbSub;
-      document.getElementById('sbRoleLala').textContent = L.sbLalaBtn;
-      document.getElementById('sbRoleOlala').textContent = L.sbOlalaBtn;
-      document.getElementById('uiDlHeading').textContent = L.dlHeading;
-      document.getElementById('uiDlSub').textContent = L.dlSub;
-      document.getElementById('uiLoopLalaHeading').textContent = L.loopLalaHeading;
-      document.getElementById('uiLoopOlalaHeading').textContent = L.loopOlalaHeading;
 
-      const fmtTag = ShopLandMascot.supportsVp9Alpha()
-        ? '24fps VP9 Alpha WebM · 480×640'
-        : '24fps Transparent WebP · 480×640';
-      document.getElementById('lalaFormatTag').textContent = fmtTag;
-      document.getElementById('olalaFormatTag').textContent = fmtTag;
+      document.getElementById('uiLalaTag').textContent = L.lalaTag;
+      document.getElementById('uiLalaRole').textContent = L.lalaRole;
+      document.getElementById('uiLalaJumpLabel').textContent = L.lalaJump;
+      document.getElementById('uiLalaOpenBtn').textContent = L.lalaOpen;
+      document.getElementById('uiLalaSandboxBtn').textContent = L.sandboxBtn;
+      document.getElementById('uiLalaDlBtn').textContent = L.dlBtn;
+
+      document.getElementById('uiOlalaTag').textContent = L.olalaTag;
+      document.getElementById('uiOlalaRole').textContent = L.olalaRole;
+      document.getElementById('uiOlalaJumpLabel').textContent = L.olalaJump;
+      document.getElementById('uiOlalaOpenBtn').textContent = L.olalaOpen;
+      document.getElementById('uiOlalaSandboxBtn').textContent = L.sandboxBtn;
+      document.getElementById('uiOlalaDlBtn').textContent = L.dlBtn;
 
       document.getElementById('langBtnZh').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'zh' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
       document.getElementById('langBtnEn').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'en' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
-
-      const sBtn = document.getElementById('btnStressTest');
-      sBtn.textContent = app.stress ? L.stressOn : L.stressOff;
-      sBtn.className = `px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer ${
-        app.stress ? 'bg-rose-600 text-white border-rose-500 animate-pulse' : 'bg-indigo-600 text-white border-indigo-500 hover:bg-indigo-500'
-      }`;
-
-      document.querySelectorAll('.view-btn').forEach((b) => {
-        const active = b.dataset.view === app.view;
-        b.className = `view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-          active ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-zinc-900 text-zinc-200 border-zinc-800 hover:bg-zinc-800'
-        }`;
-      });
-      document.getElementById('viewLab').classList.toggle('hidden', app.view !== 'lab');
-      document.getElementById('viewSandbox').classList.toggle('hidden', app.view !== 'sandbox');
-      document.getElementById('viewLoops').classList.toggle('hidden', app.view !== 'loops');
-      document.getElementById('labControls').classList.toggle('hidden', app.view !== 'lab');
 
       document.querySelectorAll('.bg-btn').forEach((b) => {
         const active = b.dataset.bg === app.bg;
@@ -420,291 +220,47 @@
         el.classList.add(app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : 'bg-[#09090b]');
       });
 
-      renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
-      renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
-      renderSandboxUI();
-      if (app.view === 'loops' || app.loopsBuilt) {
-        renderLoopsGrid();
-      }
+      const buildPills = (charId, targetHref, hoverCls) =>
+        window.ShopLandMascot.ACTION_CATALOG[charId].map((a) => `
+          <a href="${targetHref}?action=${a.id}" class="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200 ${hoverCls} text-xs font-medium truncate transition">
+            ${app.lang === 'zh' ? a.zh : a.en}
+          </a>
+        `).join('');
+
+      document.getElementById('lalaQuickLinks').innerHTML = buildPills('lala_63', './lala.html', 'hover:border-indigo-400 hover:bg-indigo-950/40 hover:text-indigo-200');
+      document.getElementById('olalaQuickLinks').innerHTML = buildPills('olala_60', './olala.html', 'hover:border-emerald-400 hover:bg-emerald-950/40 hover:text-emerald-200');
     }
 
-    function renderActionButtons(charId, containerId, mascot, accent) {
-      const list = ShopLandMascot.ACTION_CATALOG[charId];
-      const cur = mascot ? (mascot.pendingAction || mascot.action) : 'idle';
-      const curItem = list.find((a) => a.id === cur) || list[0];
-      const badgeId = charId === 'lala_63' ? 'lalaActiveBadge' : 'olalaActiveBadge';
-      const capId = charId === 'lala_63' ? 'lalaUseCaption' : 'olalaUseCaption';
-      document.getElementById(badgeId).textContent = app.lang === 'zh' ? curItem.zh : curItem.en;
-      document.getElementById(capId).textContent = app.lang === 'zh' ? curItem.useZh : curItem.useEn;
-
-      const activeCls = accent === 'indigo'
-        ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-950/50'
-        : 'bg-emerald-600 text-white border-emerald-400 shadow-lg shadow-emerald-950/50';
-      document.getElementById(containerId).innerHTML = list.map((a) => {
-        const active = a.id === cur;
-        return `<button type="button" data-char="${charId}" data-action="${a.id}"
-          class="act-btn text-left px-2.5 py-2 rounded-xl border text-xs transition cursor-pointer ${
-            active ? activeCls : 'bg-zinc-900 text-zinc-200 border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700'
-          }">
-          <div class="font-bold truncate">${app.lang === 'zh' ? a.zh : a.en}</div>
-          <div class="text-[11px] ${active ? 'text-white/80' : 'text-zinc-400'} truncate mt-0.5">${app.lang === 'zh' ? a.useZh : a.useEn}</div>
-        </button>`;
-      }).join('');
-    }
-
-    function renderSandboxUI() {
-      const L = t();
-      const isLala = app.sbRole === 'lala_63';
-      document.getElementById('sbRoleLala').className = `px-3 py-1.5 rounded-md font-bold transition cursor-pointer ${isLala ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
-      document.getElementById('sbRoleOlala').className = `px-3 py-1.5 rounded-md font-bold transition cursor-pointer ${!isLala ? 'bg-emerald-600 text-white' : 'text-zinc-400 hover:text-white'}`;
-      document.getElementById('sbSiteName').textContent = isLala ? L.sbSiteLala : L.sbSiteOlala;
-      document.getElementById('sbBubbleName').textContent = isLala ? 'Lala AI (#63)' : 'Olala AI (#60)';
-      document.getElementById('sbBubbleMsg').textContent = app.lang === 'zh' ? app.sbMsgZh : app.sbMsgEn;
-      document.getElementById('sbBubble').style.borderColor = isLala ? '#818cf8' : '#34d399';
-
-      const cards = SANDBOX_SCENARIOS[app.sbRole];
-      document.getElementById('sbCardsGrid').innerHTML = cards.map((sc, idx) => `
-        <button type="button" data-sc="${idx}" class="sb-card text-left p-3 rounded-xl border border-zinc-800 bg-zinc-900/90 hover:border-indigo-400 hover:bg-zinc-800/80 transition cursor-pointer">
-          <div class="text-xs font-bold text-white">${app.lang === 'zh' ? sc.zh : sc.en}</div>
-          <div class="text-[11px] text-zinc-400 mt-1 line-clamp-2">${app.lang === 'zh' ? sc.msgZh : sc.msgEn}</div>
-        </button>
-      `).join('');
-    }
-
-    function attachLazyMediaFallback() {
-      if (lazyVideoObserver) { lazyVideoObserver.disconnect(); lazyVideoObserver = null; }
-      const supportsNativeLazy = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
-      if (supportsNativeLazy) return;
-
-      lazyVideoObserver = new IntersectionObserver((entries, obs) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const v = entry.target;
-          if (v.dataset.src) {
-            v.src = v.dataset.src;
-            delete v.dataset.src;
-            v.preload = 'metadata';
-            v.load();
-            if (!app.paused) v.play().catch(() => {});
-          }
-          obs.unobserve(v);
-        }
-      }, { rootMargin: '200px 0px' });
-
-      document.querySelectorAll('#viewLoops video[data-src]').forEach((v) => lazyVideoObserver.observe(v));
-    }
-
-    function renderLoopsGrid() {
-      app.loopsBuilt = true;
-      const L = t();
-      const useVp9 = ShopLandMascot.supportsVp9Alpha();
-      const supportsNativeLazy = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
-
-      document.getElementById('engineDownloadWrap').innerHTML = `
-        <a href="${ASSETS_PREFIX}shopland-mascot-engine.js${CACHE_BUST}" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white hover:bg-indigo-500">${L.dlEngineBtn}</a>
-        <a href="${ASSETS_PREFIX}lala_63/frames/hub_neutral.png${CACHE_BUST}" download="Lala_63_neutral_480x640.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlLalaHubBtn}</a>
-        <a href="${ASSETS_PREFIX}olala_60/frames/hub_neutral.png${CACHE_BUST}" download="Olala_60_neutral_480x640.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlOlalaHubBtn}</a>
-        <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_lala_63.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-indigo-500/40 bg-indigo-950/40 text-indigo-200 hover:bg-indigo-900/50">${L.dlQaLalaBtn}</a>
-        <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_olala_60.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/40 bg-emerald-950/40 text-emerald-200 hover:bg-emerald-900/50">${L.dlQaOlalaBtn}</a>
-      `;
-
-      const buildCards = (charId, targetId) => {
-        const list = ShopLandMascot.ACTION_CATALOG[charId];
-        const posterUrl = `${ASSETS_PREFIX}${charId}/frames/hub_neutral.png${CACHE_BUST}`;
-        document.getElementById(targetId).innerHTML = list.map((a) => {
-          const webmUrl = `${ASSETS_PREFIX}${charId}/loops_webm/${charId}_${a.id}.webm${CACHE_BUST}`;
-          const webpUrl = `${ASSETS_PREFIX}${charId}/loops_webp/${charId}_${a.id}.webp${CACHE_BUST}`;
-          const previewEl = useVp9
-            ? `<video loading="lazy" preload="${supportsNativeLazy ? 'metadata' : 'none'}" ${app.paused ? '' : 'autoplay'} loop muted playsinline width="480" height="640" poster="${posterUrl}" ${supportsNativeLazy ? `src="${webmUrl}"` : `data-src="${webmUrl}"`} aria-hidden="true" class="w-full h-48 object-contain"></video>`
-            : `<img src="${webpUrl}" alt="${a.en}" width="480" height="640" loading="lazy" class="w-full h-48 object-contain" />`;
-          return `
-            <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden flex flex-col">
-              <div class="bg-[#09090b] p-2 flex items-center justify-center">${previewEl}</div>
-              <div class="p-2.5 space-y-2 border-t border-zinc-800">
-                <div>
-                  <div class="text-xs font-bold text-white truncate">${app.lang === 'zh' ? a.zh : a.en}</div>
-                  <div class="text-[11px] text-zinc-400 truncate mt-0.5">${app.lang === 'zh' ? a.useZh : a.useEn}</div>
-                </div>
-                <div class="flex gap-1">
-                  <a href="${webmUrl}" download="${charId}_${a.id}_24fps.webm" class="flex-1 py-1 rounded-lg text-[11px] font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500">${L.btnDlWebm}</a>
-                  <a href="${webpUrl}" download="${charId}_${a.id}_24fps.webp" class="flex-1 py-1 rounded-lg text-[11px] font-semibold text-center border border-zinc-700 text-zinc-200 hover:bg-zinc-800">${L.btnDlWebp}</a>
-                  <button type="button" data-jumplab="${charId}:${a.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-zinc-700 text-indigo-300 hover:bg-zinc-800 cursor-pointer">${L.btnPreviewInLab}</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      };
-      buildCards('lala_63', 'loopGridLala');
-      buildCards('olala_60', 'loopGridOlala');
-      if (useVp9) attachLazyMediaFallback();
-    }
-
-    function toggleStressTest() {
-      app.stress = !app.stress;
-      if (app.stressTimer) { clearInterval(app.stressTimer); app.stressTimer = null; }
-      if (app.stress) {
-        if (app.paused) { app.paused = false; applyPauseState(); }
-        const step = () => {
-          const lList = ShopLandMascot.ACTION_CATALOG.lala_63;
-          const oList = ShopLandMascot.ACTION_CATALOG.olala_60;
-          const nextL = lList[Math.floor(Math.random() * lList.length)].id;
-          const nextO = oList[Math.floor(Math.random() * oList.length)].id;
-          lalaMascot.setAction(nextL);
-          olalaMascot.setAction(nextO);
-          renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
-          renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
-        };
-        step();
-        app.stressTimer = setInterval(step, 3000);
-      }
-      renderStaticUI();
-    }
-
-    async function mountSandboxMascot(charId) {
-      if (sbMascot) sbMascot.stop();
-      app.sbRole = charId;
-      app.sbMoving = false;
-      app.sbX = 66;
-      app.sbTargetX = 66;
-      sbMascot = makeMascot('sbCanvas', charId);
-      await sbMascot.ready;
-      if (!app.paused) sbMascot.start();
-      document.getElementById('sbActorWrap').style.left = app.sbX + '%';
-      renderSandboxUI();
-    }
-
-    let sbLastTs = performance.now();
-    function uiTick(now) {
-      const dt = Math.min(0.05, (now - sbLastTs) / 1000);
-      sbLastTs = now;
-      if (lalaMascot) document.getElementById('lalaStatusMeter').textContent = lalaMascot.getStatusText();
-      if (olalaMascot) document.getElementById('olalaStatusMeter').textContent = olalaMascot.getStatusText();
-
-      if (app.view === 'sandbox' && sbMascot) {
-        const dx = app.sbTargetX - app.sbX;
-        if (Math.abs(dx) > 0.6) {
-          const speedPct = sbMascot.action === 'run' ? 36 : 22;
-          const step = Math.sign(dx) * Math.min(Math.abs(dx), speedPct * dt);
-          app.sbX += step;
-          sbMascot.setFacing(dx > 0 ? -1 : 1);
-          document.getElementById('sbActorWrap').style.left = app.sbX.toFixed(2) + '%';
-        } else if (app.sbMoving) {
-          app.sbMoving = false;
-          sbMascot.setFacing(1);
-          sbMascot.setAction(app.sbFinalAction);
-        }
-        document.getElementById('sbStateLabel').textContent = `${sbMascot.action.toUpperCase()} · ${sbMascot.getStatusText()}`;
-      }
-      requestAnimationFrame(uiTick);
-    }
-
-    document.getElementById('langBtnZh').addEventListener('click', () => { app.lang = 'zh'; safeSet('shopland_ai_lang_v1', 'zh'); renderStaticUI(); });
-    document.getElementById('langBtnEn').addEventListener('click', () => { app.lang = 'en'; safeSet('shopland_ai_lang_v1', 'en'); renderStaticUI(); });
-    document.querySelectorAll('.view-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        app.view = b.dataset.view;
-        renderStaticUI();
-        if (app.view === 'loops' && !app.paused) {
-          document.querySelectorAll('#viewLoops video').forEach((v) => v.play().catch(() => {}));
-        }
-      });
-    });
-    document.getElementById('btnStressTest').addEventListener('click', toggleStressTest);
-    document.getElementById('btnSwitchMode').addEventListener('click', () => {
-      app.switchMode = app.switchMode === 'smart' ? 'seam' : 'smart';
-      if (lalaMascot) lalaMascot.setSwitchMode(app.switchMode);
-      if (olalaMascot) olalaMascot.setSwitchMode(app.switchMode);
-      if (sbMascot) sbMascot.setSwitchMode(app.switchMode);
-      renderStaticUI();
-    });
-    document.getElementById('btnPlayPause').addEventListener('click', () => {
-      app.paused = !app.paused;
-      applyPauseState();
-      renderStaticUI();
-    });
-    document.getElementById('btnFlipFacing').addEventListener('click', () => {
-      app.facing = -app.facing;
-      if (lalaMascot) lalaMascot.setFacing(app.facing);
-      if (olalaMascot) olalaMascot.setFacing(app.facing);
-    });
-    document.getElementById('speedSlider').addEventListener('input', (e) => {
-      app.speed = parseFloat(e.target.value);
-      document.getElementById('speedVal').textContent = app.speed.toFixed(1) + 'x';
-      if (lalaMascot) lalaMascot.setSpeed(app.speed);
-      if (olalaMascot) olalaMascot.setSpeed(app.speed);
-      if (sbMascot) sbMascot.setSpeed(app.speed);
-    });
+    document.getElementById('langBtnZh').addEventListener('click', () => { app.lang = 'zh'; safeSet('shopland_ai_lang_v1', 'zh'); render(); });
+    document.getElementById('langBtnEn').addEventListener('click', () => { app.lang = 'en'; safeSet('shopland_ai_lang_v1', 'en'); render(); });
     document.querySelectorAll('.bg-btn').forEach((b) => {
-      b.addEventListener('click', () => { app.bg = b.dataset.bg; renderStaticUI(); });
+      b.addEventListener('click', () => { app.bg = b.dataset.bg; render(); });
     });
 
-    document.getElementById('viewLab').addEventListener('click', (e) => {
-      const btn = e.target.closest('.act-btn');
-      if (!btn) return;
-      if (app.stress) toggleStressTest();
-      if (app.paused) { app.paused = false; applyPauseState(); }
-      const cid = btn.dataset.char;
-      const aid = btn.dataset.action;
-      if (cid === 'lala_63') {
-        lalaMascot.setAction(aid);
-        renderActionButtons('lala_63', 'lalaActionBtns', lalaMascot, 'indigo');
-      } else {
-        olalaMascot.setAction(aid);
-        renderActionButtons('olala_60', 'olalaActionBtns', olalaMascot, 'emerald');
-      }
-    });
-
-    document.getElementById('sbRoleLala').addEventListener('click', () => mountSandboxMascot('lala_63'));
-    document.getElementById('sbRoleOlala').addEventListener('click', () => mountSandboxMascot('olala_60'));
-    document.getElementById('sbCardsGrid').addEventListener('click', (e) => {
-      const card = e.target.closest('.sb-card');
-      if (!card || !sbMascot) return;
-      if (app.paused) { app.paused = false; applyPauseState(); }
-      const sc = SANDBOX_SCENARIOS[app.sbRole][Number(card.dataset.sc)];
-      app.sbMsgZh = sc.msgZh;
-      app.sbMsgEn = sc.msgEn;
-      app.sbTargetX = sc.targetX;
-      app.sbFinalAction = sc.action;
-      if (Math.abs(app.sbTargetX - app.sbX) > 2) {
-        app.sbMoving = true;
-        sbMascot.setAction(sc.move);
-      } else {
-        app.sbMoving = false;
-        sbMascot.setAction(sc.action);
-      }
-      renderSandboxUI();
-    });
-
-    document.getElementById('viewLoops').addEventListener('click', (e) => {
-      const jb = e.target.closest('[data-jumplab]');
-      if (!jb) return;
-      const [cid, aid] = jb.dataset.jumplab.split(':');
-      app.view = 'lab';
-      if (app.paused) { app.paused = false; applyPauseState(); }
-      if (cid === 'lala_63') lalaMascot.setAction(aid);
-      else olalaMascot.setAction(aid);
-      renderStaticUI();
-    });
-
-    reducedMotionQuery.addEventListener('change', (ev) => {
-      app.paused = ev.matches;
-      applyPauseState();
-      renderStaticUI();
-    });
+    function tick() {
+      if (lalaMascot) document.getElementById('lalaMeter').textContent = lalaMascot.getStatusText();
+      if (olalaMascot) document.getElementById('olalaMeter').textContent = olalaMascot.getStatusText();
+      requestAnimationFrame(tick);
+    }
 
     (async function boot() {
-      lalaMascot = makeMascot('lalaCanvas', 'lala_63');
-      olalaMascot = makeMascot('olalaCanvas', 'olala_60');
-      renderStaticUI();
+      render();
+      lalaMascot = new window.ShopLandMascot(document.getElementById('lalaCanvas'), {
+        character: 'lala_63',
+        baseUrl: ASSETS_PREFIX + 'lala_63/',
+        initialAction: 'wave'
+      });
+      olalaMascot = new window.ShopLandMascot(document.getElementById('olalaCanvas'), {
+        character: 'olala_60',
+        baseUrl: ASSETS_PREFIX + 'olala_60/',
+        initialAction: 'ok_wink'
+      });
       await Promise.all([lalaMascot.ready, olalaMascot.ready]);
-      if (!app.paused) {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         lalaMascot.start();
         olalaMascot.start();
       }
-      await mountSandboxMascot('lala_63');
-      renderStaticUI();
-      requestAnimationFrame(uiTick);
+      requestAnimationFrame(tick);
     })();
   </script>
 </body>

@@ -58,7 +58,9 @@
   function loadImage(src) {
     return new Promise((resolve) => {
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (typeof location !== 'undefined' && location.protocol !== 'file:') {
+        img.crossOrigin = 'anonymous';
+      }
       img.onload = () => resolve(img);
       img.onerror = () => resolve(null);
       img.src = src;
@@ -83,7 +85,8 @@
       this.videos = {};
       this.neutralImg = null;
 
-      this.action = 'idle';
+      const requestedInit = opts.initialAction;
+      this.action = (requestedInit && this.catalog.some((a) => a.id === requestedInit)) ? requestedInit : 'idle';
       this.pendingAction = null;
       this.waitingForSeam = false;
       this.loadingAction = null;
@@ -139,7 +142,9 @@
       v.loop = true;
       v.playsInline = true;
       v.preload = 'auto';
-      v.crossOrigin = 'anonymous';
+      if (typeof location !== 'undefined' && location.protocol !== 'file:') {
+        v.crossOrigin = 'anonymous';
+      }
       v.setAttribute('muted', '');
       v.setAttribute('playsinline', '');
       v.setAttribute('loop', '');

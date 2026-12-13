@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- build:motion-v3-split-lala -->
+  <title>Lala AI #63 — 24fps Transparent Motion Studio (All 10 Animations)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%9F%A3%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lala AI #63 — 24fps Transparent Motion Studio (All 10 Animations)" />
+  <meta property="og:description" content="Dedicated 24fps transparent VP9 WebM & animated WebP motion studio for Lala AI (#63) with all 10 ShopLand buyer animations." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { background-color: #09090b; color: #f4f4f5; margin: 0; padding: 0; }
+    .bg-checker {
+      background-color: #18181b;
+      background-image:
+        linear-gradient(45deg, #27272a 25%, transparent 25%),
+        linear-gradient(-45deg, #27272a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272a 75%),
+        linear-gradient(-45deg, transparent 75%, #27272a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
+  <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">LALA AI #63</span>
+            <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Lala AI (#63) 24fps Motion Studio</h1>
+          </div>
+          <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs" role="navigation" aria-label="Character Page Switcher">
+            <a id="uiNavLala" href="./lala.html" aria-current="page" class="px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white">🟣 Lala #63</a>
+            <a id="uiNavOlala" href="./olala.html" class="px-2.5 py-1 rounded-md font-bold text-zinc-300 hover:text-emerald-300 hover:bg-zinc-800 transition">🟢 Olala #60</a>
+          </div>
+          <a id="uiNavHub" href="./index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">🎬 Split Hub</a>
+          <a id="uiNavPicker" href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">← 143 Picker</a>
+          <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5 text-xs">
+            <button id="langBtnZh" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">中文</button>
+            <button id="langBtnEn" type="button" class="px-2.5 py-1 rounded-md font-bold transition cursor-pointer">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav aria-label="Studio Views" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-view="lab" id="uiTabLab" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="sandbox" id="uiTabSandbox" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+          <button data-view="loops" id="uiTabLoops" type="button" class="view-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer"></button>
+        </nav>
+
+        <div id="labControls" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
+          <button id="btnTourMode" type="button" class="px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer"></button>
+          <button id="btnStressTest" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border transition cursor-pointer"></button>
+          <button id="btnSwitchMode" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
+          <button id="btnPlayPause" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
+          <button id="btnFlipFacing" type="button" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer"></button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300">
+            <span id="uiSpeedLabel"></span>
+            <input id="speedSlider" type="range" min="0.5" max="1.6" step="0.1" value="1.0" class="w-16 accent-indigo-500 cursor-pointer" />
+            <span id="speedVal" class="font-mono text-indigo-300 w-8 text-right">1.0x</span>
+          </label>
+          <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5">
+            <button data-bg="black" id="uiBgBlack" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="checker" id="uiBgChecker" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+            <button data-bg="white" id="uiBgWhite" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-16 space-y-5">
+    <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 px-4 py-3 text-xs text-indigo-200 flex flex-wrap items-center justify-between gap-2">
+      <div id="uiBannerText" class="leading-relaxed"></div>
+      <span id="uiBannerBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-semibold"></span>
+    </div>
+
+    <!-- VIEW 1: DEDICATED LALA #63 24FPS LAB (STAGE + ALL 10 ANIMATIONS) -->
+    <section id="viewLab" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- STAGE CARD -->
+      <div class="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">LALA AI #63</span>
+              <span id="charActiveBadge" class="text-sm font-semibold text-indigo-300 truncate"></span>
+            </div>
+            <p id="uiCharRole" class="text-xs text-zinc-400 mt-0.5 truncate"></p>
+          </div>
+          <span id="charStatusMeter" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
+        </div>
+
+        <div class="stage-wrap relative flex items-center justify-center bg-[#09090b] h-[380px] sm:h-[460px] lg:h-[500px] p-4 overflow-hidden">
+          <canvas id="mascotCanvas" width="480" height="640" class="max-h-full max-w-full"></canvas>
+        </div>
+
+        <div class="px-4 py-2.5 border-t border-zinc-800/80 bg-zinc-950/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="charUseCaption" class="text-zinc-200 font-medium"></span>
+          <span id="charFormatTag" class="text-[11px] text-zinc-500 font-mono">24fps VP9 Alpha WebM · 480×640</span>
+        </div>
+
+        <div class="px-4 py-2.5 border-t border-zinc-800 bg-zinc-950/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5">
+            <button id="btnPrevAction" type="button" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer transition"></button>
+            <button id="btnNextAction" type="button" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer transition"></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="uiCurDlLabel" class="text-zinc-400 hidden sm:inline"></span>
+            <a id="curDlWebm" href="#" class="px-2.5 py-1.5 rounded-lg font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition"></a>
+            <a id="curDlWebp" href="#" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL 10 ANIMATIONS SELECTOR PANEL -->
+      <div class="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/90 overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 id="uiPanelHeading" class="text-sm font-bold text-white truncate"></h2>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-600/25 border border-indigo-400/40 text-indigo-200">10</span>
+          </div>
+          <span id="uiPanelHint" class="shrink-0 text-[11px] text-zinc-400 font-mono"></span>
+        </div>
+
+        <div class="p-3 bg-zinc-950/60">
+          <div id="charActionBtns" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="px-4 py-3 border-t border-zinc-800 bg-zinc-950/80 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <a id="uiPanelDlEngine" href="./shopland-mascot-engine.js?v=4" download="shopland-mascot-engine.js" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiPanelDlHub" href="./lala_63/frames/hub_neutral.png?v=4" download="Lala_63_neutral_480x640.png" class="px-2.5 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiPanelDlQa" href="./video_v3/qa_proofs/MASTER_QA_lala_63.png?v=4" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg font-semibold border border-indigo-500/40 bg-indigo-950/40 text-indigo-200 hover:bg-indigo-900/50 transition"></a>
+          </div>
+          <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="uiSiblingLabel" class="text-zinc-400"></span>
+            <a id="uiSiblingCta" href="./olala.html" class="px-3 py-1.5 rounded-lg font-bold border border-emerald-500/50 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-600 hover:text-white transition"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LALA LIVE WEBSITE INTERACTIVE SANDBOX -->
+    <section id="viewSandbox" class="hidden space-y-4">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 space-y-4">
+        <div>
+          <h2 id="uiSbTitle" class="text-sm sm:text-base font-bold text-white"></h2>
+          <p id="uiSbSub" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+
+        <div class="relative rounded-2xl border border-zinc-800 bg-[#09090b] min-h-[460px] p-4 sm:p-6 overflow-hidden flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs">SHOPLAND</span>
+              <span id="sbSiteName" class="text-xs text-zinc-300 font-semibold"></span>
+            </div>
+            <span id="sbStateLabel" class="text-xs font-mono text-indigo-300"></span>
+          </div>
+
+          <div id="sbCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 relative z-10"></div>
+
+          <div class="relative h-52 sm:h-56 w-full">
+            <div id="sbActorWrap" class="absolute bottom-0 flex items-end gap-2" style="left: 66%;">
+              <div id="sbBubble" class="mb-16 max-w-[200px] sm:max-w-[240px] rounded-2xl rounded-br-sm bg-zinc-900/95 border-2 border-indigo-400 px-3 py-2 shadow-2xl">
+                <p id="sbBubbleName" class="text-xs font-bold text-white"></p>
+                <p id="sbBubbleMsg" class="text-xs text-zinc-300 mt-0.5 leading-snug"></p>
+              </div>
+              <canvas id="sbCanvas" width="360" height="480" class="w-36 h-48 sm:w-40 sm:h-52 shrink-0 pointer-events-none"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ALL 10 LALA SEAMLESS 24FPS TRANSPARENT VIDEO DOWNLOADS -->
+    <section id="viewLoops" class="hidden space-y-6">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="uiDlHeading" class="text-sm sm:text-base font-bold text-white"></h2>
+          <p id="uiDlSub" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+        <div id="engineDownloadWrap" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="uiLoopHeading" class="text-sm font-bold text-indigo-300"></h3>
+        <div id="loopGridChar" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.SHOPLAND_STUDIO_CONFIG = {
+      character: 'lala_63',
+      defaultAction: 'wave',
+      assetsPrefix: './'
+    };
+  </script>
+  <script src="./shopland-mascot-engine.js?v=4"></script>
+  <script src="./character-studio.js?v=4"></script>
+</body>
+</html>

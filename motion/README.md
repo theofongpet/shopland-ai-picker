@@ -9,7 +9,10 @@ Real 24fps seamless looping transparent-background video package for **Lala AI (
 | Path | Description |
 | :--- | :--- |
 | `shopland-mascot-engine.js` | Zero-dependency **v3.0** HTML5 Canvas `<video>` engine (`VP9 yuva420p .webm` with automatic Safari/iOS 24fps transparent `.webp` fallback, Smart Blend & Strict 0% Pop Seam Sync, live `playbackRate`, smooth 2.5D facing turn) |
-| `index.html` / `../motion.html` | Interactive **Motion Studio v3** (Dark `#09090b`, ZH/EN toggle, 20-Video Zero-Pop Lab, Website Patrol Sandbox, 1-click `.webm` / `.webp` downloads & QA links) |
+| `character-studio.js` | Shared controller powering both dedicated single-character Motion Studio pages |
+| `../lala.html` / `lala.html` | Dedicated **Page 1: Lala AI (#63)** Motion Studio (all 10 animations, Mall Sandbox, `.webm`/`.webp` downloads) |
+| `../olala.html` / `olala.html` | Dedicated **Page 2: Olala AI (#60)** Motion Studio (all 10 animations, Seller Center Sandbox, `.webm`/`.webp` downloads) |
+| `../motion.html` / `index.html` | **2-Page Split Hub** with live previews and quick-jump animation links to both `lala.html` and `olala.html` |
 | `lala_63/loops_webm/` | 10 transparent VP9 Alpha (`yuva420p`) `480×640` 24fps `.webm` loops for Lala AI (`#63`) |
 | `lala_63/loops_webp/` | 10 transparent 24fps animated `480×640` `.webp` loops for Lala AI (`#63`) (Safari/iOS & `<img>` fallback) |
 | `lala_63/frames/hub_neutral.png` | Pixel-aligned `480×640` transparent neutral standing poster PNG |
