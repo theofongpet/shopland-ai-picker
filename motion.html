@@ -216,7 +216,7 @@
     <div id="lbCaption" class="text-sm font-bold text-amber-300 text-center"></div>
   </div>
 
-  <script src="./motion/shopland-mascot-engine.js?v=6"></script>
+  <script src="./motion/shopland-mascot-engine.js?v=7"></script>
   <script>
     const ASSETS_PREFIX = './motion/';
     const CACHE_BUST = '?v=5';
@@ -530,19 +530,14 @@
         baseUrl: ASSETS_PREFIX + 'chibi_sellme/',
         initialAction: 'filming',
         switchMode: 'seam',
-        blendDuration: 0.10
+        blendDuration: 0.10,
+        autoTour: true
       });
       await Promise.all([lalaMascot.ready, olalaMascot.ready, chibiMascot.ready]);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         lalaMascot.start();
         olalaMascot.start();
         chibiMascot.start();
-        // Smoothly auto-tour Chibi's 10 animations at exact Start==End neutral seam (0% pop, 0% darkening)
-        const chibiActs = window.ShopLandMascot.ACTION_CATALOG.chibi_sellme;
-        setInterval(() => {
-          chibiTourIdx = (chibiTourIdx + 1) % chibiActs.length;
-          chibiMascot.setAction(chibiActs[chibiTourIdx].id);
-        }, 2958);
       }
       requestAnimationFrame(tick);
     })();

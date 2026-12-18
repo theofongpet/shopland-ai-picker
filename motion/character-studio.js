@@ -387,6 +387,9 @@
 
   function stopAutoPlayback() {
     app.autoMode = 'off';
+    if (mascot && typeof mascot.setAutoTour === 'function') {
+      mascot.setAutoTour(false);
+    }
     if (app.autoTimer) {
       clearInterval(app.autoTimer);
       app.autoTimer = null;
@@ -406,19 +409,20 @@
       applyPauseState();
     }
 
+    if (mode === 'tour' && mascot && typeof mascot.setAutoTour === 'function') {
+      // Video-clock-driven 1->10 auto-tour: fires strictly at exact F68-F70 neutral seam with Porter-Duff 'lighter'!
+      mascot.setAutoTour(true, () => renderActionButtons());
+      renderStaticUI();
+      return;
+    }
+
     const advance = () => {
       if (!mascot) return;
       const curId = mascot.pendingAction || mascot.action;
       const curIdx = Math.max(0, CATALOG.findIndex((a) => a.id === curId));
-      let nextId;
-      if (mode === 'tour') {
-        nextId = CATALOG[(curIdx + 1) % CATALOG.length].id;
-      } else {
-        let pickIdx = Math.floor(Math.random() * CATALOG.length);
-        if (pickIdx === curIdx) pickIdx = (pickIdx + 1) % CATALOG.length;
-        nextId = CATALOG[pickIdx].id;
-      }
-      mascot.setAction(nextId);
+      let pickIdx = Math.floor(Math.random() * CATALOG.length);
+      if (pickIdx === curIdx) pickIdx = (pickIdx + 1) % CATALOG.length;
+      mascot.setAction(CATALOG[pickIdx].id);
       renderActionButtons();
     };
 
@@ -538,6 +542,7 @@
       <a href="${ASSETS_PREFIX}shopland-mascot-engine.js${CACHE_BUST}" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold ${TH.dlPrimary}">${C.dlEngineBtn}</a>
       <a href="${ASSETS_PREFIX}${CHAR_ID}/frames/hub_neutral.png${CACHE_BUST}" download="${neutralFile}" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlHubBtn}</a>
       <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_${CHAR_ID}.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border ${TH.qaBtn}">${L.dlQaBtn}</a>
+      ${IS_CHIBI ? `<a href="${ASSETS_PREFIX}chibi_sellme/loops_webm/chibi_sellme_continuous.webm${CACHE_BUST}" download="chibi_sellme_all10_continuous_24fps.webm" class="px-3 py-1.5 rounded-lg font-bold border border-amber-400/60 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30">🎬 All-10 Continuous Reel (.webm)</a>` : ''}
       ${IS_CHIBI ? `<a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_chibi_sellme_cognac.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-amber-500/40 bg-[#8D460E]/60 text-amber-100 hover:bg-[#8D460E]">🎨 Cognac QA</a>` : ''}
       ${IS_CHIBI ? `<a href="${ASSETS_PREFIX}video_v3/anchors/chibi_sellme_anchor_9x16_greenscreen.png${CACHE_BUST}" download="chibi_sellme_anchor_9x16_greenscreen.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">⬇️ 9:16 Anchor</a>` : ''}
     `;

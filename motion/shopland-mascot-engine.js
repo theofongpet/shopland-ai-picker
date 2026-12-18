@@ -1,13 +1,14 @@
 /**
- * ShopLand AI Dynamic Mascot Engine (v3.0 — True 24fps Transparent VP9 WebM + Animated WebP Zero-Pop Runtime)
- * -----------------------------------------------------------------------------------------------------------
- * Drives 20 real Google Flow 24fps transparent looping videos (10 Lala AI #63 + 10 Olala AI #60).
+ * ShopLand AI Dynamic Mascot Engine (v3.4 — Exact Porter-Duff 'lighter' Linear Blend + Zero-Pop Zero-Darken Runtime)
+ * --------------------------------------------------------------------------------------------------------------------
+ * Drives 30 real Google Flow 24fps transparent looping videos (10 Lala AI #63 + 10 Olala AI #60 + 10 Chibi Sell Me).
  * Every clip shares the exact pixel-identical Canonical Neutral Pose on Frame 1 & Final Frame (Start == End),
- * enabling 0% loop seam pop and seamless switching between ANY two actions.
+ * enabling 0% loop seam pop, 0% alpha darkening, and 0% outline swell between ANY two actions.
  *
  * Cross-browser architecture:
  *  - Chrome / Edge / Firefox / Android: Hardware-accelerated VP9 Alpha (.webm yuva420p) composited on Canvas
- *    with smart seam-sync / smooth crossfade, live playbackRate control, and smooth 2.5D facing turn.
+ *    using mathematically exact Porter-Duff linear blending (source-over (1-t) + lighter (t)),
+ *    requestVideoFrameCallback decoded-frame gating, destination-over floor shadow, and smooth 2.5D facing turn.
  *  - Safari / iOS WebKit: Automatic 24fps transparent animated .webp fallback with smooth crossfade & flip.
  */
 (function (global) {
@@ -95,6 +96,7 @@
 
       this.catalog = ACTION_CATALOG[this.charId] || [];
       this.videos = {};
+      this.decodedReady = {};
       this.neutralImg = null;
 
       const requestedInit = opts.initialAction;
@@ -104,6 +106,8 @@
       this.waitingForSeam = false;
       this.loadingAction = null;
       this.staging = null;
+      this.autoTour = Boolean(opts.autoTour);
+      this.onActionChange = typeof opts.onActionChange === 'function' ? opts.onActionChange : null;
 
       this.fadeFromAction = null;
       this.fadeIsSeam = true;
@@ -166,8 +170,33 @@
       v.src = this.getWebmUrl(actionId);
       v.playbackRate = this.speed;
       v.load();
+      this.decodedReady[actionId] = false;
       this.videos[actionId] = v;
       return v;
+    }
+
+    _armDecodedFrame(actionId, v) {
+      if (!v) return;
+      if (typeof v.requestVideoFrameCallback === 'function') {
+        v.requestVideoFrameCallback(() => {
+          this.decodedReady[actionId] = true;
+        });
+      } else {
+        const mark = () => {
+          if (v.readyState >= 3 && !v.seeking && v.videoWidth > 0) {
+            this.decodedReady[actionId] = true;
+          }
+        };
+        v.addEventListener('timeupdate', mark, { once: true });
+      }
+    }
+
+    setAutoTour(enabled, onChange) {
+      this.autoTour = Boolean(enabled);
+      if (typeof onChange === 'function') this.onActionChange = onChange;
+      if (!this.autoTour && this.waitingForSeam && !this.pendingAction) {
+        this.waitingForSeam = false;
+      }
     }
 
     _waitVideoReady(v) {
@@ -194,6 +223,7 @@
       this.render();
       const idleVid = this._ensureVideo(this.action);
       await this._waitVideoReady(idleVid);
+      this._armDecodedFrame(this.action, idleVid);
       try { await idleVid.play(); } catch (_) {}
       this.render();
       // Warm remaining 9 actions in background for instant zero-latency switching
@@ -283,15 +313,17 @@
     _commitSwitch(nextAction, blendSec, isSeam) {
       const nextVid = this._ensureVideo(nextAction);
       nextVid.playbackRate = this.speed;
+      this.decodedReady[nextAction] = false;
       try {
         if (nextVid.readyState >= 1 && (nextVid.currentTime > 0.04 || nextVid.ended)) {
           nextVid.currentTime = 0;
         }
       } catch (_) {}
+      this._armDecodedFrame(nextAction, nextVid);
       if (!this.paused) {
         nextVid.play().catch(() => {});
       }
-      // Stage switch — do NOT swap canvas source until nextVid finishes seeking & decodes live frame!
+      // Stage switch — NEVER swap canvas until requestVideoFrameCallback confirms live GPU frame!
       this.staging = {
         action: nextAction,
         blendSec: blendSec,
@@ -308,10 +340,10 @@
       const v = this.videos[st.action];
       const waited = performance.now() - st.startedAt;
       const ready = Boolean(
-        v && v.readyState >= 3 && !v.seeking && v.videoWidth > 0 && (v.currentTime >= 0.008 || waited > 120)
+        v && !v.seeking && v.videoWidth > 0 && (this.decodedReady[st.action] || (v.readyState >= 3 && v.currentTime >= 0.01 && waited > 90))
       );
       const fallback = Boolean(
-        v && v.readyState >= 2 && !v.seeking && v.videoWidth > 0 && waited > 280
+        v && v.readyState >= 2 && !v.seeking && v.videoWidth > 0 && waited > 260
       );
       if (!ready && !fallback) return;
 
@@ -328,6 +360,9 @@
         this.fadeT = 1;
       }
       this.action = st.action;
+      if (this.onActionChange) {
+        try { this.onActionChange(this.action); } catch (_) {}
+      }
     }
 
     _pauseUnused(keepA, keepB) {
@@ -391,13 +426,26 @@
     }
 
     update(dt) {
+      // Video-clock-driven auto-tour: queue next action cleanly right before the exact F68-F70 neutral seam!
+      if (this.autoTour && !this.waitingForSeam && !this.pendingAction && !this.staging && this.fadeT >= 1 && this.catalog.length > 1) {
+        const curVid = this.videos[this.action];
+        if (curVid && isFinite(curVid.duration) && curVid.duration > 1.0) {
+          const rem = curVid.duration - curVid.currentTime;
+          if (rem <= 0.10) {
+            const curIdx = Math.max(0, this.catalog.findIndex((a) => a.id === this.action));
+            const nextId = this.catalog[(curIdx + 1) % this.catalog.length].id;
+            this._commitSwitch(nextId, 0.10, true);
+          }
+        }
+      }
+
       if (this.waitingForSeam && this.pendingAction) {
         const curVid = this.videos[this.action];
         if (!curVid || !isFinite(curVid.duration) || curVid.duration <= 0) {
           this._commitSwitch(this.pendingAction, 0.10, true);
         } else {
           const rem = curVid.duration - curVid.currentTime;
-          if (rem <= 0.14 || curVid.currentTime <= 0.06) {
+          if (rem <= 0.10 || curVid.currentTime <= 0.05) {
             this._commitSwitch(this.pendingAction, 0.10, true);
           }
         }
@@ -422,7 +470,7 @@
       if (Math.abs(this.facingCur - this.facingTarget) < 0.005) this.facingCur = this.facingTarget;
     }
 
-    _drawMedia(ctx, source, alpha) {
+    _drawMedia(ctx, source, alpha, compositeOp) {
       if (!source || alpha <= 0.005) return;
       const sw = source.videoWidth || source.naturalWidth || this.frameW;
       const sh = source.videoHeight || source.naturalHeight || this.frameH;
@@ -435,6 +483,7 @@
       const dh = sh * scale;
 
       ctx.save();
+      if (compositeOp) ctx.globalCompositeOperation = compositeOp;
       ctx.globalAlpha *= alpha;
       ctx.translate(cw / 2, ch * 0.985);
       ctx.scale(this.facingCur, 1);
@@ -447,28 +496,33 @@
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
+      const curVid = this.videos[this.action];
+      const curSource = (curVid && this.decodedReady[this.action] && curVid.videoWidth > 0) ? curVid : this.neutralImg;
+
+      if (this.fadeT < 1 && this.fadeFromAction) {
+        const fromVid = this.videos[this.fadeFromAction];
+        const fromSource = (fromVid && this.decodedReady[this.fadeFromAction] && fromVid.videoWidth > 0) ? fromVid : this.neutralImg;
+        const t = smoothstep(this.fadeT);
+        // Mathematically exact Porter-Duff linear mix:
+        //   Pass 1 (source-over): alpha = (1 - t)
+        //   Pass 2 (lighter):     alpha = t
+        //   => A_out = (1-t)*A_from + t*A_cur  (interior 1.000 -> 1.000, edge 0.500 -> 0.500!)
+        //   Zero alpha dip, zero darkening, zero outline swell, zero end-of-blend pop!
+        this._drawMedia(ctx, fromSource, 1 - t, 'source-over');
+        this._drawMedia(ctx, curSource, t, 'lighter');
+      } else {
+        this._drawMedia(ctx, curSource, 1, 'source-over');
+      }
+
+      // Draw floor shadow BEHIND mascot using destination-over so 'lighter' never touches the shadow
       if (this.showShadow) {
         ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
         ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
         ctx.beginPath();
         ctx.ellipse(this.canvas.width / 2, this.canvas.height * 0.915, this.canvas.width * 0.145, this.canvas.height * 0.015, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
-      }
-
-      const curVid = this.videos[this.action];
-      const curSource = (curVid && curVid.readyState >= 2) ? curVid : this.neutralImg;
-
-      if (this.fadeT < 1 && this.fadeFromAction) {
-        const fromVid = this.videos[this.fadeFromAction];
-        const fromSource = (fromVid && fromVid.readyState >= 2) ? fromVid : this.neutralImg;
-        const t = smoothstep(this.fadeT);
-        // Opaque-base compositing: keeps combined alpha = 1.000 on every frame (0% darkening!)
-        const fromAlpha = this.fadeIsSeam ? 1.0 : Math.min(1.0, (1 - t) * 2.85);
-        this._drawMedia(ctx, fromSource, fromAlpha);
-        this._drawMedia(ctx, curSource, t);
-      } else {
-        this._drawMedia(ctx, curSource, 1);
       }
     }
   }

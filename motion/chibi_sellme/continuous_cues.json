@@ -1,0 +1,91 @@
+{
+  "fps": 24,
+  "width": 480,
+  "height": 640,
+  "totalFrames": 651,
+  "durationSec": 27.125,
+  "webm": "loops_webm/chibi_sellme_continuous.webm",
+  "webmBytes": 5674432,
+  "cues": [
+    {
+      "index": 0,
+      "id": "filming",
+      "startFrame": 0,
+      "endFrame": 64,
+      "startSec": 0.0,
+      "endSec": 2.6667
+    },
+    {
+      "index": 1,
+      "id": "workout",
+      "startFrame": 64,
+      "endFrame": 128,
+      "startSec": 2.6667,
+      "endSec": 5.3333
+    },
+    {
+      "index": 2,
+      "id": "live",
+      "startFrame": 128,
+      "endFrame": 192,
+      "startSec": 5.3333,
+      "endSec": 8.0
+    },
+    {
+      "index": 3,
+      "id": "dance",
+      "startFrame": 192,
+      "endFrame": 259,
+      "startSec": 8.0,
+      "endSec": 10.7917
+    },
+    {
+      "index": 4,
+      "id": "unbox",
+      "startFrame": 259,
+      "endFrame": 325,
+      "startSec": 10.7917,
+      "endSec": 13.5417
+    },
+    {
+      "index": 5,
+      "id": "mukbang",
+      "startFrame": 325,
+      "endFrame": 389,
+      "startSec": 13.5417,
+      "endSec": 16.2083
+    },
+    {
+      "index": 6,
+      "id": "ideas",
+      "startFrame": 389,
+      "endFrame": 451,
+      "startSec": 16.2083,
+      "endSec": 18.7917
+    },
+    {
+      "index": 7,
+      "id": "hearts",
+      "startFrame": 451,
+      "endFrame": 518,
+      "startSec": 18.7917,
+      "endSec": 21.5833
+    },
+    {
+      "index": 8,
+      "id": "megaphone",
+      "startFrame": 518,
+      "endFrame": 585,
+      "startSec": 21.5833,
+      "endSec": 24.375
+    },
+    {
+      "index": 9,
+      "id": "run",
+      "startFrame": 585,
+      "endFrame": 651,
+      "startSec": 24.375,
+      "endSec": 27.125
+    }
+  ]
+}
