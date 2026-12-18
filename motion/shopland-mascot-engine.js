@@ -88,8 +88,7 @@
       this.frameW = opts.frameW || 480;
       this.frameH = opts.frameH || 640;
       this.speed = opts.speed != null ? opts.speed : 1.0;
-      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.36;
-      this.entryTrim = opts.entryTrim != null ? opts.entryTrim : 0.20;
+      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.22;
       this.switchMode = opts.switchMode || 'smart'; // 'smart' | 'seam' | 'instant'
       this.useVp9 = opts.preferWebp ? false : detectVp9AlphaSupport();
       this.showShadow = opts.showShadow !== false;
@@ -104,8 +103,10 @@
       this.pendingAction = null;
       this.waitingForSeam = false;
       this.loadingAction = null;
+      this.staging = null;
 
       this.fadeFromAction = null;
+      this.fadeIsSeam = true;
       this.fadeT = 1;
 
       this.facingTarget = 1;
@@ -246,15 +247,14 @@
           this._commitSwitch(nextAction, 0.01);
           return;
         }
-        // If switchMode is 'seam', OR current video is already in its final 0.55s wind-down back to neutral,
-        // wait cleanly for the exact Start==End seam for literal 0.0% pixel pop!
+        // Wait cleanly for the exact Start==End neutral seam when in 'seam' mode or near end of loop!
         const dur = (curVid && isFinite(curVid.duration) && curVid.duration > 0.4) ? curVid.duration : 2.96;
         const curT = curVid ? curVid.currentTime : 0;
-        const nearEnd = curT >= dur - 0.55;
+        const nearEnd = curT >= dur - 0.60;
         const nearStart = curT <= 0.14;
 
         if (nearStart) {
-          this._commitSwitch(nextAction, 0.10);
+          this._commitSwitch(nextAction, 0.10, true);
           return;
         }
         if (this.switchMode === 'seam' || nearEnd) {
@@ -262,8 +262,8 @@
           this.waitingForSeam = true;
           return;
         }
-        // Mid-action responsive switch: smooth 200ms crossfade into new action starting at t=0
-        this._commitSwitch(nextAction, this.blendDuration);
+        // Mid-action responsive switch: stage nextVid at t=0 and opaque-base blend once non-seeking
+        this._commitSwitch(nextAction, this.blendDuration, false);
       };
 
       if (nextVid.readyState >= 2) {
@@ -280,37 +280,66 @@
       }
     }
 
-    _commitSwitch(nextAction, blendSec) {
-      const prevAction = this.action;
+    _commitSwitch(nextAction, blendSec, isSeam) {
       const nextVid = this._ensureVideo(nextAction);
       nextVid.playbackRate = this.speed;
-      // In smart mode, skip the initial static neutral ramp (entryTrim) so overlapping crossfade flows continuously
-      const startOffset = (this.switchMode === 'smart' && blendSec >= 0.15) ? this.entryTrim : 0;
-      try { nextVid.currentTime = startOffset; } catch (_) {}
+      try {
+        if (nextVid.readyState >= 1 && (nextVid.currentTime > 0.04 || nextVid.ended)) {
+          nextVid.currentTime = 0;
+        }
+      } catch (_) {}
       if (!this.paused) {
         nextVid.play().catch(() => {});
       }
+      // Stage switch — do NOT swap canvas source until nextVid finishes seeking & decodes live frame!
+      this.staging = {
+        action: nextAction,
+        blendSec: blendSec,
+        isSeam: Boolean(isSeam),
+        startedAt: performance.now()
+      };
+      this.pendingAction = null;
+      this.waitingForSeam = false;
+    }
 
-      if (prevAction !== nextAction && blendSec > 0.02 && this.videos[prevAction]) {
+    _finalizeStagedSwitch() {
+      if (!this.staging) return;
+      const st = this.staging;
+      const v = this.videos[st.action];
+      const waited = performance.now() - st.startedAt;
+      const ready = Boolean(
+        v && v.readyState >= 3 && !v.seeking && v.videoWidth > 0 && (v.currentTime >= 0.008 || waited > 120)
+      );
+      const fallback = Boolean(
+        v && v.readyState >= 2 && !v.seeking && v.videoWidth > 0 && waited > 280
+      );
+      if (!ready && !fallback) return;
+
+      const prevAction = this.action;
+      this.staging = null;
+      if (prevAction !== st.action && st.blendSec > 0.02 && this.videos[prevAction]) {
         this.fadeFromAction = prevAction;
-        this.fadeDuration = blendSec;
+        this.fadeIsSeam = st.isSeam;
+        this.fadeDuration = st.blendSec;
         this.fadeT = 0;
       } else {
-        this._pauseUnused(nextAction, null);
+        this._pauseUnused(st.action, null);
         this.fadeFromAction = null;
         this.fadeT = 1;
       }
-
-      this.action = nextAction;
-      this.pendingAction = null;
-      this.waitingForSeam = false;
+      this.action = st.action;
     }
 
     _pauseUnused(keepA, keepB) {
       for (const k in this.videos) {
         if (!Object.prototype.hasOwnProperty.call(this.videos, k)) continue;
-        if (k !== keepA && k !== keepB) {
-          try { this.videos[k].pause(); } catch (_) {}
+        if (k !== keepA && k !== keepB && (!this.staging || k !== this.staging.action)) {
+          try {
+            this.videos[k].pause();
+            if (this.videos[k].readyState >= 1 && this.videos[k].currentTime > 0.02) {
+              this.videos[k].currentTime = 0;
+            }
+          } catch (_) {}
         }
       }
     }
@@ -365,13 +394,17 @@
       if (this.waitingForSeam && this.pendingAction) {
         const curVid = this.videos[this.action];
         if (!curVid || !isFinite(curVid.duration) || curVid.duration <= 0) {
-          this._commitSwitch(this.pendingAction, 0.08);
+          this._commitSwitch(this.pendingAction, 0.10, true);
         } else {
           const rem = curVid.duration - curVid.currentTime;
-          if (rem <= 0.065 || curVid.currentTime <= 0.06) {
-            this._commitSwitch(this.pendingAction, 0.07);
+          if (rem <= 0.14 || curVid.currentTime <= 0.06) {
+            this._commitSwitch(this.pendingAction, 0.10, true);
           }
         }
+      }
+
+      if (this.staging) {
+        this._finalizeStagedSwitch();
       }
 
       if (this.fadeT < 1) {
@@ -430,9 +463,10 @@
         const fromVid = this.videos[this.fadeFromAction];
         const fromSource = (fromVid && fromVid.readyState >= 2) ? fromVid : this.neutralImg;
         const t = smoothstep(this.fadeT);
-        // Slight overlap opacity boost prevents silhouette ghosting dip at 50% blend midpoint
-        this._drawMedia(ctx, fromSource, Math.min(1, (1 - t) * 1.15));
-        this._drawMedia(ctx, curSource, Math.min(1, t * 1.15));
+        // Opaque-base compositing: keeps combined alpha = 1.000 on every frame (0% darkening!)
+        const fromAlpha = this.fadeIsSeam ? 1.0 : Math.min(1.0, (1 - t) * 2.85);
+        this._drawMedia(ctx, fromSource, fromAlpha);
+        this._drawMedia(ctx, curSource, t);
       } else {
         this._drawMedia(ctx, curSource, 1);
       }

@@ -369,8 +369,7 @@
       frameH: 640,
       speed: app.speed,
       switchMode: app.switchMode,
-      blendDuration: 0.36,
-      entryTrim: 0.20
+      blendDuration: 0.22
     });
   }
 
@@ -424,7 +423,7 @@
     };
 
     if (mode === 'stress') advance();
-    app.autoTimer = setInterval(advance, 2480);
+    app.autoTimer = setInterval(advance, 2958);
     renderStaticUI();
   }
 
