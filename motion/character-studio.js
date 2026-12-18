@@ -8,11 +8,12 @@
   const cfg = window.SHOPLAND_STUDIO_CONFIG;
   if (!cfg || !window.ShopLandMascot) return;
 
-  const CHAR_ID = cfg.character; // 'lala_63' | 'olala_60'
+  const CHAR_ID = cfg.character; // 'lala_63' | 'olala_60' | 'chibi_sellme'
   const IS_LALA = CHAR_ID === 'lala_63';
-  const ACCENT = IS_LALA ? 'indigo' : 'emerald';
+  const IS_CHIBI = CHAR_ID === 'chibi_sellme';
+  const ACCENT = IS_LALA ? 'indigo' : IS_CHIBI ? 'amber' : 'emerald';
   const ASSETS_PREFIX = cfg.assetsPrefix || './motion/';
-  const CACHE_BUST = '?v=4';
+  const CACHE_BUST = '?v=5';
 
   const THEME = {
     indigo: {
@@ -42,6 +43,20 @@
       cardHover: 'hover:border-emerald-400 hover:bg-zinc-800/80',
       dlPrimary: 'bg-emerald-600 text-white hover:bg-emerald-500',
       bubbleHex: '#34d399'
+    },
+    amber: {
+      badge: 'bg-amber-600 text-white',
+      accentText: 'text-amber-300',
+      bannerBox: 'border-amber-500/35 bg-amber-950/30 text-amber-200',
+      bannerBadge: 'bg-amber-600/30 border-amber-400/40 text-amber-200',
+      activeBtn: 'bg-amber-600 text-white border-amber-400 shadow-lg shadow-amber-950/50',
+      tabActive: 'bg-amber-600 text-white border-amber-500',
+      pillActive: 'bg-amber-600 text-white',
+      primaryBtn: 'bg-amber-600 text-white border-amber-500 hover:bg-amber-500',
+      qaBtn: 'border-amber-500/40 bg-amber-950/40 text-amber-200 hover:bg-amber-900/50',
+      cardHover: 'hover:border-amber-400 hover:bg-zinc-800/80',
+      dlPrimary: 'bg-amber-600 text-white hover:bg-amber-500',
+      bubbleHex: '#fbbf24'
     }
   };
   const TH = THEME[ACCENT];
@@ -146,15 +161,66 @@
         siblingLabel: 'Open the companion mascot page:',
         siblingCta: '🟣 Open Lala AI #63 Dedicated Page (10 Animations) →'
       }
+    },
+    chibi_sellme: {
+      zh: {
+        pageTitle: 'Chibi AI（Sell Me）— 24fps 透明動畫專屬工作台 (全部 10 支動作＋靜態圖庫)',
+        title: 'Chibi AI（Sell Me）24fps 透明動畫專屬工作台',
+        subtitle: 'Sell Me 社交電商＆短影音 AI 製作人 · 直播帶貨 · 開箱吃播 · 爆款腳本｜全部 10 支 Google Flow 24fps 無縫透明影片',
+        role: 'Sell Me 社交電商＆爆款創作者 AI 助手 · 直播閃購 · 短影音 Vibes · B2C＋B2B 帶貨教練',
+        bannerText: '<b>Chibi AI（Sell Me）獨立專屬動畫頁：</b>完整升級為 <b>10 支 Google Flow Omni 1.2 Flash 真 24fps 透明影片</b>（71 幀 · 480×640 · VP9 Alpha <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> ＋ 24fps 透明 <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code>），與 Lala #63 / Olala #60 同等級零接縫規格，並完整收錄全部 Chibi 透明靜態圖、設定表與雙底色 QA 總表！',
+        bannerBadge: 'CHIBI SELL ME · 10 支 24fps 真影片＋完整圖庫',
+        tabLab: '🎬 Chibi 全部 10 支動畫測試台',
+        tabSandbox: '🌐 Sell Me 創作者直播跑動模擬',
+        tabLoops: '📦 全部 10 支影片＋靜態圖下載',
+        panelHeading: '全部 10 支 Chibi 動畫',
+        panelHint: '鍵盤 1–0 或 ← / → 快速切換',
+        sbTitle: '🌐 點擊下方任意 Sell Me 創作者情境卡 — 看 Chibi 24fps 真影片跑過去並無縫切換動作！',
+        sbSub: 'Chrome / Edge / Firefox 原生硬解透明 VP9 .webm，Safari / iOS 自動無縫降級 24fps 透明 .webp',
+        sbSite: 'Sell Me — 泰國直播帶貨＆短影音社交電商',
+        sbDefaultMsg: '點擊上方任意 Sell Me 情境卡，看 Chibi 以 24fps 真影片跑過去無縫切換爆款動作！',
+        dlHeading: '📦 Chibi AI（Sell Me）完整透明影片與靜態圖包（10 支 .webm ＋ 10 支 .webp ＋ 全部靜態圖與設定表）',
+        dlSub: '統一 480×640 裁切座標（71 幀 @ 24fps，2.96 秒無縫循環），另附白蘭地暖棕 #8D460E 與純黑 #09090b 雙 QA 驗收總表。',
+        loopHeading: '🟠 Chibi AI（Sell Me）10 支 24fps 透明無縫影片',
+        dlHubBtn: '⬇️ Chibi 基準圖 (.png)',
+        dlQaBtn: '🔍 Chibi 暖棕/黑底 QA',
+        siblingLabel: '切換至其他角色專屬頁：',
+        siblingCta: '🟣 前往 Lala AI #63 專屬動畫頁（10 支動作）→'
+      },
+      en: {
+        pageTitle: 'Chibi AI (Sell Me) — 24fps Transparent Motion Studio (All 10 Animations & Stills)',
+        title: 'Chibi AI (Sell Me) 24fps Transparent Motion Studio',
+        subtitle: 'Sell Me Social Commerce & Viral Creator Producer · LIVE Drops · Unboxing & Mukbang | All 10 Google Flow 24fps Loops',
+        role: 'Sell Me Viral Creator AI Producer · Thai LIVE Flash Drops · Vibes Short Video · B2C + B2B Commerce',
+        bannerText: '<b>Dedicated Chibi AI (Sell Me) Page:</b> Upgraded to <b>10 real Google Flow Omni 1.2 Flash 24fps transparent video loops</b> (71 frames · 480×640 · VP9 Alpha <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> + 24fps <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code>) matching Lala #63 &amp; Olala #60 zero-pop quality, plus all Chibi pose stills, sprite sheets &amp; Cognac/Black QA proofs!',
+        bannerBadge: 'CHIBI SELL ME · 10 × 24FPS LOOPS + FULL STILLS',
+        tabLab: '🎬 All 10 Chibi Animations Lab',
+        tabSandbox: '🌐 Sell Me Creator Live Sandbox',
+        tabLoops: '📦 Download All 10 Videos & Stills',
+        panelHeading: 'All 10 Chibi Animations',
+        panelHint: 'Keys 1–0 or ← / → to switch',
+        sbTitle: '🌐 Click any Sell Me creator scenario — watch Chibi sprint over seamlessly in 24fps transparent video!',
+        sbSub: 'Native VP9 Alpha .webm on Chrome/Edge/Firefox with automatic 24fps transparent .webp fallback on Safari/iOS',
+        sbSite: 'Sell Me — Thai LIVE Shopping & Viral Vibes Commerce',
+        sbDefaultMsg: 'Click any scenario card above to watch Chibi sprint over and switch viral actions smoothly in 24fps!',
+        dlHeading: '📦 Chibi AI (Sell Me) Production Video & Stills Pack (10 VP9 .webm + 10 24fps .webp + All Stills & Sheets)',
+        dlSub: 'Unified 480×640 framing (71 frames @ 24fps, 2.96s seamless loops) plus decoded Cognac #8D460E & Black #09090b QA proofs.',
+        loopHeading: '🟠 Chibi AI (Sell Me) — All 10 True 24fps Transparent Video Loops',
+        dlHubBtn: '⬇️ Chibi Neutral (.png)',
+        dlQaBtn: '🔍 Chibi QA Proof',
+        siblingLabel: 'Open companion mascot pages:',
+        siblingCta: '🟣 Open Lala AI #63 Dedicated Page (10 Animations) →'
+      }
     }
   };
 
   const COMMON_I18N = {
     zh: {
       navPicker: '← 143 選角庫',
-      navHub: '🎬 雙頁入口',
+      navHub: '🎬 3角色入口',
       navLala: '🟣 Lala #63',
       navOlala: '🟢 Olala #60',
+      navChibi: '🟠 Chibi (Sell Me)',
       tourOff: '▶ 依序連播 1→10',
       tourOn: '⏹ 停止依序連播',
       stressOff: '🔥 隨機換動作壓測',
@@ -166,6 +232,7 @@
       flipBtn: '↔ 平滑轉身',
       speedLabel: '速度',
       bgBlack: '純黑',
+      bgCognac: '暖棕',
       bgChecker: '透明格',
       bgWhite: '純白',
       prevBtn: '◀ 上一支',
@@ -181,6 +248,7 @@
       navHub: '🎬 Split Hub',
       navLala: '🟣 Lala #63',
       navOlala: '🟢 Olala #60',
+      navChibi: '🟠 Chibi',
       tourOff: '▶ Auto-Play 1→10',
       tourOn: '⏹ Stop 1→10 Tour',
       stressOff: '🔥 Random Stress Test',
@@ -192,6 +260,7 @@
       flipBtn: '↔ Smooth Turn',
       speedLabel: 'Speed',
       bgBlack: 'Black',
+      bgCognac: 'Cognac',
       bgChecker: 'Alpha',
       bgWhite: 'White',
       prevBtn: '◀ Prev',
@@ -220,6 +289,14 @@
       { targetX: 14, move: 'walk', action: 'design',   zh: '🎨 一鍵換膚店面', en: '🎨 Store Themes',  msgZh: '精品風、咖啡廳風或動漫風？畫筆一點馬上幫你的小店換新裝！',   msgEn: 'Luxury, Café, or Anime? One brush tap updates your store!' },
       { targetX: 44, move: 'walk', action: 'talk',     zh: '🎧 耳麥 GTM 指導',en: '🎧 GTM Advisor',   msgZh: '根據市場熱搜 Top 10 數據，建議先從混箱體驗組切入新加坡買家！',msgEn: 'Based on Top 10 search trends, launch mix-cartons for ASEAN!' },
       { targetX: 68, move: 'run',  action: 'launch',   zh: '🚀 60秒商店上線', en: '🚀 Live in 60s!',  msgZh: '不到 60 秒商店正式開張！火箭升空迎接零售與 B2B 批發大單！',  msgEn: 'Store is LIVE in under 60 seconds! Ready for B2B orders!' }
+    ],
+    chibi_sellme: [
+      { targetX: 8,  move: 'run', action: 'filming',   zh: '🎬 環燈自拍拍片', en: '🎬 Ring-Light Reel', msgZh: '補光燈就位！3 秒爆款開場白已寫好，準備開拍 Sell Me 短影音！', msgEn: 'Ring light ready! 3-sec viral hook locked — rolling Vibes reel!' },
+      { targetX: 40, move: 'run', action: 'live',      zh: '📡 泰國直播帶貨', en: '📡 Thai LIVE Drop',  msgZh: '泰國網紅直播開播中！限時閃購價立省 27%，點購物袋立刻搶！',     msgEn: 'Thai influencer LIVE is ON AIR! Flash-drop price active — tap bag!' },
+      { targetX: 68, move: 'run', action: 'unbox',     zh: '🎁 驚喜開箱測評', en: '🎁 Viral Unbox',     msgZh: '開箱星光閃耀！已自動掛上創作者分潤商品卡，觀眾一鍵下單！',     msgEn: 'Unboxing magic! Affiliate SKU tagged — viewers buy in 1 tap!' },
+      { targetX: 14, move: 'run', action: 'mukbang',   zh: '🍜 起司拉麵吃播', en: '🍜 Ramen Mukbang',   msgZh: '香濃起司拉麵熱騰騰開吃！B2C 單包嚐鮮、B2B 整箱批發同步熱賣！', msgEn: 'Steaming cheese ramen live! Retail singles & B2B cartons flying!' },
+      { targetX: 44, move: 'run', action: 'ideas',     zh: '💡 爆紅腳本靈感', en: '💡 Viral AI Hook',   msgZh: '靈感燈泡亮了！這支 15 秒反轉腳本最容易衝上 Going Viral 榜首！', msgEn: 'Eureka! This 15-sec hook script is built to hit #1 Going Viral!' },
+      { targetX: 68, move: 'run', action: 'megaphone', zh: '📣 閃購大聲公衝單',en: '📣 Flash-Sale Hype', msgZh: '最後 60 秒閃購倒數！全場狂刷愛心、訂單爆衝中！',               msgEn: 'Final 60-sec flash countdown! Hearts surging & orders flying!' }
     ]
   };
 
@@ -243,14 +320,15 @@
 
   function initBg() {
     const b = getParam('bg');
-    return (b === 'black' || b === 'checker' || b === 'white') ? b : 'black';
+    if (b === 'black' || b === 'cognac' || b === 'checker' || b === 'white') return b;
+    return IS_CHIBI ? 'cognac' : 'black';
   }
 
   function initAction() {
     const a = getParam('action');
     if (a && CATALOG.some((x) => x.id === a)) return a;
     if (cfg.defaultAction && CATALOG.some((x) => x.id === cfg.defaultAction)) return cfg.defaultAction;
-    return 'idle';
+    return (CATALOG[0] && CATALOG[0].id) ? CATALOG[0].id : 'idle';
   }
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -291,7 +369,8 @@
       frameH: 640,
       speed: app.speed,
       switchMode: app.switchMode,
-      blendDuration: 0.20
+      blendDuration: 0.36,
+      entryTrim: 0.20
     });
   }
 
@@ -345,7 +424,7 @@
     };
 
     if (mode === 'stress') advance();
-    app.autoTimer = setInterval(advance, 3000);
+    app.autoTimer = setInterval(advance, 2480);
     renderStaticUI();
   }
 
@@ -412,7 +491,7 @@
   function renderSandboxUI() {
     const L = tChar();
     document.getElementById('sbSiteName').textContent = L.sbSite;
-    document.getElementById('sbBubbleName').textContent = IS_LALA ? 'Lala AI (#63)' : 'Olala AI (#60)';
+    document.getElementById('sbBubbleName').textContent = IS_LALA ? 'Lala AI (#63)' : IS_CHIBI ? 'Chibi AI (Sell Me)' : 'Olala AI (#60)';
     document.getElementById('sbBubbleMsg').textContent = app.lang === 'zh' ? app.sbMsgZh : app.sbMsgEn;
     document.getElementById('sbBubble').style.borderColor = TH.bubbleHex;
 
@@ -454,12 +533,14 @@
     const C = tCommon();
     const useVp9 = window.ShopLandMascot.supportsVp9Alpha();
     const supportsNativeLazy = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
-    const neutralFile = IS_LALA ? 'Lala_63_neutral_480x640.png' : 'Olala_60_neutral_480x640.png';
+    const neutralFile = IS_LALA ? 'Lala_63_neutral_480x640.png' : IS_CHIBI ? 'Chibi_SellMe_neutral_480x640.png' : 'Olala_60_neutral_480x640.png';
 
     document.getElementById('engineDownloadWrap').innerHTML = `
       <a href="${ASSETS_PREFIX}shopland-mascot-engine.js${CACHE_BUST}" download="shopland-mascot-engine.js" class="px-3 py-1.5 rounded-lg font-bold ${TH.dlPrimary}">${C.dlEngineBtn}</a>
       <a href="${ASSETS_PREFIX}${CHAR_ID}/frames/hub_neutral.png${CACHE_BUST}" download="${neutralFile}" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">${L.dlHubBtn}</a>
       <a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_${CHAR_ID}.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border ${TH.qaBtn}">${L.dlQaBtn}</a>
+      ${IS_CHIBI ? `<a href="${ASSETS_PREFIX}video_v3/qa_proofs/MASTER_QA_chibi_sellme_cognac.png${CACHE_BUST}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-amber-500/40 bg-[#8D460E]/60 text-amber-100 hover:bg-[#8D460E]">🎨 Cognac QA</a>` : ''}
+      ${IS_CHIBI ? `<a href="${ASSETS_PREFIX}video_v3/anchors/chibi_sellme_anchor_9x16_greenscreen.png${CACHE_BUST}" download="chibi_sellme_anchor_9x16_greenscreen.png" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:bg-zinc-800">⬇️ 9:16 Anchor</a>` : ''}
     `;
 
     const posterUrl = `${ASSETS_PREFIX}${CHAR_ID}/frames/hub_neutral.png${CACHE_BUST}`;
@@ -502,6 +583,8 @@
     document.getElementById('uiNavHub').textContent = C.navHub;
     document.getElementById('uiNavLala').textContent = C.navLala;
     document.getElementById('uiNavOlala').textContent = C.navOlala;
+    const navChibiEl = document.getElementById('uiNavChibi');
+    if (navChibiEl) navChibiEl.textContent = C.navChibi;
 
     document.getElementById('uiTabLab').textContent = L.tabLab;
     document.getElementById('uiTabSandbox').textContent = L.tabSandbox;
@@ -512,6 +595,8 @@
     document.getElementById('btnFlipFacing').textContent = C.flipBtn;
     document.getElementById('uiSpeedLabel').textContent = C.speedLabel;
     document.getElementById('uiBgBlack').textContent = C.bgBlack;
+    const bgCogEl = document.getElementById('uiBgCognac');
+    if (bgCogEl) bgCogEl.textContent = C.bgCognac;
     document.getElementById('uiBgChecker').textContent = C.bgChecker;
     document.getElementById('uiBgWhite').textContent = C.bgWhite;
 
@@ -573,8 +658,8 @@
       b.className = `bg-btn px-2 py-1 rounded-md cursor-pointer font-semibold ${active ? TH.pillActive : 'text-zinc-400 hover:text-white'}`;
     });
     document.querySelectorAll('.stage-wrap').forEach((el) => {
-      el.classList.remove('bg-[#09090b]', 'bg-checker', 'bg-white');
-      el.classList.add(app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : 'bg-[#09090b]');
+      el.classList.remove('bg-[#09090b]', 'bg-[#8D460E]', 'bg-checker', 'bg-white');
+      el.classList.add(app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : app.bg === 'cognac' ? 'bg-[#8D460E]' : 'bg-[#09090b]');
     });
 
     renderActionButtons();
@@ -717,7 +802,7 @@
   (async function boot() {
     const startAction = initAction();
     mascot = makeMascot('mascotCanvas', startAction);
-    sbMascot = makeMascot('sbCanvas', 'idle');
+    sbMascot = makeMascot('sbCanvas', IS_CHIBI ? 'filming' : 'idle');
     renderStaticUI();
     await Promise.all([mascot.ready, sbMascot.ready]);
     if (!app.paused) {

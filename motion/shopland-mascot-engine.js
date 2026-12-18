@@ -41,6 +41,18 @@
       { id: 'pricing',   mode: 'hub',   zh: '8. 三階批發智能定價', en: '8. 3-Tier B2B Pricing',     useZh: '雙手展示成長圖表與三階批發價', useEn: 'Growth chart & B2B tier pricing' },
       { id: 'design',    mode: 'hub',   zh: '9. 一鍵換膚店面設計', en: '9. 1-Click Theme Design',   useZh: '掌心托起小店＋畫筆一鍵換風格', useEn: 'Mini shop & theme brush design' },
       { id: 'launch',    mode: 'hub',   zh: '10. 開店成功火箭慶祝',en: '10. Store Live Rocket!',    useZh: '雙手歡呼跳躍＋火箭升空慶祝',  useEn: 'Store live rocket jump!' }
+    ],
+    chibi_sellme: [
+      { id: 'filming',   mode: 'hub',   zh: '1. 自拍環燈拍爆款',   en: '1. Filming Viral Video',    useZh: '舉補光燈自拍桿眨眼比 YA 拍短影音', useEn: 'Ring-light selfie wink & peace sign' },
+      { id: 'workout',   mode: 'cycle', zh: '2. 活力健身啞鈴跳',   en: '2. Kawaii Workout',         useZh: '粉紅髮帶＋水藍啞鈴側步律動',     useEn: 'Pink headband & blue dumbbell lunge' },
+      { id: 'live',      mode: 'hub',   zh: '3. 泰國直播帶貨主持', en: '3. Thai LIVE Host',         useZh: '手持麥克風熱情介紹限時閃購',     useEn: 'Studio mic hosting & flash-deal CTA' },
+      { id: 'dance',     mode: 'cycle', zh: '4. TikTok 爆紅熱舞',  en: '4. Viral TikTok Dance',     useZh: '超可愛流行舞步＋輕盈跳躍律動',   useEn: 'Upbeat viral pop dance & mid-air hop' },
+      { id: 'unbox',     mode: 'hub',   zh: '5. 驚喜開箱星光秀',   en: '5. Gift Box Unbox',         useZh: '打開牛皮禮盒閃耀金色驚喜星芒',   useEn: 'Kraft gift box reveal & gold sparkles' },
+      { id: 'mukbang',   mode: 'hub',   zh: '6. 熱騰騰拉麵吃播',   en: '6. Ramen Mukbang',          useZh: '捧陶瓷碗筷子夾起香濃起司拉麵',   useEn: 'Steaming ramen bowl & chopsticks lift' },
+      { id: 'ideas',     mode: 'hub',   zh: '7. AI 爆款腳本靈感',  en: '7. Viral Hook Eureka',      useZh: '手指舉起點亮金色燈泡想出爆紅金句', useEn: 'Glowing golden lightbulb hook eureka' },
+      { id: 'hearts',    mode: 'hub',   zh: '8. 雙手愛心刷爆讚',   en: '8. Send Viral Hearts',      useZh: '雙手比大愛心眨眼飄出粉紅愛心',   useEn: 'Two-hand heart wink & coral hearts' },
+      { id: 'megaphone', mode: 'hub',   zh: '9. 大聲公閃購應援跳', en: '9. Flash-Sale Hype',        useZh: '拿大聲公跳躍歡呼催單限時優惠',   useEn: 'Mid-air cheer jump with megaphone' },
+      { id: 'run',       mode: 'cycle', zh: '10. 衝榜爆紅全力跑',  en: '10. Trending Sprint',       useZh: '活力小跑步招手帶觀眾衝向熱門區', useEn: 'Energetic high-step sprint & wave' }
     ]
   };
 
@@ -76,7 +88,8 @@
       this.frameW = opts.frameW || 480;
       this.frameH = opts.frameH || 640;
       this.speed = opts.speed != null ? opts.speed : 1.0;
-      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.20;
+      this.blendDuration = opts.blendDuration != null ? opts.blendDuration : 0.36;
+      this.entryTrim = opts.entryTrim != null ? opts.entryTrim : 0.20;
       this.switchMode = opts.switchMode || 'smart'; // 'smart' | 'seam' | 'instant'
       this.useVp9 = opts.preferWebp ? false : detectVp9AlphaSupport();
       this.showShadow = opts.showShadow !== false;
@@ -86,7 +99,8 @@
       this.neutralImg = null;
 
       const requestedInit = opts.initialAction;
-      this.action = (requestedInit && this.catalog.some((a) => a.id === requestedInit)) ? requestedInit : 'idle';
+      const fallbackAction = (this.catalog[0] && this.catalog[0].id) ? this.catalog[0].id : 'idle';
+      this.action = (requestedInit && this.catalog.some((a) => a.id === requestedInit)) ? requestedInit : fallbackAction;
       this.pendingAction = null;
       this.waitingForSeam = false;
       this.loadingAction = null;
@@ -270,7 +284,9 @@
       const prevAction = this.action;
       const nextVid = this._ensureVideo(nextAction);
       nextVid.playbackRate = this.speed;
-      try { nextVid.currentTime = 0; } catch (_) {}
+      // In smart mode, skip the initial static neutral ramp (entryTrim) so overlapping crossfade flows continuously
+      const startOffset = (this.switchMode === 'smart' && blendSec >= 0.15) ? this.entryTrim : 0;
+      try { nextVid.currentTime = startOffset; } catch (_) {}
       if (!this.paused) {
         nextVid.play().catch(() => {});
       }
@@ -414,8 +430,9 @@
         const fromVid = this.videos[this.fadeFromAction];
         const fromSource = (fromVid && fromVid.readyState >= 2) ? fromVid : this.neutralImg;
         const t = smoothstep(this.fadeT);
-        this._drawMedia(ctx, fromSource, 1 - t);
-        this._drawMedia(ctx, curSource, t);
+        // Slight overlap opacity boost prevents silhouette ghosting dip at 50% blend midpoint
+        this._drawMedia(ctx, fromSource, Math.min(1, (1 - t) * 1.15));
+        this._drawMedia(ctx, curSource, Math.min(1, t * 1.15));
       } else {
         this._drawMedia(ctx, curSource, 1);
       }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- build:motion-v3-split-hub -->
-  <title>ShopLand AI Motion Studio v3 — Split Character Pages (Lala #63 &amp; Olala #60)</title>
+  <!-- build:motion-v3-split-hub-3char -->
+  <title>ShopLand &amp; Sell Me AI Motion Studio v3 — Lala #63, Olala #60 &amp; Chibi AI (All 30 24fps Clips &amp; Stills)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ShopLand AI Motion Studio v3 — Lala #63 & Olala #60 Dedicated Pages" />
-  <meta property="og:description" content="Choose between dedicated 24fps transparent motion studio pages for Lala AI (#63) and Olala AI (#60) — 10 animations each." />
+  <meta property="og:title" content="ShopLand & Sell Me AI Motion Studio v3 — Lala #63, Olala #60 & Chibi AI" />
+  <meta property="og:description" content="30 true 24fps transparent VP9 WebM & animated WebP loops across Lala AI #63, Olala AI #60, and Sell Me Chibi AI, plus all Chibi stills, sprite sheets, and QA proofs." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html, body { background-color: #09090b; color: #f4f4f5; margin: 0; padding: 0; }
@@ -22,6 +22,13 @@
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
+    #lightbox {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(9, 9, 11, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img, #lightbox video { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 10px; }
   </style>
 </head>
 <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
@@ -29,18 +36,20 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">SHOPLAND MOTION v3</span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white tracking-wide">MOTION STUDIO v3</span>
           <h1 id="uiTitle" class="text-base sm:text-lg font-bold tracking-tight text-white truncate"></h1>
         </div>
         <p id="uiSubtitle" class="text-xs text-zinc-400 mt-0.5"></p>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
-        <a id="uiNavLala" href="./lala.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition">🟣 Lala #63</a>
-        <a id="uiNavOlala" href="./olala.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition">🟢 Olala #60</a>
+        <a id="uiNavLala" href="./lala.html" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition">🟣 Lala #63</a>
+        <a id="uiNavOlala" href="./olala.html" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition">🟢 Olala #60</a>
+        <a id="uiNavChibi" href="./chibi.html" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-500 transition">🟠 Chibi (Sell Me)</a>
         <a id="uiNavPicker" href="./index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">← 143 Picker</a>
         <div class="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 text-xs">
           <button data-bg="black" id="uiBgBlack" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
+          <button data-bg="cognac" id="uiBgCognac" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
           <button data-bg="checker" id="uiBgChecker" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
           <button data-bg="white" id="uiBgWhite" type="button" class="bg-btn px-2 py-1 rounded-md cursor-pointer"></button>
         </div>
@@ -52,27 +61,28 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 pb-16 space-y-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 pb-20 space-y-8">
     <div class="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 px-4 py-3 text-xs text-indigo-200 flex flex-wrap items-center justify-between gap-2">
       <div id="uiBannerText" class="leading-relaxed"></div>
       <span id="uiBannerBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-semibold"></span>
     </div>
 
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <!-- 3-CHARACTER SPLIT MOTION STUDIO HUB -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <!-- PAGE 1: LALA AI #63 -->
       <article class="rounded-2xl border border-zinc-800 hover:border-indigo-500/60 bg-zinc-900/90 overflow-hidden flex flex-col transition">
-        <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2">
+        <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">PAGE 1 · LALA AI #63</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">PAGE 1 · LALA #63</span>
               <span id="uiLalaTag" class="text-xs font-semibold text-indigo-300"></span>
             </div>
-            <p id="uiLalaRole" class="text-xs text-zinc-400 mt-1"></p>
+            <p id="uiLalaRole" class="text-xs text-zinc-400 mt-1 line-clamp-2"></p>
           </div>
-          <span id="lalaMeter" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
+          <span id="lalaMeter" class="shrink-0 text-[11px] font-mono px-2 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <a href="./lala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[400px] p-4 overflow-hidden">
+        <a href="./lala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[300px] sm:h-[340px] p-4 overflow-hidden">
           <canvas id="lalaCanvas" width="480" height="640" class="max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"></canvas>
         </a>
 
@@ -82,28 +92,28 @@
             <div id="lalaQuickLinks" class="grid grid-cols-2 gap-1.5"></div>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center gap-2">
-            <a id="uiLalaOpenBtn" href="./lala.html" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-950/50 transition"></a>
-            <a id="uiLalaSandboxBtn" href="./lala.html?view=sandbox" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
-            <a id="uiLalaDlBtn" href="./lala.html?view=loops" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+          <div class="pt-2 flex flex-wrap items-center gap-1.5">
+            <a id="uiLalaOpenBtn" href="./lala.html" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-950/50 transition"></a>
+            <a id="uiLalaSandboxBtn" href="./lala.html?view=sandbox" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiLalaDlBtn" href="./lala.html?view=loops" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
           </div>
         </div>
       </article>
 
       <!-- PAGE 2: OLALA AI #60 -->
       <article class="rounded-2xl border border-zinc-800 hover:border-emerald-500/60 bg-zinc-900/90 overflow-hidden flex flex-col transition">
-        <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between gap-2">
+        <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">PAGE 2 · OLALA AI #60</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">PAGE 2 · OLALA #60</span>
               <span id="uiOlalaTag" class="text-xs font-semibold text-emerald-300"></span>
             </div>
-            <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-1"></p>
+            <p id="uiOlalaRole" class="text-xs text-zinc-400 mt-1 line-clamp-2"></p>
           </div>
-          <span id="olalaMeter" class="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
+          <span id="olalaMeter" class="shrink-0 text-[11px] font-mono px-2 py-1 rounded bg-zinc-950 border border-zinc-800 text-emerald-400">24fps VP9</span>
         </div>
 
-        <a href="./olala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[340px] sm:h-[400px] p-4 overflow-hidden">
+        <a href="./olala.html" class="stage-wrap group relative flex items-center justify-center bg-[#09090b] h-[300px] sm:h-[340px] p-4 overflow-hidden">
           <canvas id="olalaCanvas" width="480" height="640" class="max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"></canvas>
         </a>
 
@@ -113,72 +123,303 @@
             <div id="olalaQuickLinks" class="grid grid-cols-2 gap-1.5"></div>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center gap-2">
-            <a id="uiOlalaOpenBtn" href="./olala.html" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold text-center bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition"></a>
-            <a id="uiOlalaSandboxBtn" href="./olala.html?view=sandbox" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
-            <a id="uiOlalaDlBtn" href="./olala.html?view=loops" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+          <div class="pt-2 flex flex-wrap items-center gap-1.5">
+            <a id="uiOlalaOpenBtn" href="./olala.html" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition"></a>
+            <a id="uiOlalaSandboxBtn" href="./olala.html?view=sandbox" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiOlalaDlBtn" href="./olala.html?view=loops" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PAGE 3: CHIBI AI (SELL ME) -->
+      <article class="rounded-2xl border border-amber-500/45 hover:border-amber-400 bg-zinc-900/90 overflow-hidden flex flex-col transition shadow-lg shadow-amber-950/30">
+        <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">PAGE 3 · CHIBI AI</span>
+              <span id="uiChibiTag" class="text-xs font-semibold text-amber-300"></span>
+            </div>
+            <p id="uiChibiRole" class="text-xs text-zinc-400 mt-1 line-clamp-2"></p>
+          </div>
+          <span id="chibiMeter" class="shrink-0 text-[11px] font-mono px-2 py-1 rounded bg-zinc-950 border border-amber-500/40 text-amber-300">24fps VP9</span>
+        </div>
+
+        <a href="./chibi.html" class="stage-wrap chibi-stage group relative flex items-center justify-center bg-[#8D460E] h-[300px] sm:h-[340px] p-4 overflow-hidden">
+          <canvas id="chibiCanvas" width="480" height="640" class="max-h-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"></canvas>
+        </a>
+
+        <div class="p-4 border-t border-zinc-800 bg-zinc-950/70 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div id="uiChibiJumpLabel" class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/80"></div>
+            <div id="chibiQuickLinks" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-1.5">
+            <a id="uiChibiOpenBtn" href="./chibi.html" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center bg-amber-600 text-white hover:bg-amber-500 shadow-lg shadow-amber-950/50 transition"></a>
+            <a id="uiChibiSandboxBtn" href="./chibi.html?view=sandbox" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
+            <a id="uiChibiDlBtn" href="./chibi.html?view=loops" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition"></a>
           </div>
         </div>
       </article>
     </section>
+
+    <!-- COMPLETE CHIBI SHOWCASE RIGHT ON MOTION.HTML (ALL 10 24FPS CLIPS + STILLS + SHEETS + QA) -->
+    <section id="chibiEverything" class="space-y-6 pt-4 border-t border-amber-500/25">
+      <div class="rounded-2xl border border-amber-500/35 bg-gradient-to-r from-[#8D460E]/45 via-amber-950/35 to-zinc-900/90 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-[#2E1304]">SELL ME CHIBI AI · COMPLETE PACK</span>
+            <h2 id="uiChibiAllHeading" class="text-base sm:text-lg font-extrabold text-amber-200"></h2>
+          </div>
+          <p id="uiChibiAllSub" class="text-xs text-amber-100/80 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="chibiFmtToggle" type="button" class="px-3 py-1.5 rounded-lg font-bold border border-amber-400/50 bg-amber-600/30 text-amber-100 hover:bg-amber-600 cursor-pointer transition">Format: 24fps WebM</button>
+          <a href="./chibi.html" class="px-3 py-1.5 rounded-lg font-bold bg-amber-600 text-white hover:bg-amber-500 transition">🎬 Open Full Chibi Lab →</a>
+          <a href="./motion/video_v3/qa_proofs/MASTER_QA_chibi_sellme_cognac.png?v=5" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-amber-500/40 bg-[#8D460E]/70 text-amber-100 hover:bg-[#8D460E] transition">🔍 Cognac QA</a>
+          <a href="./motion/video_v3/qa_proofs/MASTER_QA_chibi_sellme.png?v=5" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 transition">🔍 Black QA</a>
+        </div>
+      </div>
+
+      <!-- 1. ALL 10 LIVE 24FPS TRANSPARENT CHIBI LOOPS -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 id="uiChibiClipsTitle" class="text-sm font-bold text-amber-300"></h3>
+          <span class="text-[11px] font-mono text-zinc-400">480×640 · 71 frames @ 24fps (2.96s) · Click any clip to zoom</span>
+        </div>
+        <div id="chibiClipsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- 2. ALL 13 CHIBI TRANSPARENT STILLS & HERO CUTOUTS -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 id="uiChibiStillsTitle" class="text-sm font-bold text-amber-300"></h3>
+          <span class="text-[11px] font-mono text-zinc-400">Transparent PNGs + 9:16 #00FF00 Flow Anchor</span>
+        </div>
+        <div id="chibiStillsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3"></div>
+      </div>
+
+      <!-- 3. ALL CHIBI SPRITE SHEETS, CONTACT PREVIEWS & QA PROOFS -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 id="uiChibiSheetsTitle" class="text-sm font-bold text-amber-300"></h3>
+          <span class="text-[11px] font-mono text-zinc-400">High-res Sheets &amp; Decoded VP9 QA Proofs · Click to inspect</span>
+        </div>
+        <div id="chibiSheetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
   </main>
 
-  <script src="./motion/shopland-mascot-engine.js?v=4"></script>
+  <div id="lightbox">
+    <button id="lbClose" type="button" class="fixed top-5 right-6 w-10 h-10 rounded-full bg-amber-500 text-[#2E1304] font-black text-xl cursor-pointer">&times;</button>
+    <div id="lbMedia"></div>
+    <div id="lbCaption" class="text-sm font-bold text-amber-300 text-center"></div>
+  </div>
+
+  <script src="./motion/shopland-mascot-engine.js?v=5"></script>
   <script>
     const ASSETS_PREFIX = './motion/';
+    const CACHE_BUST = '?v=5';
     const I18N = {
       zh: {
-        title: 'ShopLand AI 24fps 動畫雙獨立工作台入口（Lala #63 × Olala #60）',
-        subtitle: '已拆分為 2 個獨立專屬頁面：Page 1 為 Lala AI #63 完整 10 支動畫、Page 2 為 Olala AI #60 完整 10 支動畫',
-        navLala: '🟣 進入 Lala #63 專屬頁',
-        navOlala: '🟢 進入 Olala #60 專屬頁',
+        title: 'AI 24fps 動畫三角色工作台入口（Lala #63 × Olala #60 × Chibi AI）',
+        subtitle: '完整收錄 3 大 AI 助手（各 10 支 Google Flow 24fps 無縫透明影片，共 30 支）與 Sell Me Chibi 全部靜態圖、設定表與 QA 總表',
+        navLala: '🟣 Lala #63',
+        navOlala: '🟢 Olala #60',
+        navChibi: '🟠 Chibi (Sell Me)',
         navPicker: '← 143 選角庫',
-        bgBlack: '純黑', bgChecker: '透明格', bgWhite: '純白',
-        bannerText: '<b>雙角色獨立頁面架構：</b>點擊下方任一角色卡片或動作按鈕，即可進入專屬的 24fps 透明動畫工作台（含完整 10 支動作測試台、網頁跑動模擬與 <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> / <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code> 下載）。',
-        bannerBadge: '2 個獨立專屬頁 · 共 20 支 24fps 影片',
-        lalaTag: '10 支買家＆LINE 專屬動畫',
-        lalaRole: '買家購物＆LINE 客服 · 防詐阻擋 · 古董估價 · B2B 混箱批發教練',
+        bgBlack: '純黑', bgCognac: '暖棕', bgChecker: '透明格', bgWhite: '純白',
+        bannerText: '<b>三角色獨立 24fps 動畫工作室：</b>上方可直達 <b>Lala #63</b>、<b>Olala #60</b> 與全新 <b>Sell Me Chibi AI</b> 獨立工作台（皆支援平滑無縫銜接與網頁模擬），下方直接完整瀏覽與下載 <b>Chibi AI 全部 10 支 24fps 影片、靜態圖與設定表</b>。',
+        bannerBadge: '3 個獨立專屬頁 · 共 30 支 24fps 影片',
+        lalaTag: '10 支買家＆LINE 動畫',
+        lalaRole: '買家購物＆LINE 客服 · 防詐阻擋 · 古董估價 · B2B 批發教練',
         lalaJump: '快速直達 Lala #63 任一動畫（10 支）',
-        lalaOpen: '🟣 開啟 Lala AI #63 獨立專屬頁 →',
-        olalaTag: '10 支賣家＆極速開店專屬動畫',
-        olalaRole: '60 秒極速開店 · PDF 型錄自動建檔 · 三階批發定價 · 一鍵換膚店面設計',
+        lalaOpen: '🟣 開啟 Lala #63 專屬頁 →',
+        olalaTag: '10 支賣家＆開店動畫',
+        olalaRole: '60 秒極速開店 · PDF 建檔 · 三階批發定價 · 一鍵換膚設計',
         olalaJump: '快速直達 Olala #60 任一動畫（10 支）',
-        olalaOpen: '🟢 開啟 Olala AI #60 獨立專屬頁 →',
-        sandboxBtn: '🌐 網頁模擬',
-        dlBtn: '📦 影片下載'
+        olalaOpen: '🟢 開啟 Olala #60 專屬頁 →',
+        chibiTag: '10 支 Sell Me 爆款動畫',
+        chibiRole: 'Sell Me 社交電商＆短影音 AI 製作人 · 直播閃購 · 開箱吃播 · 爆款腳本',
+        chibiJump: '快速直達 Chibi 任一動畫（10 支）',
+        chibiOpen: '🟠 開啟 Chibi 專屬頁 →',
+        chibiAllHeading: 'Chibi AI（Sell Me）完整動畫、靜態圖與設定表大全',
+        chibiAllSub: '與 Lala #63 / Olala #60 同等級 Google Flow Omni 1.2 Flash 真 24fps 透明循環影片（10 支 .webm + 10 支 .webp）＋ 全部 Chibi 透明靜態圖、9:16 綠幕基準圖與雙底色 QA 總表。',
+        chibiClipsTitle: '🎬 1. Chibi AI — 全部 10 支 24fps 透明動畫影片（VP9 WebM + Safari WebP）',
+        chibiStillsTitle: '🖼️ 2. Chibi AI — 全部 14 張透明姿勢靜態圖、頭像與 9:16 綠幕基準圖',
+        chibiSheetsTitle: '📋 3. Chibi AI — 設定原圖表、介面預覽與解碼 QA 總表（7 張）',
+        sandboxBtn: '🌐 模擬',
+        dlBtn: '📦 下載'
       },
       en: {
-        title: 'ShopLand AI 24fps Motion Studio — 2 Dedicated Character Pages',
-        subtitle: 'Split into 2 standalone pages: Page 1 for Lala AI #63 (all 10 animations) & Page 2 for Olala AI #60 (all 10 animations)',
-        navLala: '🟣 Open Lala #63 Page',
-        navOlala: '🟢 Open Olala #60 Page',
+        title: 'AI 24fps Motion Studio v3 — Lala #63, Olala #60 & Sell Me Chibi AI',
+        subtitle: '3 dedicated 24fps transparent studios (30 Google Flow loops total) plus the complete Sell Me Chibi animations, stills, sprite sheets & QA archive',
+        navLala: '🟣 Lala #63',
+        navOlala: '🟢 Olala #60',
+        navChibi: '🟠 Chibi (Sell Me)',
         navPicker: '← 143 Picker',
-        bgBlack: 'Black', bgChecker: 'Alpha', bgWhite: 'White',
-        bannerText: '<b>Split Standalone Character Studios:</b> Open either character card — or click any specific animation below — to jump straight into its dedicated 24fps Motion Studio page (full Lab, Live Sandbox & <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webm</code> / <code class="px-1 py-0.5 rounded bg-black/30 font-mono text-[11px]">.webp</code> Downloads).',
-        bannerBadge: '2 SEPARATE PAGES · 20 × 24FPS LOOPS',
-        lalaTag: 'All 10 Buyer & LINE Animations',
+        bgBlack: 'Black', bgCognac: 'Cognac', bgChecker: 'Alpha', bgWhite: 'White',
+        bannerText: '<b>3-Character 24fps Motion Studio Hub:</b> Jump into dedicated studios for <b>Lala #63</b>, <b>Olala #60</b>, and the upgraded <b>Sell Me Chibi AI</b> (with seamless overlapping transitions & Live Sandbox), or browse & download <b>everything of Chibi</b> right below.',
+        bannerBadge: '3 CHARACTER PAGES · 30 × 24FPS LOOPS',
+        lalaTag: '10 Buyer & LINE Loops',
         lalaRole: 'Web & LINE Personal Shopper · Anti-Scam Shield · Antique Appraiser · B2B Deal Coach',
-        lalaJump: 'Quick-jump to any Lala #63 animation (10 total)',
-        lalaOpen: '🟣 Open Lala AI #63 Dedicated Page →',
-        olalaTag: 'All 10 Seller & Onboarding Animations',
-        olalaRole: 'Under-60s Store Setup · PDF Catalog Builder · 3-Tier B2B Pricing · 1-Click Storefront Themes',
-        olalaJump: 'Quick-jump to any Olala #60 animation (10 total)',
-        olalaOpen: '🟢 Open Olala AI #60 Dedicated Page →',
+        lalaJump: 'Quick-jump to any Lala #63 animation (10)',
+        lalaOpen: '🟣 Open Lala #63 Studio →',
+        olalaTag: '10 Seller & Setup Loops',
+        olalaRole: 'Under-60s Store Setup · PDF Catalog Builder · 3-Tier B2B Pricing · Storefront Themes',
+        olalaJump: 'Quick-jump to any Olala #60 animation (10)',
+        olalaOpen: '🟢 Open Olala #60 Studio →',
+        chibiTag: '10 Sell Me Creator Loops',
+        chibiRole: 'Sell Me Viral Creator AI Producer · Thai LIVE Drops · Unboxing & Mukbang · Hook Coach',
+        chibiJump: 'Quick-jump to any Chibi animation (10)',
+        chibiOpen: '🟠 Open Chibi Studio →',
+        chibiAllHeading: 'Everything of Chibi AI (Sell Me) — All 24fps Clips, Stills & Sheets',
+        chibiAllSub: 'Full Google Flow Omni 1.2 Flash 24fps transparent loops matching Lala #63 & Olala #60 quality (10 VP9 .webm + 10 Safari .webp) plus every Chibi transparent still, 9:16 green-screen anchor, sprite sheet & decoded QA proof.',
+        chibiClipsTitle: '🎬 1. Chibi AI — All 10 True 24fps Transparent Video Loops (VP9 WebM + Safari WebP)',
+        chibiStillsTitle: '🖼️ 2. Chibi AI — All 14 Transparent Pose Stills, Hero Cutouts & 9:16 Anchor',
+        chibiSheetsTitle: '📋 3. Chibi AI — Sprite Sheets, Cognac Previews & Decoded 24fps QA Proofs (7)',
         sandboxBtn: '🌐 Sandbox',
         dlBtn: '📦 Downloads'
       }
     };
+
+    const CHIBI_STILL_MAP = {
+      filming: '01-filming.png', workout: '02-workout.png', live: '03-live.png', dance: '04-dance.png',
+      unbox: '05-unbox.png', mukbang: '06-mukbang.png', ideas: '07-ideas.png', hearts: '08-hearts.png',
+      megaphone: '09-megaphone.png', run: '10-run.png'
+    };
+
+    const CHIBI_STILLS = [
+      { file: 'chibi_sellme/frames/hub_neutral.png?v=5', title: 'Neutral Hub (480×640)', tag: 'HUB PNG' },
+      { file: 'chibi_sellme/stills/00-hero-lala-chibi.png', title: 'Hero Chibi Cutout', tag: 'HERO' },
+      { file: 'chibi_sellme/stills/00-hero-lala-chibi-avatar.png', title: 'Avatar Crop (256×256)', tag: 'AVATAR' },
+      { file: 'chibi_sellme/stills/01-filming.png', title: '01 · Filming Still', tag: 'STILL 01' },
+      { file: 'chibi_sellme/stills/02-workout.png', title: '02 · Workout Still', tag: 'STILL 02' },
+      { file: 'chibi_sellme/stills/03-live.png', title: '03 · LIVE Host Still', tag: 'STILL 03' },
+      { file: 'chibi_sellme/stills/04-dance.png', title: '04 · Dancing Still', tag: 'STILL 04' },
+      { file: 'chibi_sellme/stills/05-unbox.png', title: '05 · Unbox Still', tag: 'STILL 05' },
+      { file: 'chibi_sellme/stills/06-mukbang.png', title: '06 · Mukbang Still', tag: 'STILL 06' },
+      { file: 'chibi_sellme/stills/07-ideas.png', title: '07 · Ideas Still', tag: 'STILL 07' },
+      { file: 'chibi_sellme/stills/08-hearts.png', title: '08 · Hearts Still', tag: 'STILL 08' },
+      { file: 'chibi_sellme/stills/09-megaphone.png', title: '09 · Megaphone Still', tag: 'STILL 09' },
+      { file: 'chibi_sellme/stills/10-run.png', title: '10 · Viral Run Still', tag: 'STILL 10' },
+      { file: 'video_v3/anchors/chibi_sellme_anchor_9x16_greenscreen.png', title: '9:16 #00FF00 Anchor', tag: 'ANCHOR' }
+    ];
+
+    const CHIBI_SHEETS = [
+      { file: 'video_v3/qa_proofs/MASTER_QA_chibi_sellme_cognac.png?v=5', title: '24fps Decoded Master QA (Cognac #8D460E)', tag: 'NEW v3 QA' },
+      { file: 'video_v3/qa_proofs/MASTER_QA_chibi_sellme.png?v=5', title: '24fps Decoded Master QA (Pure Black)', tag: 'NEW v3 QA' },
+      { file: 'chibi_sellme/stills/chibi_10_actions_contact_sheet.png', title: 'All 10 Chibi Poses Contact Sheet', tag: 'CONTACT' },
+      { file: 'chibi_sellme/stills/chibi_on_cognac_preview.png', title: 'Sell Me Cognac UI Contrast Preview', tag: 'PREVIEW' },
+      { file: 'chibi_sellme/stills/chibi_sheet_1.jpg', title: 'Generation Sprite Sheet #1 (01–04)', tag: 'SHEET 1' },
+      { file: 'chibi_sellme/stills/chibi_sheet_2.jpg', title: 'Generation Sprite Sheet #2 (05–08)', tag: 'SHEET 2' },
+      { file: 'chibi_sellme/stills/chibi_sheet_3.jpg', title: 'Generation Sprite Sheet #3 (09–10)', tag: 'SHEET 3' }
+    ];
 
     function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (_) { return fb; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
     function initLang() {
       try { const p = new URLSearchParams(location.search).get('lang'); if (p === 'en' || p === 'zh') return p; } catch (_) {}
       const s = safeGet('shopland_ai_lang_v1', '');
-      return (s === 'en' || s === 'zh') ? s : 'zh';
+      return (s === 'en' || s === 'zh') ? s : 'en';
     }
 
-    const app = { lang: initLang(), bg: 'black' };
-    let lalaMascot, olalaMascot;
+    const app = { lang: initLang(), bg: 'black', useWebp: !window.ShopLandMascot.supportsVp9Alpha() };
+    let lalaMascot, olalaMascot, chibiMascot;
+    let chibiTourIdx = 0;
+
+    function openLightbox(src, caption, isVideo) {
+      const lb = document.getElementById('lightbox');
+      const box = document.getElementById('lbMedia');
+      box.innerHTML = isVideo
+        ? `<video src="${src}" autoplay loop controls playsinline></video>`
+        : `<img src="${src}" alt="${caption}" />`;
+      document.getElementById('lbCaption').textContent = caption;
+      lb.classList.add('open');
+    }
+    document.getElementById('lbClose').onclick = () => {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lbMedia').innerHTML = '';
+    };
+    document.getElementById('lightbox').onclick = (e) => { if (e.target.id === 'lightbox') document.getElementById('lbClose').click(); };
+
+    function getStageClass(isChibiDefault) {
+      if (app.bg === 'white') return 'bg-white';
+      if (app.bg === 'checker') return 'bg-checker';
+      if (app.bg === 'cognac') return 'bg-[#8D460E]';
+      return isChibiDefault ? 'bg-[#8D460E]' : 'bg-[#09090b]';
+    }
+
+    function renderChibiShowcase() {
+      const catalog = window.ShopLandMascot.ACTION_CATALOG.chibi_sellme;
+      const stageBg = app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : app.bg === 'black' ? 'bg-[#09090b]' : 'bg-[#8D460E]';
+      const chibiCardBg = app.bg === 'black' ? 'bg-[#09090b]' : app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : 'bg-[#8D460E]';
+
+      document.getElementById('chibiFmtToggle').textContent = app.useWebp ? 'Format: 24fps WebP' : 'Format: 24fps WebM';
+
+      document.getElementById('chibiClipsGrid').innerHTML = catalog.map((a) => {
+        const webm = `${ASSETS_PREFIX}chibi_sellme/loops_webm/chibi_sellme_${a.id}.webm${CACHE_BUST}`;
+        const webp = `${ASSETS_PREFIX}chibi_sellme/loops_webp/chibi_sellme_${a.id}.webp${CACHE_BUST}`;
+        const still = `${ASSETS_PREFIX}chibi_sellme/stills/${CHIBI_STILL_MAP[a.id]}`;
+        const poster = `${ASSETS_PREFIX}chibi_sellme/frames/hub_neutral.png${CACHE_BUST}`;
+        const media = app.useWebp
+          ? `<img src="${webp}" alt="${a.en}" loading="lazy" class="w-full h-52 object-contain" />`
+          : `<video autoplay loop muted playsinline preload="metadata" poster="${poster}" class="w-full h-52 object-contain"><source src="${webm}" type="video/webm" /></video>`;
+        const label = app.lang === 'zh' ? a.zh : a.en;
+        const sub = app.lang === 'zh' ? a.useZh : a.useEn;
+        return `
+          <div class="rounded-2xl border border-zinc-800 hover:border-amber-500/60 bg-zinc-900 overflow-hidden flex flex-col transition">
+            <div onclick="openLightbox('${app.useWebp ? webp : webm}','${label}',${!app.useWebp})" class="${chibiCardBg} p-2 flex items-center justify-center cursor-zoom-in relative">
+              <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-amber-300 text-[10px] font-bold">${app.useWebp ? 'WEBP' : '24FPS WEBM'}</span>
+              ${media}
+            </div>
+            <div class="p-2.5 space-y-2 border-t border-zinc-800 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-white truncate">${label}</div>
+                <div class="text-[11px] text-zinc-400 truncate mt-0.5">${sub}</div>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <a href="${webm}" download="chibi_sellme_${a.id}_24fps.webm" class="flex-1 py-1 rounded-lg text-[11px] font-bold text-center bg-amber-600 text-white hover:bg-amber-500">⬇ .webm</a>
+                <a href="${webp}" download="chibi_sellme_${a.id}_24fps.webp" class="flex-1 py-1 rounded-lg text-[11px] font-semibold text-center border border-zinc-700 text-zinc-200 hover:bg-zinc-800">⬇ .webp</a>
+                <a href="${still}" download="${CHIBI_STILL_MAP[a.id]}" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-zinc-700 text-amber-300 hover:bg-zinc-800">PNG</a>
+                <a href="./chibi.html?action=${a.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold border border-amber-500/40 text-amber-200 hover:bg-amber-950/60">▶</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('chibiStillsGrid').innerHTML = CHIBI_STILLS.map((s) => {
+        const src = ASSETS_PREFIX + s.file;
+        const fn = s.file.split('/').pop().split('?')[0];
+        return `
+          <div class="rounded-xl border border-zinc-800 hover:border-amber-500/50 bg-zinc-900 overflow-hidden flex flex-col">
+            <div onclick="openLightbox('${src}','${s.title}',false)" class="${chibiCardBg} h-36 p-2 flex items-center justify-center cursor-zoom-in relative">
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-amber-300 text-[9px] font-bold">${s.tag}</span>
+              <img src="${src}" alt="${s.title}" loading="lazy" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="p-2 border-t border-zinc-800 flex items-center justify-between gap-1 text-[11px]">
+              <span class="font-semibold text-zinc-200 truncate">${s.title}</span>
+              <a href="${src}" download="${fn}" class="shrink-0 px-1.5 py-0.5 rounded bg-amber-600/25 text-amber-300 hover:bg-amber-600 hover:text-white font-bold">⬇</a>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('chibiSheetsGrid').innerHTML = CHIBI_SHEETS.map((s) => {
+        const src = ASSETS_PREFIX + s.file;
+        const fn = s.file.split('/').pop().split('?')[0];
+        return `
+          <div class="rounded-xl border border-zinc-800 hover:border-amber-500/60 bg-zinc-900 overflow-hidden flex flex-col">
+            <div onclick="openLightbox('${src}','${s.title}',false)" class="${stageBg} h-44 p-2 flex items-center justify-center cursor-zoom-in relative">
+              <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">${s.tag}</span>
+              <img src="${src}" alt="${s.title}" loading="lazy" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="p-2.5 border-t border-zinc-800 flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-zinc-100 truncate">${s.title}</span>
+              <a href="${src}" download="${fn}" class="shrink-0 px-2 py-1 rounded-lg bg-amber-600/25 text-amber-300 hover:bg-amber-600 hover:text-white font-bold">⬇</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
 
     function render() {
       const L = I18N[app.lang];
@@ -187,8 +428,10 @@
       document.getElementById('uiSubtitle').textContent = L.subtitle;
       document.getElementById('uiNavLala').textContent = L.navLala;
       document.getElementById('uiNavOlala').textContent = L.navOlala;
+      document.getElementById('uiNavChibi').textContent = L.navChibi;
       document.getElementById('uiNavPicker').textContent = L.navPicker;
       document.getElementById('uiBgBlack').textContent = L.bgBlack;
+      document.getElementById('uiBgCognac').textContent = L.bgCognac;
       document.getElementById('uiBgChecker').textContent = L.bgChecker;
       document.getElementById('uiBgWhite').textContent = L.bgWhite;
       document.getElementById('uiBannerText').innerHTML = L.bannerText;
@@ -208,6 +451,19 @@
       document.getElementById('uiOlalaSandboxBtn').textContent = L.sandboxBtn;
       document.getElementById('uiOlalaDlBtn').textContent = L.dlBtn;
 
+      document.getElementById('uiChibiTag').textContent = L.chibiTag;
+      document.getElementById('uiChibiRole').textContent = L.chibiRole;
+      document.getElementById('uiChibiJumpLabel').textContent = L.chibiJump;
+      document.getElementById('uiChibiOpenBtn').textContent = L.chibiOpen;
+      document.getElementById('uiChibiSandboxBtn').textContent = L.sandboxBtn;
+      document.getElementById('uiChibiDlBtn').textContent = L.dlBtn;
+
+      document.getElementById('uiChibiAllHeading').textContent = L.chibiAllHeading;
+      document.getElementById('uiChibiAllSub').textContent = L.chibiAllSub;
+      document.getElementById('uiChibiClipsTitle').textContent = L.chibiClipsTitle;
+      document.getElementById('uiChibiStillsTitle').textContent = L.chibiStillsTitle;
+      document.getElementById('uiChibiSheetsTitle').textContent = L.chibiSheetsTitle;
+
       document.getElementById('langBtnZh').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'zh' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
       document.getElementById('langBtnEn').className = `px-2.5 py-1 rounded-md font-bold transition cursor-pointer ${app.lang === 'en' ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
 
@@ -216,19 +472,28 @@
         b.className = `bg-btn px-2 py-1 rounded-md cursor-pointer font-semibold ${active ? 'bg-indigo-600 text-white' : 'text-zinc-400 hover:text-white'}`;
       });
       document.querySelectorAll('.stage-wrap').forEach((el) => {
-        el.classList.remove('bg-[#09090b]', 'bg-checker', 'bg-white');
-        el.classList.add(app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : 'bg-[#09090b]');
+        el.classList.remove('bg-[#09090b]', 'bg-[#8D460E]', 'bg-checker', 'bg-white');
+        el.classList.add(getStageClass(el.classList.contains('chibi-stage') && app.bg === 'black' ? false : false));
+      });
+      // Keep Chibi stage warm cognac when user selects cognac, or respect global bg button
+      document.querySelectorAll('.stage-wrap').forEach((el) => {
+        el.classList.remove('bg-[#09090b]', 'bg-[#8D460E]', 'bg-checker', 'bg-white');
+        const cls = app.bg === 'white' ? 'bg-white' : app.bg === 'checker' ? 'bg-checker' : app.bg === 'cognac' ? 'bg-[#8D460E]' : 'bg-[#09090b]';
+        el.classList.add(cls);
       });
 
       const buildPills = (charId, targetHref, hoverCls) =>
         window.ShopLandMascot.ACTION_CATALOG[charId].map((a) => `
-          <a href="${targetHref}?action=${a.id}" class="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200 ${hoverCls} text-xs font-medium truncate transition">
+          <a href="${targetHref}?action=${a.id}" class="px-2 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200 ${hoverCls} text-[11px] font-medium truncate transition">
             ${app.lang === 'zh' ? a.zh : a.en}
           </a>
         `).join('');
 
       document.getElementById('lalaQuickLinks').innerHTML = buildPills('lala_63', './lala.html', 'hover:border-indigo-400 hover:bg-indigo-950/40 hover:text-indigo-200');
       document.getElementById('olalaQuickLinks').innerHTML = buildPills('olala_60', './olala.html', 'hover:border-emerald-400 hover:bg-emerald-950/40 hover:text-emerald-200');
+      document.getElementById('chibiQuickLinks').innerHTML = buildPills('chibi_sellme', './chibi.html', 'hover:border-amber-400 hover:bg-amber-950/40 hover:text-amber-200');
+
+      renderChibiShowcase();
     }
 
     document.getElementById('langBtnZh').addEventListener('click', () => { app.lang = 'zh'; safeSet('shopland_ai_lang_v1', 'zh'); render(); });
@@ -236,10 +501,15 @@
     document.querySelectorAll('.bg-btn').forEach((b) => {
       b.addEventListener('click', () => { app.bg = b.dataset.bg; render(); });
     });
+    document.getElementById('chibiFmtToggle').addEventListener('click', () => {
+      app.useWebp = !app.useWebp;
+      renderChibiShowcase();
+    });
 
     function tick() {
       if (lalaMascot) document.getElementById('lalaMeter').textContent = lalaMascot.getStatusText();
       if (olalaMascot) document.getElementById('olalaMeter').textContent = olalaMascot.getStatusText();
+      if (chibiMascot) document.getElementById('chibiMeter').textContent = chibiMascot.getStatusText();
       requestAnimationFrame(tick);
     }
 
@@ -255,10 +525,24 @@
         baseUrl: ASSETS_PREFIX + 'olala_60/',
         initialAction: 'ok_wink'
       });
-      await Promise.all([lalaMascot.ready, olalaMascot.ready]);
+      chibiMascot = new window.ShopLandMascot(document.getElementById('chibiCanvas'), {
+        character: 'chibi_sellme',
+        baseUrl: ASSETS_PREFIX + 'chibi_sellme/',
+        initialAction: 'filming',
+        blendDuration: 0.36,
+        entryTrim: 0.20
+      });
+      await Promise.all([lalaMascot.ready, olalaMascot.ready, chibiMascot.ready]);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         lalaMascot.start();
         olalaMascot.start();
+        chibiMascot.start();
+        // Smoothly auto-tour Chibi's 10 animations right in the hero card with overlapping crossfade
+        const chibiActs = window.ShopLandMascot.ACTION_CATALOG.chibi_sellme;
+        setInterval(() => {
+          chibiTourIdx = (chibiTourIdx + 1) % chibiActs.length;
+          chibiMascot.setAction(chibiActs[chibiTourIdx].id);
+        }, 2480);
       }
       requestAnimationFrame(tick);
     })();
